@@ -22,3 +22,18 @@ export async function onRequestGet({request,env}){
  try{if(!await authorized(request))return reply(403,{error:'Administrator authentication required'});}catch{return reply(403,{error:'Administrator authentication could not be verified'});}
  try{const {results}=await env.DB.prepare('SELECT id,listener_name,email,mix_name,dedication,tracks,track_count,mixing_order,additional_tracks,status,admin_notes,mix_url,created_at FROM mix_requests ORDER BY created_at DESC LIMIT 100').all();return reply(200,{requests:results});}catch{return reply(500,{error:'Database unavailable'});}
 }
+
+export async function onRequestPost({request,env}){
+ const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+ try{if(request.headers.get('Origin')!==new URL(request.url).origin||!await authorized(request))return reply(403,{error:'Administrator authentication required'});}catch{return reply(403,{error:'Authentication failed'});}
+ try{
+ if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply(415,{error:'JSON required'});
+ const reader=request.body.getReader();let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16000){await reader.cancel();return reply(413,{error:'Too large'});}chunks.push(value);}
+ const d=JSON.parse(await new Blob(chunks).text());
+ if(typeof d.id!=='string'||!/^[a-f0-9-]{36}$/.test(d.id)||!['Pending','Accepted','Scheduled','Mixing','Completed','Declined'].includes(d.status)||typeof d.admin_notes!=='string'||d.admin_notes.length>4000||typeof d.mix_url!=='string'||d.mix_url.length>1000)return reply(400,{error:'Invalid details'});
+ if(d.mix_url){let u;try{u=new URL(d.mix_url);}catch{return reply(400,{error:'Invalid mix link'});}if(u.protocol!=='https:'||!['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname)||u.username||u.password)return reply(400,{error:'Use an HTTPS SoundCloud link'});}
+ const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(d.status,d.admin_notes,d.mix_url,d.id).run();
+ if(!result.meta.changes)return reply(404,{error:'Request not found'});
+ return reply(200,{saved:true});
+ }catch{return reply(500,{error:'Unable to save changes'});}
+}
