@@ -30,6 +30,12 @@ export async function onRequestPost({request,env}){
  if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply(415,{error:'JSON required'});
  const reader=request.body.getReader();let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16000){await reader.cancel();return reply(413,{error:'Too large'});}chunks.push(value);}
  const d=JSON.parse(await new Blob(chunks).text());
+ if(d.action==='test_email'){
+ if(!env.RESEND_API_KEY)return reply(503,{error:'Preview email secret missing'});
+ const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:'DJ Brysi – Mix Requests <requests@djbrysi.co.uk>',to:['brysi84@gmail.com'],reply_to:'requests@djbrysi.co.uk',subject:'DJ Brysi | Mix request email test',html:'<div style="background:#100b19;color:#fff;padding:30px;font-family:Arial,sans-serif"><h1 style="color:#d36aff">DJ BRYSI</h1><h2>Build Your Own Mix</h2><p>Your mix request notification system is connected.</p><p>This is a private test email, not a listener notification.</p><p><a style="color:#d36aff" href="https://www.djbrysi.co.uk">www.djbrysi.co.uk</a></p></div>'})});
+ if(!response.ok)return reply(502,{error:'Email provider rejected test ('+response.status+')'});
+ return reply(200,{sent:true});
+ }
  if(typeof d.id!=='string'||!/^[a-f0-9-]{36}$/.test(d.id)||!['Pending','Accepted','Scheduled','Mixing','Completed','Declined'].includes(d.status)||typeof d.admin_notes!=='string'||d.admin_notes.length>4000||typeof d.mix_url!=='string'||d.mix_url.length>1000)return reply(400,{error:'Invalid details'});
  if(d.mix_url){let u;try{u=new URL(d.mix_url);}catch{return reply(400,{error:'Invalid mix link'});}if(u.protocol!=='https:'||!['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname)||u.username||u.password)return reply(400,{error:'Use an HTTPS SoundCloud link'});}
  const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(d.status,d.admin_notes,d.mix_url,d.id).run();
