@@ -20,7 +20,7 @@ async function authorized(request){
 export async function onRequestGet({request,env}){
  const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
  try{if(!await authorized(request))return reply(403,{error:'Administrator authentication required'});}catch{return reply(403,{error:'Administrator authentication could not be verified'});}
- try{const {results}=await env.DB.prepare('SELECT id,listener_name,email,mix_name,dedication,tracks,track_count,mixing_order,additional_tracks,status,admin_notes,mix_url,created_at FROM mix_requests ORDER BY created_at DESC LIMIT 100').all();return reply(200,{requests:results});}catch{return reply(500,{error:'Database unavailable'});}
+ try{const {results}=await env.DB.prepare('SELECT id,listener_name,email,mix_name,dedication,tracks,track_count,mixing_order,additional_tracks,status,admin_notes,mix_url,created_at,scheduled_at,mix_type FROM mix_requests ORDER BY created_at DESC LIMIT 100').all();return reply(200,{requests:results});}catch{return reply(500,{error:'Database unavailable'});}
 }
 
 export async function onRequestPost({request,env}){
@@ -36,16 +36,20 @@ export async function onRequestPost({request,env}){
  const status=d.status||'Pending';if(!Object.hasOwn(templates,status))return reply(400,{error:'Invalid template'});
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  let row={listener_name:'Brysi Test',mix_name:'Pier Mix Test',id:'TEST'};
- if(typeof d.id==='string'){row=await env.DB.prepare('SELECT listener_name,mix_name,id,mix_url FROM mix_requests WHERE id=?').bind(d.id).first();if(!row)return reply(404,{error:'Request not found'});}
+ if(typeof d.id==='string'){row=await env.DB.prepare('SELECT listener_name,mix_name,id,mix_url,scheduled_at,mix_type FROM mix_requests WHERE id=?').bind(d.id).first();if(!row)return reply(404,{error:'Request not found'});}
  const [heading,body]=templates[status];let mixLink='';if(status==='Completed'&&row.mix_url){try{const u=new URL(row.mix_url);if(u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname))mixLink='<p><a style="color:#d36aff" href="'+esc(u.href)+'">Listen to your mix</a></p>'}catch{}}
- const html='<div style="background:#100b19;color:#fff;padding:30px;font-family:Arial,sans-serif"><div style="max-width:560px;margin:auto"><img src="https://www.djbrysi.co.uk/brysi-logo.png" width="150" alt="DJ Brysi"><p style="color:#d36aff">BUILD YOUR OWN MIX</p><h1>'+esc(heading)+'</h1><p>Hi '+esc(row.listener_name)+',</p><p>'+esc(body)+'</p><div style="background:#241534;padding:18px;border-radius:8px"><strong>'+esc(row.mix_name)+'</strong><p>Status: '+esc(status)+'</p><p>Reference: '+esc(row.id)+'</p></div>'+mixLink+'<p><a style="color:#d36aff" href="https://www.twitch.tv/brysi84">Watch Brysi on Twitch</a></p><p><a style="color:#d36aff" href="https://www.djbrysi.co.uk">www.djbrysi.co.uk</a></p><p style="font-size:12px;color:#ccc">Private preview email. No listener has been contacted.</p></div></div>';
+ const schedule=status==='Scheduled'&&row.scheduled_at?'<p>Scheduled (UK): '+esc(row.scheduled_at.replace('T',' '))+'</p><p>'+esc(row.mix_type==='private'?'Private recording':'Live on Twitch')+'</p>':'';
+ const html='<div style="background:#100b19;color:#fff;padding:30px;font-family:Arial,sans-serif"><div style="max-width:560px;margin:auto"><img src="https://www.djbrysi.co.uk/brysi-logo.png" width="150" alt="DJ Brysi"><p style="color:#d36aff">BUILD YOUR OWN MIX</p><h1>'+esc(heading)+'</h1><p>Hi '+esc(row.listener_name)+',</p><p>'+esc(body)+'</p><div style="background:#241534;padding:18px;border-radius:8px"><strong>'+esc(row.mix_name)+'</strong><p>Status: '+esc(status)+'</p><p>Reference: '+esc(row.id)+'</p>'+schedule+'</div>'+mixLink+'<p><a style="color:#d36aff" href="https://www.twitch.tv/brysi84">Watch Brysi on Twitch</a></p><p><a style="color:#d36aff" href="https://www.djbrysi.co.uk">www.djbrysi.co.uk</a></p><p style="font-size:12px;color:#ccc">Private preview email. No listener has been contacted.</p></div></div>';
  const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:'DJ Brysi – Mix Requests <requests@djbrysi.co.uk>',to:['brysi84@gmail.com'],reply_to:'requests@djbrysi.co.uk',subject:'[TEST] DJ Brysi | '+heading,html})});
  if(!response.ok)return reply(502,{error:'Email provider rejected test ('+response.status+')'});
  return reply(200,{sent:true});
  }
  if(typeof d.id!=='string'||!/^[a-f0-9-]{36}$/.test(d.id)||!['Pending','Accepted','Scheduled','Mixing','Completed','Declined'].includes(d.status)||typeof d.admin_notes!=='string'||d.admin_notes.length>4000||typeof d.mix_url!=='string'||d.mix_url.length>1000)return reply(400,{error:'Invalid details'});
  if(d.mix_url){let u;try{u=new URL(d.mix_url);}catch{return reply(400,{error:'Invalid mix link'});}if(u.protocol!=='https:'||!['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname)||u.username||u.password)return reply(400,{error:'Use an HTTPS SoundCloud link'});}
- const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(d.status,d.admin_notes,d.mix_url,d.id).run();
+ if(d.scheduled_at!==undefined&&(typeof d.scheduled_at!=='string'||(d.scheduled_at!==''&&!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(d.scheduled_at))))return reply(400,{error:'Invalid scheduled date'});
+ if(d.mix_type!==undefined&&!['live','private'].includes(d.mix_type))return reply(400,{error:'Invalid mix type'});
+ if(d.status==='Scheduled'&&!d.scheduled_at)return reply(400,{error:'Choose a scheduled date and time'});
+ const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,scheduled_at=COALESCE(?,scheduled_at),mix_type=COALESCE(?,mix_type),updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(d.status,d.admin_notes,d.mix_url,d.scheduled_at??null,d.mix_type??null,d.id).run();
  if(!result.meta.changes)return reply(404,{error:'Request not found'});
  return reply(200,{saved:true});
  }catch{return reply(500,{error:'Unable to save changes'});}
