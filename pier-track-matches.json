@@ -1,18 +1,332 @@
 {
   "suggestions": [
     {
+      "artist": "Ian Van Dahl",
+      "title": "Reason",
+      "candidates": [
+        {
+          "id": "261415645",
+          "artist": "Ian Van Dahl",
+          "title": "Reason (Lange Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Agnelli & Nelson",
+      "title": "Everyday 2002",
+      "candidates": [
+        {
+          "id": "175404252",
+          "artist": "Agnelli & Nelson",
+          "title": "Everyday 2002 (Alex Gold Vocal Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Hi Lite",
+      "title": "You Don’t Stop",
+      "candidates": [
+        {
+          "id": "66863072",
+          "artist": "Hi-Lite",
+          "title": "You Don't Stop (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Alex C",
+      "title": "Rhythm Of The Night",
+      "candidates": [
+        {
+          "id": "132142242",
+          "artist": "",
+          "title": "Jon James & DJ Moff - Rhythm Of The Night",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Schwede",
+      "title": "Soldier of Fortune",
+      "candidates": [
+        {
+          "id": "101930000",
+          "artist": "",
+          "title": "ACDIG2835 Cainie - Soldier of Fortune",
+          "score": 65
+        }
+      ]
+    },
+    {
       "artist": "Agent X",
       "title": "Push the Tempo",
       "candidates": [
         {
           "id": "238890754",
           "artist": "Agent x",
-          "title": "Push The Tempo"
+          "title": "Push The Tempo",
+          "score": 100
         },
         {
           "id": "186091332",
           "artist": "Agent X",
-          "title": "Push The Tempo"
+          "title": "Push The Tempo",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "DJ Tiesto",
+      "title": "Lethal Industry",
+      "candidates": [
+        {
+          "id": "51051044",
+          "artist": "Tiesto",
+          "title": "Lethal Industry",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Total Control",
+      "title": "Love Sensation",
+      "candidates": [
+        {
+          "id": "218082511",
+          "artist": "Rooney",
+          "title": "Love Sensation",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bounce Brigade",
+      "title": "Can You Feel It",
+      "candidates": [
+        {
+          "id": "158318147",
+          "artist": "Cheeky Trax 04 - Side A",
+          "title": "Can You Feel It",
+          "score": 65
+        },
+        {
+          "id": "9338099",
+          "artist": "Fin Vol 22 - B",
+          "title": "Can You Feel It",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Total Control",
+      "title": "Static Bounce",
+      "candidates": [
+        {
+          "id": "75590866",
+          "artist": "",
+          "title": "Total Controle - Static Bounce",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Alex K",
+      "title": "Here to Chill",
+      "candidates": [
+        {
+          "id": "131477505",
+          "artist": "",
+          "title": "Club Enforcer - Here To Chill",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "D-Code",
+      "title": "My Direction",
+      "candidates": [
+        {
+          "id": "170257787",
+          "artist": "",
+          "title": "D.code - My direction (Hypasonic remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "N-Trance",
+      "title": "Set You Free",
+      "candidates": [
+        {
+          "id": "183307866",
+          "artist": "N-Trance",
+          "title": "Set You Free (Alex K Mix)",
+          "score": 90
+        },
+        {
+          "id": "61399216",
+          "artist": "N-Trance",
+          "title": "Set You Free (Original Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Miss Peppermint",
+      "title": "Welcome to Tomorrow",
+      "candidates": [
+        {
+          "id": "65817256",
+          "artist": "Miss Peppermint",
+          "title": "Welcome To Tomorrow (DJ Wilz Remix)",
+          "score": 90
+        },
+        {
+          "id": "151574154",
+          "artist": "Miss Peppermint",
+          "title": "Welcome To Tomorrow (KB Project Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Bounce Brigade",
+      "title": "Bad Mood",
+      "candidates": [
+        {
+          "id": "134586059",
+          "artist": "Lee S",
+          "title": "Bad Mood",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "D & G",
+      "title": "Because of You",
+      "candidates": [
+        {
+          "id": "188367920",
+          "artist": "D&G",
+          "title": "Because Of You (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Scooter",
+      "title": "Apache",
+      "candidates": [
+        {
+          "id": "123381909",
+          "artist": "",
+          "title": "Scooter - Apache (Alex K Rmx)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Nitra-M vs PPB",
+      "title": "State of Music",
+      "candidates": [
+        {
+          "id": "58374492",
+          "artist": "Nitra M Vs PPB",
+          "title": "State Of Music (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Trinity X",
+      "title": "Forever",
+      "candidates": [
+        {
+          "id": "101462381",
+          "artist": "Trinity-X",
+          "title": "Forever (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "35153705",
+          "artist": "",
+          "title": "Trinity X - Forever (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "197715592",
+          "artist": "Trinity-X",
+          "title": "Forever (Kenny Hayes Club Vocal)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Delusion",
+      "title": "Drifting Away",
+      "candidates": [
+        {
+          "id": "157867268",
+          "artist": "Delusion",
+          "title": "Drifting Away (Exclamation Z Mix)",
+          "score": 90
+        },
+        {
+          "id": "91466696",
+          "artist": "",
+          "title": "ACDIG1372 Que & Rkay - Drifting Away",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "The Force",
+      "title": "Paradise & Dreams",
+      "candidates": [
+        {
+          "id": "42624745",
+          "artist": "The Force",
+          "title": "Paradise & Dreams (Ultrabeat Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Maximum Hustler",
+      "title": "Module 4",
+      "candidates": [
+        {
+          "id": "235537114",
+          "artist": "Maximum Hustler Vs Mikey B",
+          "title": "Module 4",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Darren Styles",
+      "title": "Save Me",
+      "candidates": [
+        {
+          "id": "234737973",
+          "artist": "Darren Styles",
+          "title": "Save Me (Hodge Vs Hypasonic Mix)",
+          "score": 90
+        },
+        {
+          "id": "78866276",
+          "artist": "Marc B X Drake Liddell",
+          "title": "Save Me",
+          "score": 65
+        },
+        {
+          "id": "7517593",
+          "artist": "Airwave",
+          "title": "Save Me",
+          "score": 65
         }
       ]
     },
@@ -23,7 +337,332 @@
         {
           "id": "237987",
           "artist": "Dizzy Deejays",
-          "title": "Don't You Know"
+          "title": "Don't You Know",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Alex K",
+      "title": "Take Me Away",
+      "candidates": [
+        {
+          "id": "523050",
+          "artist": "",
+          "title": "Alex K - Take Me Away",
+          "score": 100
+        },
+        {
+          "id": "179342435",
+          "artist": "Hodge",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "24278616",
+          "artist": "Cheeky Trax 32 - Side A",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "202761276",
+          "artist": "Exclamation Z",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "100938372",
+          "artist": "KB Project Vs Mix Factory",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "18305877",
+          "artist": "4 Strings",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "215731034",
+          "artist": "Bounce Assassins & Mr Bounce",
+          "title": "Take Me Away",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "King of Klubs",
+      "title": "I Need Somebody (Stevie B Mix)",
+      "candidates": [
+        {
+          "id": "187050333",
+          "artist": "King Of Clubs Feat Rebecca Rudd",
+          "title": "I Need Somebody (Stevie B Mix) ",
+          "score": 65
+        },
+        {
+          "id": "69682243",
+          "artist": "King Of Clubs Feat Rebecca Rudd",
+          "title": "I Need Somebody (Stevie B Mix) ",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Hypersonic",
+      "title": "Dance With Me",
+      "candidates": [
+        {
+          "id": "169978689",
+          "artist": "Jamie Jillo",
+          "title": "Dance With Me",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Maximum Hustler vs Mikey B",
+      "title": "Module 3",
+      "candidates": [
+        {
+          "id": "213794515",
+          "artist": "Maximum Hustler Vs Mikey B",
+          "title": "Module 3 (Bounce Mix)",
+          "score": 90
+        },
+        {
+          "id": "180658358",
+          "artist": "Maximum Hustler Vs Mikey B",
+          "title": "Module 3 (Scouse Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Eye Opener",
+      "title": "Open Your Eyes (Alex K Remix)",
+      "candidates": [
+        {
+          "id": "165223686",
+          "artist": "Eyeopener",
+          "title": "Open Your Eyes (Rezonance Q Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Club Enforcers",
+      "title": "Here to Chill",
+      "candidates": [
+        {
+          "id": "131477505",
+          "artist": "",
+          "title": "Club Enforcer - Here To Chill",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Paradise",
+      "title": "See the Light (KB Project Mix)",
+      "candidates": [
+        {
+          "id": "97369655",
+          "artist": "Paradise",
+          "title": "See The Light (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "25314723",
+          "artist": "Paradise",
+          "title": "See the Light (Kenny Hayes Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Cascada",
+      "title": "Every Time We Touch (Hypersonic Mix)",
+      "candidates": [
+        {
+          "id": "133732158",
+          "artist": "Cascada",
+          "title": "Everytime We Touch (Alex K Mix)",
+          "score": 90
+        },
+        {
+          "id": "202001726",
+          "artist": "Cascada",
+          "title": "Everytime We Touch (M-Jay Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Miss Peppermint",
+      "title": "Welcome to Tomorrow (KB Project Remix)",
+      "candidates": [
+        {
+          "id": "65817256",
+          "artist": "Miss Peppermint",
+          "title": "Welcome To Tomorrow (DJ Wilz Remix)",
+          "score": 90
+        },
+        {
+          "id": "151574154",
+          "artist": "Miss Peppermint",
+          "title": "Welcome To Tomorrow (KB Project Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "D-Code",
+      "title": "My Direction (KB Project Remix)",
+      "candidates": [
+        {
+          "id": "170257787",
+          "artist": "",
+          "title": "D.code - My direction (Hypasonic remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Paradise",
+      "title": "See the Light (Back by Demand)",
+      "candidates": [
+        {
+          "id": "97369655",
+          "artist": "Paradise",
+          "title": "See The Light (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "25314723",
+          "artist": "Paradise",
+          "title": "See the Light (Kenny Hayes Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Audiolush",
+      "title": "Feel the Power (KB Project Mix)",
+      "candidates": [
+        {
+          "id": "183729157",
+          "artist": "Audiolush",
+          "title": "Feel The Power (Alex K Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "The Force",
+      "title": "Paradise & Dreams (KB Project Mix)",
+      "candidates": [
+        {
+          "id": "42624745",
+          "artist": "The Force",
+          "title": "Paradise & Dreams (Ultrabeat Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Bounce Brigade",
+      "title": "Free",
+      "candidates": [
+        {
+          "id": "72018297",
+          "artist": "",
+          "title": "Fitzy _ Rossy B - Free",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Delusion",
+      "title": "Show Me Love (Hyper Deejays Remix)",
+      "candidates": [
+        {
+          "id": "12629155",
+          "artist": "",
+          "title": "Delusion - Show Me Love (Hyper Deejays Rmx)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Trinity X",
+      "title": "Forever (KB Project Remix)",
+      "candidates": [
+        {
+          "id": "101462381",
+          "artist": "Trinity-X",
+          "title": "Forever (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "35153705",
+          "artist": "",
+          "title": "Trinity X - Forever (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "197715592",
+          "artist": "Trinity-X",
+          "title": "Forever (Kenny Hayes Club Vocal)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Bounce Brigade",
+      "title": "Cry",
+      "candidates": [
+        {
+          "id": "232256050",
+          "artist": "",
+          "title": "Regener8 - Cry",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bounce Brigade",
+      "title": "Happiness",
+      "candidates": [
+        {
+          "id": "81085806",
+          "artist": "The Rush Pusher",
+          "title": "Happiness",
+          "score": 65
+        },
+        {
+          "id": "127097647",
+          "artist": "",
+          "title": "Essential Bounce - Happiness",
+          "score": 65
+        },
+        {
+          "id": "93603591",
+          "artist": "",
+          "title": "Joe Gee - Happiness",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Schwede",
+      "title": "The Ultimate",
+      "candidates": [
+        {
+          "id": "240867201",
+          "artist": "Exclamation Z",
+          "title": "The Ultimate",
+          "score": 65
         }
       ]
     },
@@ -34,7 +673,182 @@
         {
           "id": "166870777",
           "artist": "Flip & Fill",
-          "title": "Shooting Star (Original Mix)"
+          "title": "Shooting Star (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "213970243",
+          "artist": "Flip & Fill",
+          "title": "Shooting Star (Kenny Hayes Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Kumara",
+      "title": "Crash The Party",
+      "candidates": [
+        {
+          "id": "208921421",
+          "artist": "",
+          "title": "KUMARA - CRASH THE PARTY",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Amen vs Alex K",
+      "title": "Angel in My Heart",
+      "candidates": [
+        {
+          "id": "40430015",
+          "artist": "Amen Vs Alex K",
+          "title": "Angel In My Heart (Lee Dagger Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "666",
+      "title": "D.E.V.I.L. (Blast From the Past)",
+      "candidates": [
+        {
+          "id": "247485303",
+          "artist": "666",
+          "title": "D.e.v.i.l. (Michael Woods Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Rockin’ DJs",
+      "title": "Party Pimp",
+      "candidates": [
+        {
+          "id": "262497437",
+          "artist": "Telltale Signs",
+          "title": "Party Pimp",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Klubheads",
+      "title": "Here We Go",
+      "candidates": [
+        {
+          "id": "121819538",
+          "artist": "KB Project",
+          "title": "Here We Go",
+          "score": 65
+        },
+        {
+          "id": "227632095",
+          "artist": "",
+          "title": "ACDIG3030 DJ Shivv - Here We Go",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Milk Inc.",
+      "title": "Walk On Water",
+      "candidates": [
+        {
+          "id": "195067712",
+          "artist": "Milk Inc",
+          "title": "Walk On Water (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "57268178",
+          "artist": "Milk Inc",
+          "title": "Walk On Water (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "25287729",
+          "artist": "Tenth Planet",
+          "title": "Walk On Water",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Rocco",
+      "title": "Everybody",
+      "candidates": [
+        {
+          "id": "9878101",
+          "artist": "The Don Vs Josh B",
+          "title": "Everybody",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "N-Trance",
+      "title": "Set You Free (B.B.D.)",
+      "candidates": [
+        {
+          "id": "183307866",
+          "artist": "N-Trance",
+          "title": "Set You Free (Alex K Mix)",
+          "score": 90
+        },
+        {
+          "id": "61399216",
+          "artist": "N-Trance",
+          "title": "Set You Free (Original Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Dee Dee",
+      "title": "Forever (Day by Day)",
+      "candidates": [
+        {
+          "id": "193462446",
+          "artist": "DEE DEE",
+          "title": "Forever (original extended mix)",
+          "score": 90
+        },
+        {
+          "id": "118637561",
+          "artist": "DEE DEE",
+          "title": "Forever (original extended mix)",
+          "score": 90
+        },
+        {
+          "id": "143728367",
+          "artist": "Dee Dee",
+          "title": "Forever (Pulser Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Cisco Kid",
+      "title": "Pizzaman (I Don’t Need This Sh*t)",
+      "candidates": [
+        {
+          "id": "178452373",
+          "artist": "CISCO KID",
+          "title": "Pizzaman (club mix)",
+          "score": 90
+        },
+        {
+          "id": "59662091",
+          "artist": "Cisco Kid",
+          "title": "Pizza Man (Donk Remix)",
+          "score": 90
+        },
+        {
+          "id": "28910076",
+          "artist": "CISCO KID",
+          "title": "Pizzaman (club mix)",
+          "score": 90
         }
       ]
     },
@@ -43,9 +857,40 @@
       "title": "Alone",
       "candidates": [
         {
+          "id": "172501003",
+          "artist": "Lasgo",
+          "title": "Alone (Extended)",
+          "score": 90
+        },
+        {
           "id": "66723414",
           "artist": "Lasgo",
-          "title": "Alone (Original Mix)"
+          "title": "Alone (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "143373365",
+          "artist": "Klubbed Vol 7",
+          "title": "Alone",
+          "score": 65
+        },
+        {
+          "id": "93450931",
+          "artist": "",
+          "title": "Klubbed Volume 7 - Alone",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "System F",
+      "title": "Cry (Blast From the Past)",
+      "candidates": [
+        {
+          "id": "81379353",
+          "artist": "System F",
+          "title": "Cry (Original Extended Mix)",
+          "score": 90
         }
       ]
     },
@@ -56,7 +901,158 @@
         {
           "id": "170378379",
           "artist": "Kate Ryan",
-          "title": "Scream For More (Club Mix)"
+          "title": "Scream For More (Club Mix)",
+          "score": 90
+        },
+        {
+          "id": "5814680",
+          "artist": "The Sombrero Brothers",
+          "title": "Scream For More",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Rachel Auburn",
+      "title": "Like a Prayer (Blast from the Past)",
+      "candidates": [
+        {
+          "id": "92062493",
+          "artist": "Rachel Auburn",
+          "title": "Like A Prayer (Rare A Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Madelyne",
+      "title": "Beautiful Child",
+      "candidates": [
+        {
+          "id": "179582031",
+          "artist": "Madelyne",
+          "title": "Beautiful Child (4 Strings Vocal Mix)",
+          "score": 90
+        },
+        {
+          "id": "94517144",
+          "artist": "",
+          "title": "ACDIG3127 Ady Carter - Beautiful Child",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Apollo",
+      "title": "Dance (Remix)",
+      "candidates": [
+        {
+          "id": "250119489",
+          "artist": "APOLLO",
+          "title": "Dance (extended original mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Divine Inspiration",
+      "title": "The Way",
+      "candidates": [
+        {
+          "id": "43819006",
+          "artist": "Divine Inspiration",
+          "title": "The Way (N-Trance Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Ian Van Dahl",
+      "title": "Try",
+      "candidates": [
+        {
+          "id": "38669053",
+          "artist": "Ian Van Dahl",
+          "title": "Try (Michael Woods Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Jesse",
+      "title": "Look at Me Now",
+      "candidates": [
+        {
+          "id": "83912545",
+          "artist": "VARIOUS",
+          "title": "Look At Me Now",
+          "score": 65
+        },
+        {
+          "id": "14906087",
+          "artist": "",
+          "title": "Ady Carter - Look At Me Now",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Cooper",
+      "title": "Believe in Love",
+      "candidates": [
+        {
+          "id": "92998420",
+          "artist": "Cooper",
+          "title": "Believe In Love (Donk Mix)",
+          "score": 90
+        },
+        {
+          "id": "47395833",
+          "artist": "Cooper",
+          "title": "Believe In Love (Dizzy Deejays Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "DJ Sammy",
+      "title": "Heaven",
+      "candidates": [
+        {
+          "id": "182767996",
+          "artist": "",
+          "title": "Kinane - Heaven",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Divine Inspiration",
+      "title": "The Way (Remix)",
+      "candidates": [
+        {
+          "id": "43819006",
+          "artist": "Divine Inspiration",
+          "title": "The Way (N-Trance Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Q-Tex",
+      "title": "Power of Love",
+      "candidates": [
+        {
+          "id": "234972774",
+          "artist": "",
+          "title": "Hodge - Power of love",
+          "score": 65
+        },
+        {
+          "id": "40638119",
+          "artist": "Hodge",
+          "title": "Power Of Love",
+          "score": 65
         }
       ]
     },
@@ -67,7 +1063,68 @@
         {
           "id": "187636315",
           "artist": "DEE DEE",
-          "title": "The One (extended mix)"
+          "title": "The One (extended mix)",
+          "score": 90
+        },
+        {
+          "id": "210153967",
+          "artist": "Dee - Dee",
+          "title": "The One (Natural Born Deejays Donk Edit)",
+          "score": 90
+        },
+        {
+          "id": "211506243",
+          "artist": "",
+          "title": "Dee Dee - The One (JoE TaY!oR Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Sound Factory",
+      "title": "Do What You Wanna Do",
+      "candidates": [
+        {
+          "id": "1931839",
+          "artist": "Maxipaul",
+          "title": "Do What You Wanna Do",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Head Horny",
+      "title": "Tell Me",
+      "candidates": [
+        {
+          "id": "251051352",
+          "artist": "Alex K Feat Peta",
+          "title": "Tell Me",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Snap",
+      "title": "Rhythm Is a Dancer (Rez Q Remix)",
+      "candidates": [
+        {
+          "id": "198583720",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (Sound Selektaz Mix)",
+          "score": 90
+        },
+        {
+          "id": "8714268",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (Alex K Mix)",
+          "score": 90
+        },
+        {
+          "id": "44581314",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (12'' mix)",
+          "score": 90
         }
       ]
     },
@@ -78,7 +1135,14 @@
         {
           "id": "79626232",
           "artist": "Special D",
-          "title": "Come With Me (Extended Mix)"
+          "title": "Come With Me (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "230529408",
+          "artist": "Alex K",
+          "title": "Come With Me",
+          "score": 65
         }
       ]
     },
@@ -89,7 +1153,326 @@
         {
           "id": "215577420",
           "artist": "Piano Pirates",
-          "title": "Make It On My Own (Club Mix)"
+          "title": "Make It On My Own (Club Mix)",
+          "score": 90
+        },
+        {
+          "id": "244571587",
+          "artist": "                              ",
+          "title": "The R.Y.E - Make It On My Own",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Jessy",
+      "title": "Look At Me Now",
+      "candidates": [
+        {
+          "id": "53716547",
+          "artist": "Jessy",
+          "title": "Look At Me Now (Aldrich & Glennon Remix)",
+          "score": 90
+        },
+        {
+          "id": "155660559",
+          "artist": "Jessy",
+          "title": "Look At Me Now (Aldrich & Glennon Remix)",
+          "score": 90
+        },
+        {
+          "id": "83912545",
+          "artist": "VARIOUS",
+          "title": "Look At Me Now",
+          "score": 65
+        },
+        {
+          "id": "14906087",
+          "artist": "",
+          "title": "Ady Carter - Look At Me Now",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "The Residents",
+      "title": "Baby Baby 2003",
+      "candidates": [
+        {
+          "id": "198796115",
+          "artist": "",
+          "title": "The Rezidents - Baby Baby 2003",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Ultrabeat",
+      "title": "Pretty Green Eyes (Back by Demand)",
+      "candidates": [
+        {
+          "id": "107690019",
+          "artist": "Ultrabeat",
+          "title": "Pretty Green Eyes (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "161919817",
+          "artist": "Ultrabeat",
+          "title": "Pretty Green Eyes (Si D & Footrocker Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Masterblaster",
+      "title": "So Emotional",
+      "candidates": [
+        {
+          "id": "216475014",
+          "artist": "Rosey & El Moff",
+          "title": "So Emotional",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Monster Jam",
+      "title": "Rock to the Rhythm (Original – Blast from the Past)",
+      "candidates": [
+        {
+          "id": "207327531",
+          "artist": "Monster Jam",
+          "title": "Rock To The Rhythm",
+          "score": 90
+        },
+        {
+          "id": "202303581",
+          "artist": "Monster Jam",
+          "title": "Rock To The Rhythm",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Forbidden Rush",
+      "title": "Love of My Life",
+      "candidates": [
+        {
+          "id": "256702111",
+          "artist": "Forbidden Rush",
+          "title": "Love Of My Life (Alex K Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Djamis",
+      "title": "I Can't Stop",
+      "candidates": [
+        {
+          "id": "13725014",
+          "artist": "DJ Amis",
+          "title": "I Can't Stop (Maximum Hustler Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Rezonance Q",
+      "title": "Lover That Rocks You All Night",
+      "candidates": [
+        {
+          "id": "173653696",
+          "artist": "BCD Project",
+          "title": "Lover That Rocks You All Night",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Rezonance Q",
+      "title": "Sweetheart",
+      "candidates": [
+        {
+          "id": "257265591",
+          "artist": "Rezonance Q",
+          "title": "Sweetheart (Graham Dynamix Mix)",
+          "score": 90
+        },
+        {
+          "id": "174916424",
+          "artist": "",
+          "title": "Rezonance Q - Sweetheart (Kenny Hayes Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Sosumi",
+      "title": "Feel the Tribute (Back by Demand)",
+      "candidates": [
+        {
+          "id": "202513931",
+          "artist": "",
+          "title": "Sosumi - Feel The Tribute",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Space Brothers",
+      "title": "One More Chance (Rez Q Remix)",
+      "candidates": [
+        {
+          "id": "1039773",
+          "artist": "Space Brothers",
+          "title": "One More Chance (Rezonance Q Remix)",
+          "score": 90
+        },
+        {
+          "id": "112719713",
+          "artist": "Space Brothers",
+          "title": "One More Chance (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "32314906",
+          "artist": "Space Brothers",
+          "title": "One More Chance (Super8 Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Yomanda",
+      "title": "Free",
+      "candidates": [
+        {
+          "id": "72018297",
+          "artist": "",
+          "title": "Fitzy _ Rossy B - Free",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Rossa",
+      "title": "You Make Me Feel Good",
+      "candidates": [
+        {
+          "id": "185627494",
+          "artist": "JK",
+          "title": "You Make Me Feel Good",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bimbo Jones",
+      "title": "Come Fly With Me",
+      "candidates": [
+        {
+          "id": "166807379",
+          "artist": "Bimbo Jones",
+          "title": "Come Fly With Me (Hodge Vs Chris L Mix)",
+          "score": 90
+        },
+        {
+          "id": "27050689",
+          "artist": "Bimbo Jones",
+          "title": "Come Fly With Me (Alex K Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Kohmatix",
+      "title": "Show Me a Sign",
+      "candidates": [
+        {
+          "id": "4307214",
+          "artist": "Hodge",
+          "title": "Show Me A Sign",
+          "score": 65
+        },
+        {
+          "id": "90613682",
+          "artist": "Kontakt",
+          "title": "Show Me A Sign ()",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Klubrockers",
+      "title": "Music Pumpin’",
+      "candidates": [
+        {
+          "id": "69285236",
+          "artist": "Klub Rockers",
+          "title": "Music Pumpin",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Klubrockers",
+      "title": "Get Up Stand Up",
+      "candidates": [
+        {
+          "id": "1832382",
+          "artist": "Klubrockers",
+          "title": "Get Up Stand Up (KB Project Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Overdose",
+      "title": "I Want Bass",
+      "candidates": [
+        {
+          "id": "197098749",
+          "artist": "Hyper Stompin",
+          "title": "I Want Bass",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Klubbheads",
+      "title": "Klubbslang (Somebody Scream)",
+      "candidates": [
+        {
+          "id": "255926019",
+          "artist": "Klubbheads",
+          "title": "Klubb Slang",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "LMC vs U2",
+      "title": "Take Me to the Clouds Above",
+      "candidates": [
+        {
+          "id": "200959928",
+          "artist": "LMC vs U2",
+          "title": "Take Me To The Clouds Above (Scott Brown Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Hi-Flyers",
+      "title": "The Beat Kicks",
+      "candidates": [
+        {
+          "id": "79686668",
+          "artist": "Hi Flyers",
+          "title": "The Beat Kicks",
+          "score": 100
         }
       ]
     },
@@ -98,9 +1481,142 @@
       "title": "Can’t Get Enough",
       "candidates": [
         {
+          "id": "243629647",
+          "artist": "",
+          "title": "DJ Welly - Can't Get Enough (Vocal Mix)",
+          "score": 90
+        },
+        {
           "id": "257661701",
           "artist": "DJ Welly",
-          "title": "Can't Get Enough (Original Mix)"
+          "title": "Can't Get Enough (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "The Force",
+      "title": "Paradise and Dreams",
+      "candidates": [
+        {
+          "id": "42624745",
+          "artist": "The Force",
+          "title": "Paradise & Dreams (Ultrabeat Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Harry's Afro Hut",
+      "title": "C'mon Lady (Monsoon & Dreamwurx Remix)",
+      "candidates": [
+        {
+          "id": "91577386",
+          "artist": "Harry's Afro Hut",
+          "title": "C'mon Lady (Bounce Nation Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Uproar",
+      "title": "Bow-Chi (Hocus Pocus)",
+      "candidates": [
+        {
+          "id": "226780580",
+          "artist": "Uproar",
+          "title": "Bow Chi (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "DJ Demand",
+      "title": "Stay With Me (Recall Records)",
+      "candidates": [
+        {
+          "id": "149493825",
+          "artist": "DJ Demand",
+          "title": "Stay With Me (Maximum Hustler Vs Mikey B Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Kings of Donk",
+      "title": "More Dope Rhymes",
+      "candidates": [
+        {
+          "id": "99040377",
+          "artist": "Kings Of Donk",
+          "title": "More Dope Rhymes (KB Project Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "KB Project vs Mix Factory",
+      "title": "Feel the Melody",
+      "candidates": [
+        {
+          "id": "39135499",
+          "artist": "KB Project Vs Mix Factory",
+          "title": "Feel The Melody (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Onyx",
+      "title": "Every Little Time",
+      "candidates": [
+        {
+          "id": "195532963",
+          "artist": "Onyx",
+          "title": "Every Little Time (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "1661626",
+          "artist": "Alex K",
+          "title": "Every Little Time",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "KTM",
+      "title": "Believe in Love (KB Project Remix)",
+      "candidates": [
+        {
+          "id": "209950898",
+          "artist": "",
+          "title": "XTM - Believe In Love - KB Project Remix",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Clear View",
+      "title": "Angel",
+      "candidates": [
+        {
+          "id": "62081886",
+          "artist": "Shanks",
+          "title": "Angel",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Monsoon & Dreamwurx",
+      "title": "Splashed",
+      "candidates": [
+        {
+          "id": "57498987",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Splashed (Music Is Moving)",
+          "score": 90
         }
       ]
     },
@@ -111,7 +1627,134 @@
         {
           "id": "24818109",
           "artist": "Ultrabeat",
-          "title": "Better Than Life (Extended Mix)"
+          "title": "Better Than Life (Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Hypersonic",
+      "title": "Got to Get Busy",
+      "candidates": [
+        {
+          "id": "223973123",
+          "artist": "Bass Frequency",
+          "title": "Got To Get Busy",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Angel City",
+      "title": "Do You Know",
+      "candidates": [
+        {
+          "id": "175598160",
+          "artist": "Acceleration DJ's",
+          "title": "Do You Know",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Donk Devils",
+      "title": "Get on the Floor",
+      "candidates": [
+        {
+          "id": "78066139",
+          "artist": "Rezonance Q",
+          "title": "Get On The Floor",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "LMC vs Trick Babies",
+      "title": "Little Bird (KB Project Remix)",
+      "candidates": [
+        {
+          "id": "26323592",
+          "artist": "Trick Babies Vs LMC",
+          "title": "Little Bird (KB Project Remix)",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Voodoo",
+      "title": "How Long",
+      "candidates": [
+        {
+          "id": "246279982",
+          "artist": "",
+          "title": "ACDIG1699 Jon James - How Long",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Maximum Hustler",
+      "title": "Module 2",
+      "candidates": [
+        {
+          "id": "60608363",
+          "artist": "Maximum Hustler Vs Mikey B",
+          "title": "Module 2",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Lee S",
+      "title": "Let Yourself Donk",
+      "candidates": [
+        {
+          "id": "41195985",
+          "artist": "LS Project",
+          "title": "Let Yourself Donk",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Master Blaster UK",
+      "title": "At Night",
+      "candidates": [
+        {
+          "id": "52203142",
+          "artist": "BCD Project",
+          "title": "At Night",
+          "score": 65
+        },
+        {
+          "id": "197763889",
+          "artist": "Bobbo",
+          "title": "At Night",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Dizzy Deejays",
+      "title": "Your Love",
+      "candidates": [
+        {
+          "id": "40959515",
+          "artist": "Dizzy Deejays",
+          "title": "Your Love (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "M + C Project",
+      "title": "Do You Want It Right Now",
+      "candidates": [
+        {
+          "id": "227519534",
+          "artist": "BCD Project",
+          "title": "Do You Want It Right Now",
+          "score": 65
         }
       ]
     },
@@ -122,7 +1765,26 @@
         {
           "id": "156460518",
           "artist": "BCD Project",
-          "title": "Infinity (Original Mix)"
+          "title": "Infinity (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "205513420",
+          "artist": "Zentral",
+          "title": "Infinity",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bass Freqs",
+      "title": "You Lift Me Up",
+      "candidates": [
+        {
+          "id": "149968119",
+          "artist": "Bass Frequency",
+          "title": "You Lift Me Up",
+          "score": 65
         }
       ]
     },
@@ -133,7 +1795,62 @@
         {
           "id": "35995316",
           "artist": "Access 3",
-          "title": "Promised Land (Original Mix)"
+          "title": "Promised Land (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "160803254",
+          "artist": "Access 3",
+          "title": "Promised Land (Bad Behaviour Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Filter Freaks",
+      "title": "Take Me Away",
+      "candidates": [
+        {
+          "id": "523050",
+          "artist": "",
+          "title": "Alex K - Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "179342435",
+          "artist": "Hodge",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "24278616",
+          "artist": "Cheeky Trax 32 - Side A",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "202761276",
+          "artist": "Exclamation Z",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "100938372",
+          "artist": "KB Project Vs Mix Factory",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "18305877",
+          "artist": "4 Strings",
+          "title": "Take Me Away",
+          "score": 65
+        },
+        {
+          "id": "215731034",
+          "artist": "Bounce Assassins & Mr Bounce",
+          "title": "Take Me Away",
+          "score": 65
         }
       ]
     },
@@ -144,7 +1861,44 @@
         {
           "id": "147286473",
           "artist": "Bag Of McCoys",
-          "title": "It's Gonna Be (Original Mix)"
+          "title": "It's Gonna Be (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Kandi Freaks",
+      "title": "Imagine",
+      "candidates": [
+        {
+          "id": "101339148",
+          "artist": "Da Kandi Freaks",
+          "title": "Imagine",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Alex K vs Voodoo Lover",
+      "title": "Joy",
+      "candidates": [
+        {
+          "id": "153387657",
+          "artist": "Alex K Vs Voodoolover",
+          "title": "Joy (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Vortex",
+      "title": "In My Dreams",
+      "candidates": [
+        {
+          "id": "106658528",
+          "artist": "Vortex",
+          "title": "In My Dreams (Alex K Remix)",
+          "score": 90
         }
       ]
     },
@@ -155,12 +1909,296 @@
         {
           "id": "101828785",
           "artist": "rhythm fx",
-          "title": "put me in a trance"
+          "title": "put me in a trance",
+          "score": 100
         },
         {
           "id": "43053589",
           "artist": "rhythm fx",
-          "title": "put me in a trance"
+          "title": "put me in a trance",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Ultrabeat",
+      "title": "Feel It With Me",
+      "candidates": [
+        {
+          "id": "220357330",
+          "artist": "Ultrabeat",
+          "title": "Feel It With Me (Styles & Breeze Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Stevie B",
+      "title": "Dream to Me",
+      "candidates": [
+        {
+          "id": "109464508",
+          "artist": "Stevie B",
+          "title": "Dream To Me (Insider Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "DJ DBC",
+      "title": "Rise to the Top",
+      "candidates": [
+        {
+          "id": "218236742",
+          "artist": "Northern Noise",
+          "title": "Rise To the Top",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bounced Up Madness Vol. 2",
+      "title": "Get a Life",
+      "candidates": [
+        {
+          "id": "82559769",
+          "artist": "Bounced-Up Madness (KB Project)",
+          "title": "Get A Life",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Shannon",
+      "title": "Let the Music Play",
+      "candidates": [
+        {
+          "id": "50765552",
+          "artist": "Maximum Hustler & Mikey B",
+          "title": "Let The Music Play",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Forbidden Rush",
+      "title": "Love of My Life (KB Project Remix)",
+      "candidates": [
+        {
+          "id": "256702111",
+          "artist": "Forbidden Rush",
+          "title": "Love Of My Life (Alex K Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Alex K",
+      "title": "Small Town Boy",
+      "candidates": [
+        {
+          "id": "50906363",
+          "artist": "Klubbed Volume 1",
+          "title": "Small Town Boy",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Monsoon & Dreamwurkz",
+      "title": "So Special",
+      "candidates": [
+        {
+          "id": "168434097",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "So Special",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "L.S. Project",
+      "title": "Coming on Strong",
+      "candidates": [
+        {
+          "id": "230626246",
+          "artist": "The Rezidents",
+          "title": "Coming On Strong",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bad Behaviour",
+      "title": "Frozen",
+      "candidates": [
+        {
+          "id": "222277260",
+          "artist": "Bad Behaviour",
+          "title": "Frozen (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Vortex",
+      "title": "In My Dreams (Alex K Mix)",
+      "candidates": [
+        {
+          "id": "106658528",
+          "artist": "Vortex",
+          "title": "In My Dreams (Alex K Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Ultrabeat vs Scott Brown",
+      "title": "Elysium (Vocal Mix)",
+      "candidates": [
+        {
+          "id": "2345016",
+          "artist": "",
+          "title": "Ultrabeat vs Scott Brown - Elysium (Alex K Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Maximum Hustler vs Mikey B",
+      "title": "Only Me 2005",
+      "candidates": [
+        {
+          "id": "55133674",
+          "artist": "Maximum Hustler Vs Mikey B",
+          "title": "Only Me 2005 (Maximum Hustler Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Alex K",
+      "title": "Give Me Love",
+      "candidates": [
+        {
+          "id": "65287321",
+          "artist": "Fin Vol 24 - B2",
+          "title": "Give Me Love",
+          "score": 65
+        },
+        {
+          "id": "101029040",
+          "artist": "",
+          "title": "ACDIG3008 DJ Shivv & Regener8 - Give Me Love",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Stunt",
+      "title": "Raindrops (Hypersonic Mix)",
+      "candidates": [
+        {
+          "id": "103937556",
+          "artist": "Stunt",
+          "title": "Raindrops (Alex K Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Access 3",
+      "title": "Promised Land (Hypersonic Mix)",
+      "candidates": [
+        {
+          "id": "35995316",
+          "artist": "Access 3",
+          "title": "Promised Land (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "160803254",
+          "artist": "Access 3",
+          "title": "Promised Land (Bad Behaviour Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Mauro Picotto",
+      "title": "Pulsar",
+      "candidates": [
+        {
+          "id": "119821812",
+          "artist": "Mauro Picotto",
+          "title": "Pulsar (Megavoices Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Heaven’s Cry",
+      "title": "Till Tears Do Us Part",
+      "candidates": [
+        {
+          "id": "215685797",
+          "artist": "Heaven's Cry",
+          "title": "Till Tears Do Us Part (Stevie B Mix)",
+          "score": 90
+        },
+        {
+          "id": "13015207",
+          "artist": "Heavens Cry",
+          "title": "Till Tears Do Us Part (Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Dee Dee",
+      "title": "Forever",
+      "candidates": [
+        {
+          "id": "193462446",
+          "artist": "DEE DEE",
+          "title": "Forever (original extended mix)",
+          "score": 90
+        },
+        {
+          "id": "118637561",
+          "artist": "DEE DEE",
+          "title": "Forever (original extended mix)",
+          "score": 90
+        },
+        {
+          "id": "143728367",
+          "artist": "Dee Dee",
+          "title": "Forever (Pulser Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Klubbheads",
+      "title": "Here We Go (RMX)",
+      "candidates": [
+        {
+          "id": "113365788",
+          "artist": "Klubbheads",
+          "title": "Here We Go (DJ Boozy Woozy's Bamboozled Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Konovox",
+      "title": "Blitz (DJ Schwede RMX)",
+      "candidates": [
+        {
+          "id": "95215542",
+          "artist": "Konovox",
+          "title": "Blitz (DJ Schwede Remix)",
+          "score": 90
         }
       ]
     },
@@ -171,12 +2209,32 @@
         {
           "id": "178452373",
           "artist": "CISCO KID",
-          "title": "Pizzaman (club mix)"
+          "title": "Pizzaman (club mix)",
+          "score": 90
+        },
+        {
+          "id": "59662091",
+          "artist": "Cisco Kid",
+          "title": "Pizza Man (Donk Remix)",
+          "score": 90
         },
         {
           "id": "28910076",
           "artist": "CISCO KID",
-          "title": "Pizzaman (club mix)"
+          "title": "Pizzaman (club mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Cenoginerz",
+      "title": "Git Down",
+      "candidates": [
+        {
+          "id": "11598246",
+          "artist": "CENOGINERZ",
+          "title": "Git Down (Crowded Street remix)",
+          "score": 90
         }
       ]
     },
@@ -187,7 +2245,8 @@
         {
           "id": "124055602",
           "artist": "Peran",
-          "title": "Good Time (Original Mix)"
+          "title": "Good Time (Original Mix)",
+          "score": 90
         }
       ]
     },
@@ -198,7 +2257,20 @@
         {
           "id": "113595437",
           "artist": "Lasgo",
-          "title": "Something (Extended Mix)"
+          "title": "Something (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "73958812",
+          "artist": "",
+          "title": "Klubbed Volume 6 - Something",
+          "score": 65
+        },
+        {
+          "id": "195726063",
+          "artist": "Klubbed Volume 6",
+          "title": "Something",
+          "score": 65
         }
       ]
     },
@@ -209,7 +2281,140 @@
         {
           "id": "206788929",
           "artist": "Nick Skitz",
-          "title": "Rockin' Rhymes"
+          "title": "Rockin' Rhymes",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "John the Dentist",
+      "title": "Such a Feeling",
+      "candidates": [
+        {
+          "id": "258316455",
+          "artist": "",
+          "title": "Jon The Dentist - Such A Feeling",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Citizen Caned",
+      "title": "The Journey",
+      "candidates": [
+        {
+          "id": "1966474",
+          "artist": "Loveclub",
+          "title": "The Journey",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "C.J. Stone",
+      "title": "Shining Star",
+      "candidates": [
+        {
+          "id": "126168810",
+          "artist": "CJ Stone",
+          "title": "Shining Star (Rising Star Mix)",
+          "score": 90
+        },
+        {
+          "id": "254614484",
+          "artist": "CJ Stone",
+          "title": "Shining Star (Rising Star mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Barthezz",
+      "title": "On the Move",
+      "candidates": [
+        {
+          "id": "173371070",
+          "artist": "Barthezz",
+          "title": "On The Move (Riva remix)",
+          "score": 90
+        },
+        {
+          "id": "178853677",
+          "artist": "Barthezz",
+          "title": "On The Move (Original Extended)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Mauro Picotto",
+      "title": "Pulsar (R.A.F. Remix)",
+      "candidates": [
+        {
+          "id": "119821812",
+          "artist": "Mauro Picotto",
+          "title": "Pulsar (Megavoices Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Snap",
+      "title": "Rhythm Is a Dancer",
+      "candidates": [
+        {
+          "id": "198583720",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (Sound Selektaz Mix)",
+          "score": 90
+        },
+        {
+          "id": "8714268",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (Alex K Mix)",
+          "score": 90
+        },
+        {
+          "id": "44581314",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (12'' mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Deedee",
+      "title": "The One",
+      "candidates": [
+        {
+          "id": "187636315",
+          "artist": "DEE DEE",
+          "title": "The One (extended mix)",
+          "score": 90
+        },
+        {
+          "id": "210153967",
+          "artist": "Dee - Dee",
+          "title": "The One (Natural Born Deejays Donk Edit)",
+          "score": 90
+        },
+        {
+          "id": "211506243",
+          "artist": "",
+          "title": "Dee Dee - The One (JoE TaY!oR Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Ian Van Dahl",
+      "title": "Castles in the Sky",
+      "candidates": [
+        {
+          "id": "51349344",
+          "artist": "SONICPHAZE",
+          "title": "Castles In The Sky",
+          "score": 65
         }
       ]
     },
@@ -220,7 +2425,8 @@
         {
           "id": "168386035",
           "artist": "Rank 1",
-          "title": "Such Is Life (Original Version)"
+          "title": "Such Is Life (Original Version)",
+          "score": 90
         }
       ]
     },
@@ -231,7 +2437,62 @@
         {
           "id": "107690019",
           "artist": "Ultrabeat",
-          "title": "Pretty Green Eyes (Original Mix)"
+          "title": "Pretty Green Eyes (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "161919817",
+          "artist": "Ultrabeat",
+          "title": "Pretty Green Eyes (Si D & Footrocker Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Snap",
+      "title": "Rhythm Is A Dancer (Rez Q Mix)",
+      "candidates": [
+        {
+          "id": "198583720",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (Sound Selektaz Mix)",
+          "score": 90
+        },
+        {
+          "id": "8714268",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (Alex K Mix)",
+          "score": 90
+        },
+        {
+          "id": "44581314",
+          "artist": "Snap",
+          "title": "Rhythm Is A Dancer (12'' mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Bass Toy",
+      "title": "I Take You To Love",
+      "candidates": [
+        {
+          "id": "174461478",
+          "artist": "Bass Heavy",
+          "title": "I Take You To Love",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Pianoman",
+      "title": "Blurred (Quadrasonic Remix)",
+      "candidates": [
+        {
+          "id": "107593959",
+          "artist": "Pianoman",
+          "title": "Blurred (Original Club Mix)",
+          "score": 90
         }
       ]
     },
@@ -242,7 +2503,176 @@
         {
           "id": "234905298",
           "artist": "Drunkenmunky",
-          "title": "Yeah! (Original Mix)"
+          "title": "Yeah! (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Clear Vu",
+      "title": "Angel",
+      "candidates": [
+        {
+          "id": "62081886",
+          "artist": "Shanks",
+          "title": "Angel",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Maximum Hustler / Eyeopener",
+      "title": "Open One Eye",
+      "candidates": [
+        {
+          "id": "251724621",
+          "artist": "Module One Vs Eye Opener",
+          "title": "Open One Eye",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Demand",
+      "title": "Stay With Me (Original Remix)",
+      "candidates": [
+        {
+          "id": "149493825",
+          "artist": "DJ Demand",
+          "title": "Stay With Me (Maximum Hustler Vs Mikey B Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Amen! UK",
+      "title": "Passion",
+      "candidates": [
+        {
+          "id": "87566504",
+          "artist": "",
+          "title": "Amen! UK - Passion (Original Wand Mix)",
+          "score": 90
+        },
+        {
+          "id": "143316494",
+          "artist": "Cheeky Trax 09 - Side A",
+          "title": "Passion",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Benny Benassi",
+      "title": "Satisfaction",
+      "candidates": [
+        {
+          "id": "25881008",
+          "artist": "",
+          "title": "Stu-C - Satisfaction",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Francesa & DJ Rossa",
+      "title": "You Make Me Feel Good",
+      "candidates": [
+        {
+          "id": "185627494",
+          "artist": "JK",
+          "title": "You Make Me Feel Good",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Sosumi",
+      "title": "Feel The Tribute",
+      "candidates": [
+        {
+          "id": "202513931",
+          "artist": "",
+          "title": "Sosumi - Feel The Tribute",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Maurio Pue",
+      "title": "Communication",
+      "candidates": [
+        {
+          "id": "50542009",
+          "artist": "VAN BUUREN, Armin/VERACOCHA/RIDGEWALKER",
+          "title": "Communication",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Lock ’n Load",
+      "title": "Blow Ya Mind",
+      "candidates": [
+        {
+          "id": "200490469",
+          "artist": "LOCK N LOAD",
+          "title": "Blow Ya Mind (Club Caviar mix)",
+          "score": 90
+        },
+        {
+          "id": "163725454",
+          "artist": "LOCK N LOAD",
+          "title": "Blow Ya Mind (Club Caviar mix)",
+          "score": 90
+        },
+        {
+          "id": "261822997",
+          "artist": "Lock 'N Load",
+          "title": "Blow Ya Mind (DJ Daddy Trance Extended Remix)",
+          "score": 90
+        },
+        {
+          "id": "38659847",
+          "artist": "VARIOUS",
+          "title": "Blow Ya Mind",
+          "score": 65
+        },
+        {
+          "id": "54596985",
+          "artist": "VARIOUS",
+          "title": "Blow Ya Mind",
+          "score": 65
+        },
+        {
+          "id": "166997233",
+          "artist": "Fitzy rossy B Vs Cheeze lee T",
+          "title": "Blow Ya Mind",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "The Boy Wunda",
+      "title": "Everybody",
+      "candidates": [
+        {
+          "id": "9878101",
+          "artist": "The Don Vs Josh B",
+          "title": "Everybody",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Minister man",
+      "title": "Free",
+      "candidates": [
+        {
+          "id": "72018297",
+          "artist": "",
+          "title": "Fitzy _ Rossy B - Free",
+          "score": 65
         }
       ]
     },
@@ -253,12 +2683,116 @@
         {
           "id": "179982188",
           "artist": "Paul van Dyk",
-          "title": "Another Way (Club Mix)"
+          "title": "Another Way (Club Mix)",
+          "score": 90
         },
         {
           "id": "108475416",
           "artist": "Paul van Dyk",
-          "title": "Another Way (Club Mix)"
+          "title": "Another Way (Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Golden Girls",
+      "title": "Kinetic (99)",
+      "candidates": [
+        {
+          "id": "64690913",
+          "artist": "Golden Girls",
+          "title": "Kinetic [Jensen & Carter Remix]",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "CRW",
+      "title": "I Feel Love",
+      "candidates": [
+        {
+          "id": "245780501",
+          "artist": "CRW",
+          "title": "I Feel Love (R.A.F. Zone Mix)",
+          "score": 90
+        },
+        {
+          "id": "230088527",
+          "artist": "CRW",
+          "title": "I Feel Love (P.H.A.T.T. Remix)",
+          "score": 90
+        },
+        {
+          "id": "65013459",
+          "artist": "CRW",
+          "title": "I Feel Love (Dumonde Instrumental)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Planet Perfecto",
+      "title": "Bullet in the Gun 2000",
+      "candidates": [
+        {
+          "id": "15198869",
+          "artist": "Planet Perfecto",
+          "title": "Bullet In The Gun 2000 (Rob Searle Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Kristine Blonde",
+      "title": "Love Shy",
+      "candidates": [
+        {
+          "id": "34549383",
+          "artist": "",
+          "title": "Appy - Love Shy",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Fierce",
+      "title": "Days Like That (Do You Remember)",
+      "candidates": [
+        {
+          "id": "30432400",
+          "artist": "Fierce",
+          "title": "Days Like That",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "York",
+      "title": "Farewell to the Moon",
+      "candidates": [
+        {
+          "id": "245573982",
+          "artist": "York",
+          "title": "Farewell To the Moon (En-Motion Remix)",
+          "score": 90
+        },
+        {
+          "id": "196831551",
+          "artist": "YORK",
+          "title": "Farewell To The Moon (Watergate Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Klubbheads",
+      "title": "Big Bass Bomb",
+      "candidates": [
+        {
+          "id": "210978306",
+          "artist": "Klubbheads",
+          "title": "Big Bass Bomb (DJ Boozy Woozy Bamboo Mix)",
+          "score": 90
         }
       ]
     },
@@ -269,7 +2803,356 @@
         {
           "id": "267524628",
           "artist": "Warrior",
-          "title": "Warrior (Club mix)"
+          "title": "Warrior (Club mix)",
+          "score": 90
+        },
+        {
+          "id": "149270802",
+          "artist": "Warrior",
+          "title": "Warrior (Mark Sherry Extended Remix)",
+          "score": 90
+        },
+        {
+          "id": "179524947",
+          "artist": "DJ Fitzy Vs Rossy B",
+          "title": "Warrior",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "The Thrillseekers",
+      "title": "Synaesthesia (Fly Away)",
+      "candidates": [
+        {
+          "id": "217027937",
+          "artist": "The Thrillseekers",
+          "title": "Synaesthesia (En-Motion remix)",
+          "score": 90
+        },
+        {
+          "id": "987135",
+          "artist": "The Thrillseekers",
+          "title": "Synaesthesia (Pulser Remix)",
+          "score": 90
+        },
+        {
+          "id": "136145007",
+          "artist": "The Thrillseekers",
+          "title": "Synaesthesia (Skylex Bootleg)",
+          "score": 90
+        },
+        {
+          "id": "79857129",
+          "artist": "The Thrillseekers",
+          "title": "Synaesthesia (Chris Metcalfe Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Alex K",
+      "title": "Shake It Up",
+      "candidates": [
+        {
+          "id": "120026842",
+          "artist": "Alex K",
+          "title": "Shake It Up (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Sound Design",
+      "title": "Happiness",
+      "candidates": [
+        {
+          "id": "81085806",
+          "artist": "The Rush Pusher",
+          "title": "Happiness",
+          "score": 65
+        },
+        {
+          "id": "127097647",
+          "artist": "",
+          "title": "Essential Bounce - Happiness",
+          "score": 65
+        },
+        {
+          "id": "93603591",
+          "artist": "",
+          "title": "Joe Gee - Happiness",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Lost Witness",
+      "title": "7 Colours",
+      "candidates": [
+        {
+          "id": "193319439",
+          "artist": "Lost Witness",
+          "title": "7 Colours (Angelic Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Nick Skitz",
+      "title": "Headcheck",
+      "candidates": [
+        {
+          "id": "206884411",
+          "artist": "Scott F & The R.Y.E",
+          "title": "Headcheck",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Aura",
+      "title": "Every Little Time",
+      "candidates": [
+        {
+          "id": "1661626",
+          "artist": "Alex K",
+          "title": "Every Little Time",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Lock ’n’ Load",
+      "title": "House Some More",
+      "candidates": [
+        {
+          "id": "159488227",
+          "artist": "Lock'N Load",
+          "title": "House Some More (Club Caviar Rio Mix)",
+          "score": 90
+        },
+        {
+          "id": "115276512",
+          "artist": "Lock'N Load",
+          "title": "House Some More (Club Caviar Rio Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Mario Piu",
+      "title": "The Vision",
+      "candidates": [
+        {
+          "id": "231253824",
+          "artist": "",
+          "title": "Danny Gee - The Vision",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Milk Inc.",
+      "title": "In My Eyes (Back by Demand)",
+      "candidates": [
+        {
+          "id": "136269863",
+          "artist": "MILK INC",
+          "title": "In My Eyes (extended mix)",
+          "score": 90
+        },
+        {
+          "id": "183057117",
+          "artist": "Milk Inc",
+          "title": "In My Eyes (DJC Project Mix)",
+          "score": 90
+        },
+        {
+          "id": "56433544",
+          "artist": "Milk Inc",
+          "title": "In My Eyes (Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Monster Jam",
+      "title": "Rock to the Rhythm (Blast from the Past)",
+      "candidates": [
+        {
+          "id": "207327531",
+          "artist": "Monster Jam",
+          "title": "Rock To The Rhythm",
+          "score": 90
+        },
+        {
+          "id": "202303581",
+          "artist": "Monster Jam",
+          "title": "Rock To The Rhythm",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "O.T. Quartet",
+      "title": "Hold That Sucker Down (Warp Bros Remix)",
+      "candidates": [
+        {
+          "id": "116930149",
+          "artist": "OT Quartet",
+          "title": "Hold That Sucker Down (Builds Like a Skyscrapper Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Monsoon & Dreamwurk",
+      "title": "If I Make You Mine",
+      "candidates": [
+        {
+          "id": "88546949",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "If I Make You Mine",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Junkfood Junkies",
+      "title": "The Journey",
+      "candidates": [
+        {
+          "id": "1966474",
+          "artist": "Loveclub",
+          "title": "The Journey",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Bass Heavy",
+      "title": "I Take You to Love (Remix)",
+      "candidates": [
+        {
+          "id": "174461478",
+          "artist": "Bass Heavy",
+          "title": "I Take You To Love",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Rezonance Q",
+      "title": "Someday",
+      "candidates": [
+        {
+          "id": "44984504",
+          "artist": "REZONANCE Q",
+          "title": "Someday (Rezonance Q remix)",
+          "score": 90
+        },
+        {
+          "id": "64705981",
+          "artist": "Rezonance Q",
+          "title": "Someday (Original Remix)",
+          "score": 90
+        },
+        {
+          "id": "87414735",
+          "artist": "Rezonance Q",
+          "title": "Someday (Kenny Hayes Remix)",
+          "score": 90
+        },
+        {
+          "id": "333501",
+          "artist": "rez q",
+          "title": "someday",
+          "score": 65
+        },
+        {
+          "id": "58669872",
+          "artist": "",
+          "title": "ACDIG2878 S.J.J - Someday",
+          "score": 65
+        },
+        {
+          "id": "143656083",
+          "artist": "Drake Liddell",
+          "title": "Someday",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Aquagen feat. Rozalla",
+      "title": "Everybodys Free",
+      "candidates": [
+        {
+          "id": "130918082",
+          "artist": "",
+          "title": "Pokyeo FX - Everybodys Free",
+          "score": 65
+        },
+        {
+          "id": "21789225",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Everybodys Free",
+          "score": 65
+        },
+        {
+          "id": "86775532",
+          "artist": "VoodooLover",
+          "title": "Everybody's Free",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Cheeky Trax 18",
+      "title": "Blow Ya Mind",
+      "candidates": [
+        {
+          "id": "38659847",
+          "artist": "VARIOUS",
+          "title": "Blow Ya Mind",
+          "score": 65
+        },
+        {
+          "id": "54596985",
+          "artist": "VARIOUS",
+          "title": "Blow Ya Mind",
+          "score": 65
+        },
+        {
+          "id": "166997233",
+          "artist": "Fitzy rossy B Vs Cheeze lee T",
+          "title": "Blow Ya Mind",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Masta Blasta",
+      "title": "So Emotional",
+      "candidates": [
+        {
+          "id": "216475014",
+          "artist": "Rosey & El Moff",
+          "title": "So Emotional",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "The Rezidents",
+      "title": "Baby Baby 2003",
+      "candidates": [
+        {
+          "id": "198796115",
+          "artist": "",
+          "title": "The Rezidents - Baby Baby 2003",
+          "score": 100
         }
       ]
     },
@@ -280,7 +3163,164 @@
         {
           "id": "248982668",
           "artist": "Amen",
-          "title": "Passion (Original Mix)"
+          "title": "Passion (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "143316494",
+          "artist": "Cheeky Trax 09 - Side A",
+          "title": "Passion",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Klubrockers",
+      "title": "Music Pumpin (Recall Records)",
+      "candidates": [
+        {
+          "id": "69285236",
+          "artist": "Klub Rockers",
+          "title": "Music Pumpin",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Kontact",
+      "title": "Show Me A Sign",
+      "candidates": [
+        {
+          "id": "4307214",
+          "artist": "Hodge",
+          "title": "Show Me A Sign",
+          "score": 65
+        },
+        {
+          "id": "90613682",
+          "artist": "Kontakt",
+          "title": "Show Me A Sign ()",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Klubrockers",
+      "title": "Get Up Stand Up (Recall Records)",
+      "candidates": [
+        {
+          "id": "1832382",
+          "artist": "Klubrockers",
+          "title": "Get Up Stand Up (KB Project Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "DJ Amis",
+      "title": "I Cant Stop",
+      "candidates": [
+        {
+          "id": "13725014",
+          "artist": "DJ Amis",
+          "title": "I Can't Stop (Maximum Hustler Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Ultra Beat",
+      "title": "Feelin Fine",
+      "candidates": [
+        {
+          "id": "76408043",
+          "artist": "Ultrabeat",
+          "title": "Feelin' Fine (Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Hyperlogic",
+      "title": "Only Me",
+      "candidates": [
+        {
+          "id": "206060072",
+          "artist": "Hyperlogic",
+          "title": "Only Me (Original Red Vinyl Edit)",
+          "score": 90
+        },
+        {
+          "id": "189316921",
+          "artist": "Hyperlogic",
+          "title": "Only Me (Invisible Man Remix)",
+          "score": 90
+        },
+        {
+          "id": "126296530",
+          "artist": "Hyperlogic",
+          "title": "Only Me (Donk Addiction Mix)",
+          "score": 90
+        },
+        {
+          "id": "90177842",
+          "artist": "Hyperlogic",
+          "title": "Only Me (Liam Wilson Extended Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Lock N Load",
+      "title": "Blow Ya Mind",
+      "candidates": [
+        {
+          "id": "200490469",
+          "artist": "LOCK N LOAD",
+          "title": "Blow Ya Mind (Club Caviar mix)",
+          "score": 90
+        },
+        {
+          "id": "163725454",
+          "artist": "LOCK N LOAD",
+          "title": "Blow Ya Mind (Club Caviar mix)",
+          "score": 90
+        },
+        {
+          "id": "261822997",
+          "artist": "Lock 'N Load",
+          "title": "Blow Ya Mind (DJ Daddy Trance Extended Remix)",
+          "score": 90
+        },
+        {
+          "id": "38659847",
+          "artist": "VARIOUS",
+          "title": "Blow Ya Mind",
+          "score": 65
+        },
+        {
+          "id": "54596985",
+          "artist": "VARIOUS",
+          "title": "Blow Ya Mind",
+          "score": 65
+        },
+        {
+          "id": "166997233",
+          "artist": "Fitzy rossy B Vs Cheeze lee T",
+          "title": "Blow Ya Mind",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Hard Players",
+      "title": "Joy of Music",
+      "candidates": [
+        {
+          "id": "152523340",
+          "artist": "The Hard Players",
+          "title": "Joy Of Music",
+          "score": 65
         }
       ]
     },
@@ -291,12 +3331,188 @@
         {
           "id": "207327531",
           "artist": "Monster Jam",
-          "title": "Rock To The Rhythm"
+          "title": "Rock To The Rhythm",
+          "score": 100
         },
         {
           "id": "202303581",
           "artist": "Monster Jam",
-          "title": "Rock To The Rhythm"
+          "title": "Rock To The Rhythm",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Wand",
+      "title": "Happiness",
+      "candidates": [
+        {
+          "id": "151589937",
+          "artist": "Wand",
+          "title": "Happiness (Bad Behaviour Mix)",
+          "score": 90
+        },
+        {
+          "id": "81085806",
+          "artist": "The Rush Pusher",
+          "title": "Happiness",
+          "score": 65
+        },
+        {
+          "id": "127097647",
+          "artist": "",
+          "title": "Essential Bounce - Happiness",
+          "score": 65
+        },
+        {
+          "id": "93603591",
+          "artist": "",
+          "title": "Joe Gee - Happiness",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Diddy",
+      "title": "Give Me Love",
+      "candidates": [
+        {
+          "id": "65287321",
+          "artist": "Fin Vol 24 - B2",
+          "title": "Give Me Love",
+          "score": 65
+        },
+        {
+          "id": "101029040",
+          "artist": "",
+          "title": "ACDIG3008 DJ Shivv & Regener8 - Give Me Love",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "London Fiesta",
+      "title": "Can You Feel It",
+      "candidates": [
+        {
+          "id": "158318147",
+          "artist": "Cheeky Trax 04 - Side A",
+          "title": "Can You Feel It",
+          "score": 65
+        },
+        {
+          "id": "9338099",
+          "artist": "Fin Vol 22 - B",
+          "title": "Can You Feel It",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "System F",
+      "title": "Cry",
+      "candidates": [
+        {
+          "id": "81379353",
+          "artist": "System F",
+          "title": "Cry (Original Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "232256050",
+          "artist": "",
+          "title": "Regener8 - Cry",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "666",
+      "title": "D.E.V.I.L",
+      "candidates": [
+        {
+          "id": "247485303",
+          "artist": "666",
+          "title": "D.e.v.i.l. (Michael Woods Remix)",
+          "score": 90
+        },
+        {
+          "id": "170219731",
+          "artist": "Northen Noise",
+          "title": "Devil",
+          "score": 65
+        },
+        {
+          "id": "25836294",
+          "artist": "Simonini",
+          "title": "Devil",
+          "score": 65
+        },
+        {
+          "id": "191348228",
+          "artist": "HeadzUp",
+          "title": "Devil",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Delirium",
+      "title": "Silence",
+      "candidates": [
+        {
+          "id": "26472006",
+          "artist": "SHAD SIDE",
+          "title": "Silence",
+          "score": 65
+        },
+        {
+          "id": "210369890",
+          "artist": "SHAD SIDE",
+          "title": "Silence",
+          "score": 65
+        },
+        {
+          "id": "143778215",
+          "artist": "SHAD SIDE",
+          "title": "Silence",
+          "score": 65
+        },
+        {
+          "id": "170562432",
+          "artist": "SHAD SIDE",
+          "title": "Silence",
+          "score": 65
+        },
+        {
+          "id": "161949916",
+          "artist": "Randy Katana",
+          "title": "Silence",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Hyper Go Go",
+      "title": "High",
+      "candidates": [
+        {
+          "id": "231357869",
+          "artist": "",
+          "title": "Hyper Go Go - High (Hyper Go Go High '96 Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Pianoman",
+      "title": "Blurred",
+      "candidates": [
+        {
+          "id": "107593959",
+          "artist": "Pianoman",
+          "title": "Blurred (Original Club Mix)",
+          "score": 90
         }
       ]
     },
@@ -307,7 +3523,200 @@
         {
           "id": "209423153",
           "artist": "JK",
-          "title": "Beat It (Extended Version)"
+          "title": "Beat It (Extended Version)",
+          "score": 90
+        },
+        {
+          "id": "33008508",
+          "artist": "",
+          "title": "ACDIG1800 Mike Nicholls - Beat It",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "2 Funky 2",
+      "title": "Brothers and Sisters",
+      "candidates": [
+        {
+          "id": "262388815",
+          "artist": "DJ Ectic",
+          "title": "Brothers & Sisters",
+          "score": 65
+        },
+        {
+          "id": "81388248",
+          "artist": "2 Funky 2 feat. Kathryn Dion",
+          "title": "BROTHERS AND SISTERS",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Milk Inc.",
+      "title": "In My Eyes",
+      "candidates": [
+        {
+          "id": "136269863",
+          "artist": "MILK INC",
+          "title": "In My Eyes (extended mix)",
+          "score": 90
+        },
+        {
+          "id": "183057117",
+          "artist": "Milk Inc",
+          "title": "In My Eyes (DJC Project Mix)",
+          "score": 90
+        },
+        {
+          "id": "56433544",
+          "artist": "Milk Inc",
+          "title": "In My Eyes (Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Thrill Seekers",
+      "title": "Fly Away",
+      "candidates": [
+        {
+          "id": "55912523",
+          "artist": "DJC Vs Harry Cooper",
+          "title": "Fly Away",
+          "score": 65
+        },
+        {
+          "id": "220552899",
+          "artist": "Vincent De Moor",
+          "title": "Fly Away",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Apollo",
+      "title": "Dance (With Me All Night)",
+      "candidates": [
+        {
+          "id": "250119489",
+          "artist": "APOLLO",
+          "title": "Dance (extended original mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "The Rezidents",
+      "title": "Baby Baby",
+      "candidates": [
+        {
+          "id": "259641754",
+          "artist": "The Rezidents",
+          "title": "Baby Baby (Donk Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Monsoon & Dreamwurz",
+      "title": "Get on the Source",
+      "candidates": [
+        {
+          "id": "225929161",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Get On The Source",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Play-Thing",
+      "title": "Into Space",
+      "candidates": [
+        {
+          "id": "263747681",
+          "artist": "The Bearded Lady",
+          "title": "Into Space",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Anjunabeats",
+      "title": "Volume 1",
+      "candidates": [
+        {
+          "id": "59199362",
+          "artist": "Anjunabeats",
+          "title": "Volume 1 (Above & Beyond Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "CJ Stone",
+      "title": "Infinity",
+      "candidates": [
+        {
+          "id": "193748645",
+          "artist": "CJ Stone",
+          "title": "Infinity (Cj Stone's Club Mix)",
+          "score": 90
+        },
+        {
+          "id": "205513420",
+          "artist": "Zentral",
+          "title": "Infinity",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Sound DeZign",
+      "title": "Happiness",
+      "candidates": [
+        {
+          "id": "182659992",
+          "artist": "Sound De-Zign",
+          "title": "Happiness (Coast to Coast mix)",
+          "score": 90
+        },
+        {
+          "id": "224512",
+          "artist": "Sound De-zign",
+          "title": "Happiness (Club Mix)",
+          "score": 90
+        },
+        {
+          "id": "81085806",
+          "artist": "The Rush Pusher",
+          "title": "Happiness",
+          "score": 65
+        },
+        {
+          "id": "127097647",
+          "artist": "",
+          "title": "Essential Bounce - Happiness",
+          "score": 65
+        },
+        {
+          "id": "93603591",
+          "artist": "",
+          "title": "Joe Gee - Happiness",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Cheeky Trax 9",
+      "title": "Passion",
+      "candidates": [
+        {
+          "id": "143316494",
+          "artist": "Cheeky Trax 09 - Side A",
+          "title": "Passion",
+          "score": 65
         }
       ]
     },
@@ -318,7 +3727,128 @@
         {
           "id": "101462381",
           "artist": "Trinity-X",
-          "title": "Forever (Extended Mix)"
+          "title": "Forever (Extended Mix)",
+          "score": 90
+        },
+        {
+          "id": "35153705",
+          "artist": "",
+          "title": "Trinity X - Forever (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "197715592",
+          "artist": "Trinity-X",
+          "title": "Forever (Kenny Hayes Club Vocal)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Apollo",
+      "title": "Dance With Me",
+      "candidates": [
+        {
+          "id": "169978689",
+          "artist": "Jamie Jillo",
+          "title": "Dance With Me",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Signum",
+      "title": "Coming on Strong",
+      "candidates": [
+        {
+          "id": "37441389",
+          "artist": "",
+          "title": "signum - coming on strong (original mix)",
+          "score": 90
+        },
+        {
+          "id": "59919407",
+          "artist": "Signum",
+          "title": "Coming On Strong (Stevie B Original Club Mix)",
+          "score": 90
+        },
+        {
+          "id": "230626246",
+          "artist": "The Rezidents",
+          "title": "Coming On Strong",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Q Tex",
+      "title": "Power of Love",
+      "candidates": [
+        {
+          "id": "234972774",
+          "artist": "",
+          "title": "Hodge - Power of love",
+          "score": 65
+        },
+        {
+          "id": "40638119",
+          "artist": "Hodge",
+          "title": "Power Of Love",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Beat Keeper",
+      "title": "Klubb The Music",
+      "candidates": [
+        {
+          "id": "178124312",
+          "artist": "",
+          "title": "Beat Keeper - Klubb the Music",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Sash",
+      "title": "I Believe",
+      "candidates": [
+        {
+          "id": "221136719",
+          "artist": "Cheeky Trax 39 - Side A",
+          "title": "I Believe",
+          "score": 65
+        },
+        {
+          "id": "34608125",
+          "artist": "Happy Clappers",
+          "title": "I Believe",
+          "score": 65
+        },
+        {
+          "id": "57698694",
+          "artist": "",
+          "title": "Joe Gee & DJ Brennie - I Believe",
+          "score": 65
+        },
+        {
+          "id": "173400242",
+          "artist": "",
+          "title": "Joe Gee _ DJ Brennie - I Believe",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Francesca & DJ Rossa",
+      "title": "You Make Me Feel Good",
+      "candidates": [
+        {
+          "id": "185627494",
+          "artist": "JK",
+          "title": "You Make Me Feel Good",
+          "score": 65
         }
       ]
     },
@@ -327,9 +3857,46 @@
       "title": "One More Chance",
       "candidates": [
         {
+          "id": "1039773",
+          "artist": "Space Brothers",
+          "title": "One More Chance (Rezonance Q Remix)",
+          "score": 90
+        },
+        {
           "id": "112719713",
           "artist": "Space Brothers",
-          "title": "One More Chance (Original Mix)"
+          "title": "One More Chance (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "32314906",
+          "artist": "Space Brothers",
+          "title": "One More Chance (Super8 Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Rezonance Q",
+      "title": "Bass Is Bangin",
+      "candidates": [
+        {
+          "id": "37764957",
+          "artist": "Rezonance Q",
+          "title": "Bass is Bangin' (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Cheeky Trax 23",
+      "title": "Zombie Nation",
+      "candidates": [
+        {
+          "id": "165359961",
+          "artist": "Kernkraft 400",
+          "title": "Zombie Nation",
+          "score": 65
         }
       ]
     },
@@ -340,7 +3907,32 @@
         {
           "id": "206788929",
           "artist": "Nick Skitz",
-          "title": "Rockin' Rhymes"
+          "title": "Rockin' Rhymes",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Miles",
+      "title": "Indiko",
+      "candidates": [
+        {
+          "id": "201267582",
+          "artist": "MILES",
+          "title": "Indiko (Klubbed mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Oxigen",
+      "title": "Am I On Your Mind",
+      "candidates": [
+        {
+          "id": "35798882",
+          "artist": "Sonic System",
+          "title": "Am I On Your Mind",
+          "score": 65
         }
       ]
     },
@@ -351,7 +3943,26 @@
         {
           "id": "90613682",
           "artist": "Kontakt",
-          "title": "Show Me A Sign ()"
+          "title": "Show Me A Sign ()",
+          "score": 100
+        },
+        {
+          "id": "4307214",
+          "artist": "Hodge",
+          "title": "Show Me A Sign",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Yomanda",
+      "title": "You're Free",
+      "candidates": [
+        {
+          "id": "5873569",
+          "artist": "Yomanda",
+          "title": "You're Free (Synth Mix)",
+          "score": 90
         }
       ]
     },
@@ -362,7 +3973,8 @@
         {
           "id": "241594447",
           "artist": "DJ Disco",
-          "title": "Get Up (Original Mix)"
+          "title": "Get Up (Original Mix)",
+          "score": 90
         }
       ]
     },
@@ -371,9 +3983,112 @@
       "title": "Can't Get Enough",
       "candidates": [
         {
+          "id": "243629647",
+          "artist": "",
+          "title": "DJ Welly - Can't Get Enough (Vocal Mix)",
+          "score": 90
+        },
+        {
           "id": "257661701",
           "artist": "DJ Welly",
-          "title": "Can't Get Enough (Original Mix)"
+          "title": "Can't Get Enough (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Klub Rockers",
+      "title": "Feel Da Heat",
+      "candidates": [
+        {
+          "id": "188550841",
+          "artist": "Exclamation Z",
+          "title": "Feel Da Heat",
+          "score": 65
+        },
+        {
+          "id": "248816045",
+          "artist": "Klubbrockers",
+          "title": "Feel Da Heat",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Nicolette",
+      "title": "Harden Up",
+      "candidates": [
+        {
+          "id": "163229859",
+          "artist": "Nicolette",
+          "title": "Harden Up (Skitz Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Angel One",
+      "title": "Everybody’s Free",
+      "candidates": [
+        {
+          "id": "130918082",
+          "artist": "",
+          "title": "Pokyeo FX - Everybodys Free",
+          "score": 65
+        },
+        {
+          "id": "21789225",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Everybodys Free",
+          "score": 65
+        },
+        {
+          "id": "86775532",
+          "artist": "VoodooLover",
+          "title": "Everybody's Free",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Schwede",
+      "title": "Here We Go Again",
+      "candidates": [
+        {
+          "id": "35347301",
+          "artist": "DJ Schwede",
+          "title": "Here We Go Again (Schweden Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Monsoon & Dreamworx",
+      "title": "Get On The Source",
+      "candidates": [
+        {
+          "id": "225929161",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Get On The Source",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Porn Kings",
+      "title": "Rock To The Rhythm",
+      "candidates": [
+        {
+          "id": "207327531",
+          "artist": "Monster Jam",
+          "title": "Rock To The Rhythm",
+          "score": 65
+        },
+        {
+          "id": "202303581",
+          "artist": "Monster Jam",
+          "title": "Rock To The Rhythm",
+          "score": 65
         }
       ]
     },
@@ -384,7 +4099,74 @@
         {
           "id": "61894934",
           "artist": "BCD PROJECT",
-          "title": "Do You Know (club mix)"
+          "title": "Do You Know (club mix)",
+          "score": 90
+        },
+        {
+          "id": "175598160",
+          "artist": "Acceleration DJ's",
+          "title": "Do You Know",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Tanzen",
+      "title": "Check This Out",
+      "candidates": [
+        {
+          "id": "181138442",
+          "artist": "DJ Tanzen",
+          "title": "Check This Out (Klubb mix)",
+          "score": 90
+        },
+        {
+          "id": "236563975",
+          "artist": "Exclamation Z",
+          "title": "Check This Out",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Atlantic Ocean",
+      "title": "Waterfall",
+      "candidates": [
+        {
+          "id": "203559970",
+          "artist": "Atlantic Ocean",
+          "title": "Waterfall (12'' Original Netherlands Mix)",
+          "score": 90
+        },
+        {
+          "id": "205204691",
+          "artist": "Rik Shaw",
+          "title": "Waterfall",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Hazewize",
+      "title": "You Belong To Me",
+      "candidates": [
+        {
+          "id": "190095508",
+          "artist": "Klubbed Volume 1",
+          "title": "You Belong To Me",
+          "score": 65
+        },
+        {
+          "id": "24490072",
+          "artist": "MADDOX, Paul/HYPERLOGIC/KNUCKLHEADZ/KYM AYRES/GUYVER",
+          "title": "You Belong To Me",
+          "score": 65
+        },
+        {
+          "id": "63270905",
+          "artist": "",
+          "title": "ACDIG3083 DJ Shivv & Ste Willo - You Belong To Me",
+          "score": 65
         }
       ]
     },
@@ -395,12 +4177,68 @@
         {
           "id": "149169847",
           "artist": "BK",
-          "title": "Revolution (extended edit)"
+          "title": "Revolution (extended edit)",
+          "score": 90
         },
         {
           "id": "3516177",
           "artist": "BK",
-          "title": "Revolution (extended edit)"
+          "title": "Revolution (extended edit)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "N Trance",
+      "title": "Forever",
+      "candidates": [
+        {
+          "id": "32878026",
+          "artist": "N TRANCE",
+          "title": "Forever (Voodoo & Serano mix)",
+          "score": 90
+        },
+        {
+          "id": "121445712",
+          "artist": "N TRANCE",
+          "title": "Forever (Voodoo & Serano mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "2 Bad Mice",
+      "title": "Bombscare",
+      "candidates": [
+        {
+          "id": "62249484",
+          "artist": "",
+          "title": "2 bad mice - Bombscare (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "FNP vs Kathy Brown",
+      "title": "Turn Me Out",
+      "candidates": [
+        {
+          "id": "41133965",
+          "artist": "",
+          "title": "ACDIG307 Luke Hudson & DJ Juarre - Turn Me Out",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Club Robbers",
+      "title": "Search For The Ball",
+      "candidates": [
+        {
+          "id": "153953052",
+          "artist": "Clubrobbers",
+          "title": "Search For The Ball (Pitchers Club Mix)",
+          "score": 90
         }
       ]
     },
@@ -411,7 +4249,188 @@
         {
           "id": "98695981",
           "artist": "Jurgen Vries",
-          "title": "The Theme (Original Mix)"
+          "title": "The Theme (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "The Original",
+      "title": "I Luv U Baby",
+      "candidates": [
+        {
+          "id": "139694012",
+          "artist": "The Original",
+          "title": "I Luv U Baby (Dancing Divaz Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Alison Limerick",
+      "title": "Where Love Lives",
+      "candidates": [
+        {
+          "id": "207516909",
+          "artist": "Alison Limerick",
+          "title": "Where Love Lives (1996 Dancing Divaz Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Monsoon & Dreamwurks",
+      "title": "Get On The Source",
+      "candidates": [
+        {
+          "id": "225929161",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Get On The Source",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Amis",
+      "title": "I Can't Stop",
+      "candidates": [
+        {
+          "id": "13725014",
+          "artist": "DJ Amis",
+          "title": "I Can't Stop (Maximum Hustler Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Benny Banassi",
+      "title": "Satisfaction",
+      "candidates": [
+        {
+          "id": "25881008",
+          "artist": "",
+          "title": "Stu-C - Satisfaction",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "JK",
+      "title": "Beat It (FNP RMX)",
+      "candidates": [
+        {
+          "id": "209423153",
+          "artist": "JK",
+          "title": "Beat It (Extended Version)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Onelongsausage",
+      "title": "Give It To Me Baby",
+      "candidates": [
+        {
+          "id": "139126597",
+          "artist": "One Long Sausage",
+          "title": "Give It To Me Baby",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Ultrabeat",
+      "title": "Feelin Fine (Styles RMX)",
+      "candidates": [
+        {
+          "id": "76408043",
+          "artist": "Ultrabeat",
+          "title": "Feelin' Fine (Extended Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Mad On Her",
+      "title": "Like A Prayer",
+      "candidates": [
+        {
+          "id": "49377736",
+          "artist": "Rossi Hodgson x Essential Bounce",
+          "title": "Like A Prayer",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Djn Dbc",
+      "title": "I'll Be There",
+      "candidates": [
+        {
+          "id": "109657886",
+          "artist": "",
+          "title": "Laconic Creator - I'll be there",
+          "score": 65
+        },
+        {
+          "id": "137192981",
+          "artist": "Laconic Creator",
+          "title": "I'll Be There",
+          "score": 65
+        },
+        {
+          "id": "78640028",
+          "artist": "",
+          "title": "ACDIG2294 Ady Carter - I'll Be There",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "DJ Demand",
+      "title": "Stay With Me",
+      "candidates": [
+        {
+          "id": "149493825",
+          "artist": "DJ Demand",
+          "title": "Stay With Me (Maximum Hustler Vs Mikey B Mix)",
+          "score": 90
+        },
+        {
+          "id": "147067410",
+          "artist": "John O'Callaghan & Deirdre McLaughlin",
+          "title": "Stay With Me",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "BCD Project",
+      "title": "All I Think About Is You",
+      "candidates": [
+        {
+          "id": "143293224",
+          "artist": "",
+          "title": "Ady Carter - All I Think About Is You",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Voodoo Lover",
+      "title": "How Long",
+      "candidates": [
+        {
+          "id": "5264031",
+          "artist": "Voodoo Lover",
+          "title": "How Long (Alex K Remix)",
+          "score": 90
+        },
+        {
+          "id": "246279982",
+          "artist": "",
+          "title": "ACDIG1699 Jon James - How Long",
+          "score": 65
         }
       ]
     },
@@ -422,12 +4441,356 @@
         {
           "id": "253207548",
           "artist": "Escape",
-          "title": "Flying Away (Club Mix)"
+          "title": "Flying Away (Club Mix)",
+          "score": 90
+        },
+        {
+          "id": "103607522",
+          "artist": "Escape",
+          "title": "Flying Away (DJ Welly Remix)",
+          "score": 90
+        },
+        {
+          "id": "178357155",
+          "artist": "Escape",
+          "title": "Flying Away (Extended Club Mix)",
+          "score": 90
         },
         {
           "id": "218619555",
           "artist": "Escape",
-          "title": "Flying Away (Club Mix)"
+          "title": "Flying Away (Club Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Onyx",
+      "title": "Every Little Time (Resonance Q Remix)",
+      "candidates": [
+        {
+          "id": "195532963",
+          "artist": "Onyx",
+          "title": "Every Little Time (Alex K Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Dana Rayne",
+      "title": "Object Of My Desire (Quadrasonic Remix)",
+      "candidates": [
+        {
+          "id": "67587968",
+          "artist": "Dana Rayne",
+          "title": "Object Of My Desire (Northstarz Vs PPS Mix)",
+          "score": 90
+        },
+        {
+          "id": "184259272",
+          "artist": "Dana Rayne",
+          "title": "Object Of My Desire (DJ Puddy vs Mark Simon remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Da Kandifreaks",
+      "title": "Imagine (2005)",
+      "candidates": [
+        {
+          "id": "101339148",
+          "artist": "Da Kandi Freaks",
+          "title": "Imagine",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Rythm FX",
+      "title": "Put Me In A Trance",
+      "candidates": [
+        {
+          "id": "101828785",
+          "artist": "rhythm fx",
+          "title": "put me in a trance",
+          "score": 65
+        },
+        {
+          "id": "43053589",
+          "artist": "rhythm fx",
+          "title": "put me in a trance",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Kinnaine",
+      "title": "Heaven",
+      "candidates": [
+        {
+          "id": "182767996",
+          "artist": "",
+          "title": "Kinane - Heaven",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "The Bass Freq’s",
+      "title": "You Lift Me Up",
+      "candidates": [
+        {
+          "id": "149968119",
+          "artist": "Bass Frequency",
+          "title": "You Lift Me Up",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Angel City",
+      "title": "Sunrise",
+      "candidates": [
+        {
+          "id": "39080399",
+          "artist": "Ratty",
+          "title": "Sunrise",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Gigi D’Agostino",
+      "title": "I’ll Fly With You",
+      "candidates": [
+        {
+          "id": "54643424",
+          "artist": "Gigi D'Agostino",
+          "title": "I'll Fly With You (Rezonance Q Remix)",
+          "score": 90
+        },
+        {
+          "id": "197562713",
+          "artist": "Gigi D'Agostino",
+          "title": "I'll Fly With You (Deejay B Remix) ",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Lee M",
+      "title": "Everybody’s Free",
+      "candidates": [
+        {
+          "id": "130918082",
+          "artist": "",
+          "title": "Pokyeo FX - Everybodys Free",
+          "score": 65
+        },
+        {
+          "id": "21789225",
+          "artist": "Monsoon & Dreamwurx",
+          "title": "Everybodys Free",
+          "score": 65
+        },
+        {
+          "id": "86775532",
+          "artist": "VoodooLover",
+          "title": "Everybody's Free",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Donk Monks",
+      "title": "Insane",
+      "candidates": [
+        {
+          "id": "176987673",
+          "artist": "Dark Monks",
+          "title": "Insane",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Stunt",
+      "title": "Raindrops",
+      "candidates": [
+        {
+          "id": "103937556",
+          "artist": "Stunt",
+          "title": "Raindrops (Alex K Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Club Enforcer",
+      "title": "Here To Chill (Alex K Klubbed Up Remix)",
+      "candidates": [
+        {
+          "id": "131477505",
+          "artist": "",
+          "title": "Club Enforcer - Here To Chill",
+          "score": 90
+        },
+        {
+          "id": "247798773",
+          "artist": "Club Enforcer",
+          "title": "Here To Chill (Orginial Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Livin’ Joy",
+      "title": "Dreamer",
+      "candidates": [
+        {
+          "id": "167207221",
+          "artist": "Living Joy",
+          "title": "Dreamer",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Wonky",
+      "title": "Deliver Me (Unknown Bounce Mix)",
+      "candidates": [
+        {
+          "id": "188420035",
+          "artist": "Wonky",
+          "title": "Deliver Me (Original Mix)",
+          "score": 90
+        },
+        {
+          "id": "235188235",
+          "artist": "",
+          "title": "Wonky - Deliver Me (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Bad Habit Boys",
+      "title": "Weekend",
+      "candidates": [
+        {
+          "id": "192288283",
+          "artist": "Bad Habit Boys",
+          "title": "Weekend (Exclamation Z Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Funky Choad feat. Nick Skitz",
+      "title": "The Ultimate",
+      "candidates": [
+        {
+          "id": "240867201",
+          "artist": "Exclamation Z",
+          "title": "The Ultimate",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "King Of Clubs feat. Rebecca Rudd",
+      "title": "I Need Somebody (Stevie B Remix)",
+      "candidates": [
+        {
+          "id": "187050333",
+          "artist": "King Of Clubs Feat Rebecca Rudd",
+          "title": "I Need Somebody (Stevie B Mix) ",
+          "score": 90
+        },
+        {
+          "id": "69682243",
+          "artist": "King Of Clubs Feat Rebecca Rudd",
+          "title": "I Need Somebody (Stevie B Mix) ",
+          "score": 90
+        },
+        {
+          "id": "133203514",
+          "artist": "",
+          "title": "King Of Clubs - I Need Somebody (Stevie B Remix)",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Lee S",
+      "title": "Somebody",
+      "candidates": [
+        {
+          "id": "155124766",
+          "artist": "",
+          "title": "ACDIG3571 Drake Liddell - Somebody",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Donk Monkz",
+      "title": "Energize",
+      "candidates": [
+        {
+          "id": "137471084",
+          "artist": "Donk Monkz!",
+          "title": "Energize! (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Nitra-M",
+      "title": "Shrink",
+      "candidates": [
+        {
+          "id": "3184903",
+          "artist": "Nitra M",
+          "title": "Shrink",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Bad Behaviour",
+      "title": "Touch Me",
+      "candidates": [
+        {
+          "id": "261037665",
+          "artist": "Rui Da Silva feat. Cassandra Fox",
+          "title": "Touch Me",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Pakito",
+      "title": "Living On Video",
+      "candidates": [
+        {
+          "id": "143084977",
+          "artist": "Pakito",
+          "title": "Living On Video (Alex K Klubbed Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Booty Luv",
+      "title": "Boogie 2nite",
+      "candidates": [
+        {
+          "id": "204472593",
+          "artist": "Bootyluv",
+          "title": "Boogie 2Nite (J2 Remix)",
+          "score": 90
         }
       ]
     },
@@ -438,7 +4801,152 @@
         {
           "id": "96520170",
           "artist": "Tall Paul",
-          "title": "Rock Da House (Original Mix)"
+          "title": "Rock Da House (Original Mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "DJ Blackman",
+      "title": "Sunrise",
+      "candidates": [
+        {
+          "id": "39080399",
+          "artist": "Ratty",
+          "title": "Sunrise",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Total Controle",
+      "title": "Static Bounce",
+      "candidates": [
+        {
+          "id": "75590866",
+          "artist": "",
+          "title": "Total Controle - Static Bounce",
+          "score": 100
+        },
+        {
+          "id": "178220168",
+          "artist": "Total Contrôle",
+          "title": "Static Bounce (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Apollo",
+      "title": "Dance",
+      "candidates": [
+        {
+          "id": "250119489",
+          "artist": "APOLLO",
+          "title": "Dance (extended original mix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Nitra M vs PPB",
+      "title": "State Of Music",
+      "candidates": [
+        {
+          "id": "58374492",
+          "artist": "Nitra M Vs PPB",
+          "title": "State Of Music (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Delusion",
+      "title": "Show Me Love",
+      "candidates": [
+        {
+          "id": "12629155",
+          "artist": "",
+          "title": "Delusion - Show Me Love (Hyper Deejays Rmx)",
+          "score": 90
+        },
+        {
+          "id": "178386894",
+          "artist": "",
+          "title": "ACDIG1571 Reflex - Show Me Love",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Underdog Project",
+      "title": "I Can’t Handle It",
+      "candidates": [
+        {
+          "id": "251039928",
+          "artist": "Alex K",
+          "title": "I Can't Handle It",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Armin vs J2",
+      "title": "Communication",
+      "candidates": [
+        {
+          "id": "50542009",
+          "artist": "VAN BUUREN, Armin/VERACOCHA/RIDGEWALKER",
+          "title": "Communication",
+          "score": 65
+        }
+      ]
+    },
+    {
+      "artist": "Ultrabeat vs Darren Styles",
+      "title": "Sure Feels Good (Alex K Remix) (10:23)",
+      "candidates": [
+        {
+          "id": "132479348",
+          "artist": "Ultrabeat Vs Darren Styles",
+          "title": "Sure Feels Good (Alex K Remix) (Master)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Coolio feat. Snoop Dogg",
+      "title": "Gangsta Walk (Alex K Remix)",
+      "candidates": [
+        {
+          "id": "189833490",
+          "artist": "Coolio Feat Snoop Dogg",
+          "title": "Gangsta Walk (Alex K Remix)",
+          "score": 100
+        }
+      ]
+    },
+    {
+      "artist": "Dance Assassins feat. Louise",
+      "title": "Why Oh Why (41:35)",
+      "candidates": [
+        {
+          "id": "191742229",
+          "artist": "Dance Assassins Feat Louise",
+          "title": "Why Oh Why (Alex K Remix)",
+          "score": 90
+        }
+      ]
+    },
+    {
+      "artist": "Jay Tee",
+      "title": "Engine Trouble",
+      "candidates": [
+        {
+          "id": "102991784",
+          "artist": "JayTee",
+          "title": "Engine Trouble (Donk Mix)",
+          "score": 90
         }
       ]
     }
