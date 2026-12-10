@@ -30,9 +30,16 @@ export async function onRequestPost({request,env}){
  if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply(415,{error:'JSON required'});
  const reader=request.body.getReader();let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16000){await reader.cancel();return reply(413,{error:'Too large'});}chunks.push(value);}
  const d=JSON.parse(await new Blob(chunks).text());
+ if(d.action==='simulate_rejection'){
+ const row=await env.DB.prepare('SELECT id,status FROM mix_requests WHERE id=?').bind(String(d.id||'')).first();
+ if(!row)return reply(404,{error:'Request not found'});
+ const id=crypto.randomUUID();
+ await env.DB.prepare('INSERT INTO mix_notifications (id,request_id,notification_type,recipient,delivery_status) VALUES (?,?,?,?,?)').bind(id,row.id,'SIMULATED TEST '+row.status,'brysi84@gmail.com','Rejected').run();
+ return reply(200,{simulated:true});
+ }
  if(d.action==='retry_email'){
  const failed=await env.DB.prepare('SELECT * FROM mix_notifications WHERE id=? AND delivery_status=?').bind(String(d.notification_id||''),'Rejected').first();if(!failed)return reply(409,{error:'Only confirmed rejected emails can be retried'});
- const row=await env.DB.prepare('SELECT * FROM mix_requests WHERE id=?').bind(failed.request_id).first();if(!row||!['AUTO TEST '+row.status,'TEST '+row.status].includes(failed.notification_type))return reply(409,{error:'Notification superseded or request unavailable'});
+ const row=await env.DB.prepare('SELECT * FROM mix_requests WHERE id=?').bind(failed.request_id).first();if(!row||!['AUTO TEST '+row.status,'TEST '+row.status,'SIMULATED TEST '+row.status].includes(failed.notification_type))return reply(409,{error:'Notification superseded or request unavailable'});
  const newer=await env.DB.prepare('SELECT id FROM mix_notifications WHERE request_id=? AND created_at>=? AND id<>? AND delivery_status IN (?,?,?) LIMIT 1').bind(row.id,failed.created_at,failed.id,'Accepted by provider','Sending','Unknown').first();if(newer)return reply(409,{error:'A newer or uncertain attempt exists; check history'});
  const claim=await env.DB.prepare('UPDATE mix_notifications SET delivery_status=? WHERE id=? AND delivery_status=?').bind('Rejected - retry initiated',failed.id,'Rejected').run();if(!claim.meta.changes)return reply(409,{error:'Retry already initiated'});
  return await sendPreview({snapshot:row,status:row.status,automatic:true},env,reply);
