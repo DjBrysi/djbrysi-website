@@ -30,12 +30,7 @@ export async function onRequestPost({request,env}){
  if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply(415,{error:'JSON required'});
  const reader=request.body.getReader();let size=0,chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>16000){await reader.cancel();return reply(413,{error:'Too large'});}chunks.push(value);}
  const d=JSON.parse(await new Blob(chunks).text());
- if(d.action==='test_email'){
- if(!env.RESEND_API_KEY)return reply(503,{error:'Preview email secret missing'});
- const templates={Pending:['Request received','Thanks for building your own mix! Your request is awaiting review.'],Accepted:['Your mix is accepted','Brysi has accepted your request. Get ready for some tunes!'],Scheduled:['Your mix is scheduled','Your mix has been scheduled. Follow Brysi on Twitch for upcoming live sets.'],Mixing:['Your mix is in progress','Brysi is working on your personalised mix.'],Completed:['Your mix is ready','Your personalised mix is complete. Thanks for being part of the Brysi community!'],Declined:['An update on your request','Unfortunately Brysi cannot take on your request this time. Thanks for submitting it.']};
- const status=d.status||'Pending';if(!Object.hasOwn(templates,status))return reply(400,{error:'Invalid template'});
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let row={listener_name:'Brysi Test',mix_name:'Pier Mix Test',id:'TEST'};
+ if(d.action==='test_email')return await sendPreview({id:d.id,status:d.status},env,reply);
  if(typeof d.id==='string'){row=await env.DB.prepare('SELECT listener_name,mix_name,id,mix_url,scheduled_at,mix_type FROM mix_requests WHERE id=?').bind(d.id).first();if(!row)return reply(404,{error:'Request not found'});}
  let [heading,body]=templates[status];if(status==='Scheduled'&&row.mix_type==='private')body='Your private recording has been scheduled.';let mixLink='';if(status==='Completed'&&row.mix_url){try{const u=new URL(row.mix_url);if(u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname))mixLink='<p><a style="color:#d36aff" href="'+esc(u.href)+'">Listen to your mix</a></p>'}catch{}}
  const schedule=status==='Scheduled'&&row.scheduled_at?'<p>Scheduled (UK): '+esc(new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date(row.scheduled_at+'Z'))+' (UK time)')+'</p><p>'+esc(row.mix_type==='private'?'Private recording':'Live on Twitch')+'</p>':'';
@@ -53,8 +48,21 @@ export async function onRequestPost({request,env}){
  if(d.scheduled_at!==undefined&&(typeof d.scheduled_at!=='string'||(d.scheduled_at!==''&&!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(d.scheduled_at))))return reply(400,{error:'Invalid scheduled date'});
  if(d.mix_type!==undefined&&!['live','private'].includes(d.mix_type))return reply(400,{error:'Invalid mix type'});
  if(d.status==='Scheduled'&&!d.scheduled_at)return reply(400,{error:'Choose a scheduled date and time'});
- const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,scheduled_at=COALESCE(?,scheduled_at),mix_type=COALESCE(?,mix_type),updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(d.status,d.admin_notes,d.mix_url,d.scheduled_at??null,d.mix_type??null,d.id).run();
- if(!result.meta.changes)return reply(404,{error:'Request not found'});
- return reply(200,{saved:true});
+ const before=await env.DB.prepare('SELECT * FROM mix_requests WHERE id=?').bind(d.id).first();
+ if(!before)return reply(404,{error:'Request not found'});
+ const next={...before,status:d.status,admin_notes:d.admin_notes,mix_url:d.mix_url,scheduled_at:d.scheduled_at??before.scheduled_at,mix_type:d.mix_type??before.mix_type};
+ const rescheduled=before.status==='Scheduled'&&next.status==='Scheduled'&&(before.scheduled_at!==next.scheduled_at||before.mix_type!==next.mix_type);
+ const notify=before.status!==next.status||rescheduled;
+ const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,scheduled_at=?,mix_type=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status=? AND scheduled_at IS ? AND mix_type IS ? AND admin_notes IS ? AND mix_url IS ?').bind(next.status,next.admin_notes,next.mix_url,next.scheduled_at,next.mix_type,d.id,before.status,before.scheduled_at,before.mix_type,before.admin_notes,before.mix_url).run();
+ if(!result.meta.changes)return reply(409,{error:'Request changed elsewhere; reload before saving'});
+ if(!notify)return reply(200,{saved:true,notification:'No email needed'});
+ try{const response=await sendPreview({snapshot:next,status:next.status,automatic:true,rescheduled},env,reply);const outcome=await response.json();return reply(200,{saved:true,notification:outcome.sent?'Automatic test accepted by Resend':(outcome.error||'Email failed')});}catch{return reply(200,{saved:true,notification:'Email outcome unknown; check history and Resend before retrying'});}
  }catch{return reply(500,{error:'Unable to save changes'});}
 }
+
+async function sendPreview(d,env,reply){
+ if(!env.RESEND_API_KEY)return reply(503,{error:'Preview email secret missing'});
+ const templates={Pending:['Request received','Thanks for building your own mix! Your request is awaiting review.'],Accepted:['Your mix is accepted','Brysi has accepted your request. Get ready for some tunes!'],Scheduled:['Your mix is scheduled','Your mix has been scheduled. Follow Brysi on Twitch for upcoming live sets.'],Mixing:['Your mix is in progress','Brysi is working on your personalised mix.'],Completed:['Your mix is ready','Your personalised mix is complete. Thanks for being part of the Brysi community!'],Declined:['An update on your request','Unfortunately Brysi cannot take on your request this time. Thanks for submitting it.']};
+ const status=d.status||'Pending';if(!Object.hasOwn(templates,status))return reply(400,{error:'Invalid template'});
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let row=d.snapshot||{listener_name:'Brysi Test',mix_name:'Pier Mix Test',id:'TEST'};
