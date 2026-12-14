@@ -23,7 +23,8 @@ export async function onRequest({request,env}) {
  if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers});
  if(!env.AUDIO_PREVIEWS)return new Response('Storage unavailable',{status:503,headers});
  try {if(!await authorized(request,env))return new Response('Authentication required',{status:403,headers});} catch {return new Response('Authentication required',{status:403,headers});}
- const key='test/authorised-test.mp3';
+ const id=new URL(request.url).searchParams.get('id');let key='test/authorised-test.mp3';
+ if(id!==null){if(!/^\d{1,20}$/.test(id))return new Response('Not found',{status:404,headers});const row=await env.DB.prepare('SELECT sha256 FROM member_audio_catalogue WHERE track_id=? AND enabled=1').bind(id).first().catch(()=>null);if(!row||!/^[a-f0-9]{64}$/.test(row.sha256))return new Response('Not found',{status:404,headers});key='cleared/'+id+'/'+row.sha256+'.mp3';}
  const meta=await env.AUDIO_PREVIEWS.head(key);
  if(!meta||meta.size>1000000||meta.size===0)return new Response('Test clip unavailable',{status:404,headers});
  headers.set('Content-Type','audio/mpeg');headers.set('Accept-Ranges','bytes');
