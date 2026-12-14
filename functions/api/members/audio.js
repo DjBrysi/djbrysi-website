@@ -23,7 +23,7 @@ export async function onRequest({request,env}) {
  if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers});
  if(!env.AUDIO_PREVIEWS)return new Response('Storage unavailable',{status:503,headers});
  try {if(!await authorized(request,env))return new Response('Authentication required',{status:403,headers});} catch {return new Response('Authentication required',{status:403,headers});}
- const key='test/member-authorised-test.mp3';
+ const key='test/authorised-test.mp3';
  const meta=await env.AUDIO_PREVIEWS.head(key);
  if(!meta||meta.size>1000000||meta.size===0)return new Response('Test clip unavailable',{status:404,headers});
  headers.set('Content-Type','audio/mpeg');headers.set('Accept-Ranges','bytes');
