@@ -25,8 +25,13 @@ const email=await authorized(request,env);
 if(!email)return new Response('Member authentication required',{status:403,headers});
 await env.DB.prepare("CREATE TABLE IF NOT EXISTS members (email TEXT PRIMARY KEY, display_name TEXT, status TEXT NOT NULL DEFAULT 'Invited' CHECK(status IN ('Invited','Active','Suspended')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
 if(email==='brysi84@gmail.com')await env.DB.prepare("INSERT OR IGNORE INTO members(email,display_name,status) VALUES(?,?,'Active')").bind(email,'Brysi').run();
+if(new URL(request.url).pathname==='/api/members/invite'){
+  context.data.inviteEmail=email;
+  return context.next();
+}
 const member=await env.DB.prepare("SELECT status FROM members WHERE email=?").bind(email).first();
 if(member?.status!=='Active')return new Response('Active membership required',{status:403,headers});
 }catch{return new Response('Member access unavailable',{status:503,headers});}
 return context.next();
 }
+
