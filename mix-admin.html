@@ -1,4 +1,44 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Brysi Mix Request Manager</title><link rel="stylesheet" href="/style.css"><style>body{background:#090710;color:white;font-family:system-ui}main{max-width:1100px;margin:auto;padding:24px}img{width:150px}h1{color:#d36aff}section{background:#170e23;border:1px solid #70418c;border-radius:12px;padding:20px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stats div{padding:15px;background:#241534;border-radius:8px}small{color:#cbbdd7}input,select,textarea,button{font:inherit;color:white;background:#100b19;border:1px solid #79528c;border-radius:6px;padding:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:6px 0 12px}button{cursor:pointer;margin:4px}label{display:block}.tag{font-weight:bold}textarea{min-height:80px} .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-day{min-height:60px;background:#241534;padding:5px;border-radius:5px;overflow-wrap:anywhere}.calendar-day button{width:100%;margin:3px 0;padding:4px;font-size:.75rem}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendar-today{outline:1px solid #d36aff}.calendar-event{display:block;text-align:left;width:100%;margin:6px 0}.calendar-clash{color:#ffcc66}@media(max-width:550px){.calendar-day{min-height:42px;padding:3px}.calendar-day button{font-size:.65rem;padding:2px}.calendar-grid{gap:2px}}</style><main><img src="/brysi-logo.png" alt="Brysi"><p>BRYSI • PRIVATE DJ WORKSPACE</p><h1>Mix Request Manager</h1><p><a href="mix-admin-match.html">Track Matching Manager</a></p><p>Development preview — private request manager.</p><section class="stats"><div>Pending<br>—</div><div>Accepted<br>—</div><div>Scheduled<br>—</div><div>Mixing<br>—</div><div>Completed<br>—</div><div>Declined<br>—</div></section><section><details><summary>Audio Preview Manager</summary><p>Register an uploaded, authorised recording. Registration does not enable playback.</p><label>Track ID<input id="ap-id" inputmode="numeric"></label><label>SHA-256<input id="ap-hash" maxlength="64"></label><label>Permission evidence<textarea id="ap-evidence" maxlength="2000"></textarea></label><button id="ap-register">Register disabled preview</button><button id="ap-refresh">Refresh audio list</button><label>Import cleared preview manifest (JSON)<input id="ap-file" type="file" accept=".json,application/json"></label><button id="ap-import">Import as disabled previews</button><label>Search registered tracks<input id="ap-search" type="search"></label><label>Playback status<select id="ap-filter"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></label><p id="ap-status" role="status"></p><div id="ap-list"></div></details></section><section><details><summary>Member Management</summary><p>New members start as Invited. No email is sent. Sign-in also requires Cloudflare Access permission.</p>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Brysi Control Centre</title><link rel="stylesheet" href="/style.css"><style>body{background:#090710;color:white;font-family:system-ui}main{max-width:1100px;margin:auto;padding:24px}img{width:150px}h1{color:#d36aff}section{background:#170e23;border:1px solid #70418c;border-radius:12px;padding:20px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stats div{padding:15px;background:#241534;border-radius:8px}small{color:#cbbdd7}input,select,textarea,button{font:inherit;color:white;background:#100b19;border:1px solid #79528c;border-radius:6px;padding:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:6px 0 12px}button{cursor:pointer;margin:4px}label{display:block}.tag{font-weight:bold}textarea{min-height:80px} .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-day{min-height:60px;background:#241534;padding:5px;border-radius:5px;overflow-wrap:anywhere}.calendar-day button{width:100%;margin:3px 0;padding:4px;font-size:.75rem}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendar-today{outline:1px solid #d36aff}.calendar-event{display:block;text-align:left;width:100%;margin:6px 0}.calendar-clash{color:#ffcc66}@media(max-width:550px){.calendar-day{min-height:42px;padding:3px}.calendar-day button{font-size:.65rem;padding:2px}.calendar-grid{gap:2px}}
+[hidden]{display:none!important}
+#cc-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#cc-top img{width:115px}
+#cc-top h1{font:800 clamp(24px,4vw,40px)/1.1 system-ui;letter-spacing:-1px;margin:5px 0;color:white}
+.cc-label{color:#ffab67;font:bold 12px system-ui;letter-spacing:2px}
+#cc-nav{display:flex;flex-wrap:wrap;margin:24px 0;gap:6px}
+#cc-nav button{margin:0;border:1px solid #483550;border-radius:22px;background:#1c1426;padding:10px 16px}
+#cc-nav button[aria-pressed=true],#cc-editor button[type=submit]{background:#8535c2;border-color:#b075ed}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.cc-grid>*{background:linear-gradient(125deg,#2c1a40,#1e1428);text-align:left;border:1px solid #503361;border-radius:14px;padding:16px;margin:0;color:#e8d8fb}
+.cc-grid b{display:block;font-size:30px;line-height:1.4;color:white}
+#cc-nav button:hover,.cc-grid button:hover{border-color:#ffab67}
+#cc-chart{display:flex;gap:6px;align-items:end;min-height:152px}
+#cc-chart div{flex:1;min-width:0;text-align:center;font-size:12px}
+#cc-chart i{display:block;background:linear-gradient(#ff9c55,#863ad6);border-radius:5px;margin:5px auto;max-width:58px}
+#cc-posts p{overflow-wrap:anywhere;border-bottom:1px solid #49345e;padding-bottom:10px}
+#cc-editor input[type=checkbox]{width:auto;accent-color:#be76ff}
+#cc-editor{max-width:700px}
+#cc-editor button{margin-left:0}
+#cc-home a,#cc-edit a{color:#e4b9ff}
+#cc-nav+section h2{margin-top:0}
+@media(max-width:620px){main{padding:12px}section{padding:14px}.cc-grid{grid-template-columns:1fr 1fr}.cc-grid>*{padding:10px}#cc-nav button{padding:9px 12px;font-size:14px}}
+</style><main>
+<div id="cc-top"><img src="/join?asset=logo" alt="Brysi"><div><span class="cc-label">DJ BRYSI / PREVIEW</span><h1>Control Centre</h1></div><button id="cc-refresh">Refresh overview</button></div>
+<div id="cc-nav" role="navigation" aria-label="Control Centre"></div>
+<p id="cc-msg" role="status"></p>
+<section id="cc-home"><h2>Overview</h2><div class="cc-grid" id="cc-summary"></div>
+<h3>Upcoming events</h3><div id="cc-next"></div>
+<p><a href="/" target="_blank" rel="noopener">Preview website ↗</a> · <a href="/members" target="_blank" rel="noopener">Club Brysi ↗</a> · <a href="mix-admin-match.html">Track matching ↗</a></p></section>
+<section id="cc-analytics" hidden><h2>Website activity</h2><p>Last seven days</p><div class="cc-grid" id="cc-trends"></div><h3>Homepage views</h3><div id="cc-chart"></div><small>UTC dates. Counts page loads including refreshes from deployment onwards. No visitor identifiers or cookies are collected by this counter.</small></section>
+<section id="cc-edit" hidden><h2 id="cc-heading"></h2><div id="cc-posts"></div>
+<form id="cc-editor">
+<label>Title<input id="cc-title" maxlength="100" required></label>
+<label id="cc-date">Event date (UK)<input id="cc-day" type="date"></label>
+<label>Details<textarea maxlength="400" id="cc-details"></textarea></label>
+<label>Optional HTTPS link<input id="cc-link" type="url" placeholder="https://"></label>
+<label><input id="cc-published" type="checkbox"> Show on preview website</label>
+<button type="submit">Save changes</button><button type="button" id="cc-reset">New event</button>
+<p id="cc-result" role="status"></p></form></section>
+<section id="cc-stats" class="stats"><div>Pending<br>—</div><div>Accepted<br>—</div><div>Scheduled<br>—</div><div>Mixing<br>—</div><div>Completed<br>—</div><div>Declined<br>—</div></section><section id="cc-audio"><details><summary>Audio Preview Manager</summary><p>Register an uploaded, authorised recording. Registration does not enable playback.</p><label>Track ID<input id="ap-id" inputmode="numeric"></label><label>SHA-256<input id="ap-hash" maxlength="64"></label><label>Permission evidence<textarea id="ap-evidence" maxlength="2000"></textarea></label><button id="ap-register">Register disabled preview</button><button id="ap-refresh">Refresh audio list</button><label>Import cleared preview manifest (JSON)<input id="ap-file" type="file" accept=".json,application/json"></label><button id="ap-import">Import as disabled previews</button><label>Search registered tracks<input id="ap-search" type="search"></label><label>Playback status<select id="ap-filter"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></label><p id="ap-status" role="status"></p><div id="ap-list"></div></details></section><section id="cc-members"><details><summary>Member Management</summary><p>New members start as Invited. No email is sent. Sign-in also requires Cloudflare Access permission.</p>
 <details id="mi"><summary>Invite via WhatsApp</summary>
 <p>One person per link. Expires after 48 hours. Anyone with the link and access to member sign-in can claim it. Share privately.</p>
 <label><input style="width:auto" type="checkbox" id="mi-approval" checked> Require my approval before activation</label>
@@ -10,7 +50,7 @@
 <label>Email<input id="mm-email" required type="email" maxlength="254"></label>
 <label>Display name (optional)<input id="mm-name" maxlength="100"></label>
 <button>Add member</button></form>
-<p role="status" id="mm-message"></p><button type="button" id="mm-refresh">Refresh members</button><label>Search members<input id="mm-search" type="search"></label><p id="mm-status" role="status"></p><div id="mm-list"></div><div id="mm-history"></div></details></section><section><h2>Mix calendar</h2><div class="calendar-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div><div id="calendarGrid" class="calendar-grid"></div><h3>Upcoming mixes</h3><div id="upcomingMixes"></div><small>UK dates and times. Same-day bookings are flagged for review; durations are not yet tracked. Based on the 100 most recent requests.</small></section><section><h2>Incoming requests</h2><label>Preview notification template<select id="emailTemplate"><option>Pending</option><option>Accepted</option><option>Scheduled</option><option>Mixing</option><option>Completed</option><option>Declined</option></select></label><button id="testEmail">Send template test to Brysi</button><p id="emailFeedback" role="status"></p><p id='message'>Loading requests…</p><label>Search requests<input id="search" type="search" placeholder="Name, mix or reference"></label><label>Filter status<select id="filter"><option value="">All statuses</option></select></label><small>Showing up to 100 recent requests. Save changes on each request before filtering.</small><div id="requests"></div></section></main><script>
+<p role="status" id="mm-message"></p><button type="button" id="mm-refresh">Refresh members</button><label>Search members<input id="mm-search" type="search"></label><p id="mm-status" role="status"></p><div id="mm-list"></div><div id="mm-history"></div></details></section><section id="cc-calendar"><h2>Mix calendar</h2><div class="calendar-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div><div id="calendarGrid" class="calendar-grid"></div><h3>Upcoming mixes</h3><div id="upcomingMixes"></div><small>UK dates and times. Same-day bookings are flagged for review; durations are not yet tracked. Based on the 100 most recent requests.</small></section><section id="cc-requests"><h2>Incoming requests</h2><label>Preview notification template<select id="emailTemplate"><option>Pending</option><option>Accepted</option><option>Scheduled</option><option>Mixing</option><option>Completed</option><option>Declined</option></select></label><button id="testEmail">Send template test to Brysi</button><p id="emailFeedback" role="status"></p><p id='message'>Loading requests…</p><label>Search requests<input id="search" type="search" placeholder="Name, mix or reference"></label><label>Filter status<select id="filter"><option value="">All statuses</option></select></label><small>Showing up to 100 recent requests. Save changes on each request before filtering.</small><div id="requests"></div></section></main><script>
 const testEmail=document.getElementById("testEmail"),emailFeedback=document.getElementById("emailFeedback");testEmail.onclick=async()=>{testEmail.disabled=true;emailFeedback.textContent="Sending…";try{const r=await fetch("/api/mix-admin",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"test_email",status:document.getElementById("emailTemplate").value})});const d=await r.json();if(!r.ok||!d.sent)throw Error(d.error||"Test failed");emailFeedback.textContent="Accepted by Resend. Check your Gmail inbox."}catch(e){emailFeedback.textContent=e.message}finally{testEmail.disabled=false}};
 
 const msg=document.getElementById('message'),list=document.getElementById('requests'),search=document.getElementById('search'),filter=document.getElementById('filter');const statuses=['Pending','Accepted','Scheduled','Mixing','Completed','Declined'];const colors=['#ffcc66','#83c9ff','#c7a4ff','#ff9b50','#86e6a1','#ff9999'];let requests=[],notifications=[],dirty=new Set();
@@ -207,5 +247,103 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
   el('search').oninput=render;
   el('refresh').onclick=()=>run();
   el('refresh').closest('details').addEventListener('toggle',e=>{if(e.target.open)run();});
+})();
+</script><script>
+(()=>{
+const $=key=>document.getElementById('cc-'+key);
+const panels={home:'Overview',requests:'Mix requests',calendar:'Calendar',members:'Members & invites',audio:'Audio previews',analytics:'Analytics',event:'Events',notice:'Homepage'};
+const node=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
+let tab='',posts=[],editing=null,dirty=false,loaded=false,seq=0;
+function edit(post){
+ editing=post;dirty=false;
+ for(const k of ['title','day','details','link'])$(k).value=post?.[k]||'';
+ $('published').checked=!!post?.published;
+ $('result').textContent='';
+}
+function drawEditor(){
+ const event=tab==='event';
+ $('heading').textContent=event?'Featured events':'Homepage announcement';
+ $('date').hidden=$('reset').hidden=!event;
+ $('day').required=event;
+ $('posts').replaceChildren(node('p',event?'Featured events appear above the Skiddle listings until the end of their UK date.':'One announcement appears below the homepage introduction.'));
+ if(event)for(const p of posts.filter(p=>p.kind==='event')){
+   const row=node('p',p.day+' · '+p.title+' · '+(p.published?'Published':'Draft'));
+   const b=node('button','Edit');
+   b.onclick=()=>{if(!dirty||confirm('Discard unsaved edits?'))edit(p);};
+   row.append(b);$('posts').append(row);
+ }
+ if(!dirty)edit(event?null:posts.find(p=>p.kind==='notice'));
+}
+function show(key){
+ if(!Object.hasOwn(panels,key)||tab===key)return;
+ if(dirty&&!confirm('Discard unsaved edits?'))return;
+ dirty=false;tab=key;
+ for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio']){
+   $(k).hidden=!(key===k||k==='stats'&&key==='requests'||k==='edit'&&['event','notice'].includes(key));
+ }
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
+ if(key==='members'||key==='audio')$(key).querySelector('details').open=true;
+ if(key==='audio')document.getElementById('ap-refresh').click();
+ if(!$('edit').hidden)drawEditor();
+ if(key==='analytics'||key==='home'||!loaded)load();
+}
+for(const [key,label] of Object.entries(panels)){
+ const b=node('button',label);b.dataset.key=key;b.onclick=()=>show(key);$('nav').append(b);
+}
+function metric(container,label,value,target){
+ const el=node(target?'button':'div',label);el.append(node('b',value??'—'));
+ if(target)el.onclick=()=>show(target);
+ $(container).append(el);
+}
+async function api(body){
+ const r=await fetch('/api/mix-admin/control',{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+ const data=await r.json().catch(()=>null);
+ if(!r.ok||!data)throw Error(data?.error||'Refresh your admin sign-in.');
+ return data;
+}
+async function load(){
+ const id=++seq;
+ $('msg').textContent='Refreshing overview…';
+ try{
+   const data=await api();
+   if(id!==seq)return;
+   posts=data.posts;loaded=true;
+   const s=data.stats;
+   $('summary').replaceChildren();$('trends').replaceChildren();
+   for(const [label,key,target] of [['Pending mixes','pending','requests'],['Active members','members','members'],['Invited members','invited','members'],['Open invite links','links','members'],['Enabled previews','audio','audio']])metric('summary',label,s[key],target);
+   for(const [label,key] of [['Sign-ins','sessions'],['Members signing in','listeners'],['Memberships created','joined'],['Mix requests','mixes']])metric('trends',label,s[key]);
+   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const upcoming=posts.filter(p=>p.kind==='event'&&p.published&&p.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
+   $('next').textContent=upcoming.length?'':'No upcoming featured events.';
+   for(const p of upcoming.slice(0,5))$('next').append(node('p',p.day+' · '+p.title));
+   $('chart').replaceChildren();
+   if(!s.daily?.length)$('chart').textContent='No homepage counts available yet.';
+   else for(let i=6;i>=0;i--){
+     const date=new Date(Date.now()-i*86400000).toISOString().slice(0,10);
+     const n=s.daily.find(d=>d.day===date)?.n??0;
+     const bar=node('div',n),fill=node('i','');
+     fill.style.height=(100*n/Math.max(1,...s.daily.map(d=>d.n)))+'px';
+     bar.append(fill,date.slice(8)+'/'+date.slice(5,7));$('chart').append(bar);
+   }
+   $('msg').textContent='Overview updated '+new Date().toLocaleTimeString('en-GB')+' · A dash means data is unavailable.';
+   if(!$('edit').hidden&&!dirty)drawEditor();
+ }catch(e){if(seq===id)$('msg').textContent=e.message;}
+}
+$('editor').oninput=()=>dirty=true;
+$('refresh').onclick=load;
+$('reset').onclick=()=>{if(!dirty||confirm('Discard unsaved edits?'))edit(null);};
+$('editor').onsubmit=async e=>{
+ e.preventDefault();
+ if(!loaded){$('result').textContent='Refresh the overview first.';return;}
+ const body={kind:tab,id:editing?.id,revision:editing?.revision||0,published:$('published').checked};
+ for(const k of ['title','day','details','link'])body[k]=$(k).value;
+ $('edit').inert=$('nav').inert=true;
+ try{
+   await api(body);dirty=false;await load();
+   $('result').textContent=body.published?'Saved to the preview website.':'Saved and hidden from the preview website.';
+ }catch(err){$('result').textContent=err.message;}
+ finally{$('edit').inert=$('nav').inert=false;}
+};
+show('home');
 })();
 </script></html>
