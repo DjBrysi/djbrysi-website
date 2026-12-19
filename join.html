@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Join DJ Brysi</title>
+<style>body{background:#0c0813;color:white;font:18px/1.6 system-ui;margin:10vh auto;padding:20px;max-width:460px}main{border:1px solid #74418c;border-radius:22px;background:#191123;padding:26px;overflow-wrap:anywhere}strong{color:#ef91ff;letter-spacing:.15em}a,button,input{display:block;font:inherit;color:white;background:#76259c;border:0;border-radius:10px;padding:12px;margin-top:14px;text-align:center;text-decoration:none;cursor:pointer}input{background:#302540;width:100%;box-sizing:border-box;text-align:left}[hidden]{display:none}</style>
+<main><strong>DJ BRYSI</strong><h1>Member invitation</h1>
+<p id="info" role="status">Open the full invitation link to join.</p>
+<a id="login" hidden href="/api/members/invite">Verify my email</a>
+<form hidden><label>Display name<input required maxlength="100" autocomplete="nickname"></label><button>Accept invitation</button></form>
+<a id="members" hidden href="/members">Open members area</a></main>
+<script>
+(async()=>{
+ const info=document.querySelector('#info'), login=document.querySelector('#login'), form=document.querySelector('form');
+ const key='brysiInvite';
+ try{
+   if(location.hash){
+     sessionStorage.setItem(key,location.hash.slice(1));
+     history.replaceState(null,'','/join');
+   }
+   const token=sessionStorage.getItem(key);
+   if(!/^[a-f0-9]{64}$/.test(token||''))return;
+   async function post(fields){
+     const r=await fetch('/api/members/invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,...fields})});
+     const d=await r.json().catch(()=>null);
+     if(!r.ok||!d)throw Error(d?.error||'Please verify your email again.');
+     return d;
+   }
+   login.hidden=false;
+   info.textContent='Verify your email, then choose your display name. This link works once and expires 48 hours after creation.';
+   if(!location.search.includes('verified=1'))return;
+   const {email}=await post({});
+   login.hidden=true;
+   info.textContent='Joining as '+email+'. Brysi will see your name and email.';
+   form.hidden=false;
+   form.onsubmit=async e=>{
+     e.preventDefault();
+     const button=form.querySelector('button');
+     button.disabled=true;
+     try{
+       const {pending}=await post({confirmEmail:email,name:form.querySelector('input').value});
+       sessionStorage.removeItem(key);
+       form.hidden=true;
+       info.textContent=pending?'Thanks! Your membership is awaiting approval.':'Welcome! Your membership is active.';
+       document.querySelector('#members').hidden=pending;
+     }catch(err){info.textContent=err.message;button.disabled=false;login.hidden=false;}
+   };
+ }catch(err){info.textContent=err.message;}
+})();
+</script></html>
