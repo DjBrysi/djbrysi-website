@@ -1,4 +1,9 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Brysi Mix Request Manager</title><link rel="stylesheet" href="/style.css"><style>body{background:#090710;color:white;font-family:system-ui}main{max-width:1100px;margin:auto;padding:24px}img{width:150px}h1{color:#d36aff}section{background:#170e23;border:1px solid #70418c;border-radius:12px;padding:20px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stats div{padding:15px;background:#241534;border-radius:8px}small{color:#cbbdd7}input,select,textarea,button{font:inherit;color:white;background:#100b19;border:1px solid #79528c;border-radius:6px;padding:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:6px 0 12px}button{cursor:pointer;margin:4px}label{display:block}.tag{font-weight:bold}textarea{min-height:80px} .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-day{min-height:60px;background:#241534;padding:5px;border-radius:5px;overflow-wrap:anywhere}.calendar-day button{width:100%;margin:3px 0;padding:4px;font-size:.75rem}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendar-today{outline:1px solid #d36aff}.calendar-event{display:block;text-align:left;width:100%;margin:6px 0}.calendar-clash{color:#ffcc66}@media(max-width:550px){.calendar-day{min-height:42px;padding:3px}.calendar-day button{font-size:.65rem;padding:2px}.calendar-grid{gap:2px}}</style><main><img src="/brysi-logo.png" alt="Brysi"><p>BRYSI • PRIVATE DJ WORKSPACE</p><h1>Mix Request Manager</h1><p><a href="mix-admin-match.html">Track Matching Manager</a></p><p>Development preview — private request manager.</p><section class="stats"><div>Pending<br>—</div><div>Accepted<br>—</div><div>Scheduled<br>—</div><div>Mixing<br>—</div><div>Completed<br>—</div><div>Declined<br>—</div></section><section><details><summary>Audio Preview Manager</summary><p>Register an uploaded, authorised recording. Registration does not enable playback.</p><label>Track ID<input id="ap-id" inputmode="numeric"></label><label>SHA-256<input id="ap-hash" maxlength="64"></label><label>Permission evidence<textarea id="ap-evidence" maxlength="2000"></textarea></label><button id="ap-register">Register disabled preview</button><button id="ap-refresh">Refresh audio list</button><label>Import cleared preview manifest (JSON)<input id="ap-file" type="file" accept=".json,application/json"></label><button id="ap-import">Import as disabled previews</button><label>Search registered tracks<input id="ap-search" type="search"></label><label>Playback status<select id="ap-filter"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></label><p id="ap-status" role="status"></p><div id="ap-list"></div></details></section><section><details><summary>Member Management</summary><p>Private directory. Request history does not establish membership or grant access.</p><button type="button" id="mm-refresh">Refresh members</button><label>Search members<input id="mm-search" type="search"></label><p id="mm-status" role="status"></p><div id="mm-list"></div><div id="mm-history"></div></details></section><section><h2>Mix calendar</h2><div class="calendar-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div><div id="calendarGrid" class="calendar-grid"></div><h3>Upcoming mixes</h3><div id="upcomingMixes"></div><small>UK dates and times. Same-day bookings are flagged for review; durations are not yet tracked. Based on the 100 most recent requests.</small></section><section><h2>Incoming requests</h2><label>Preview notification template<select id="emailTemplate"><option>Pending</option><option>Accepted</option><option>Scheduled</option><option>Mixing</option><option>Completed</option><option>Declined</option></select></label><button id="testEmail">Send template test to Brysi</button><p id="emailFeedback" role="status"></p><p id='message'>Loading requests…</p><label>Search requests<input id="search" type="search" placeholder="Name, mix or reference"></label><label>Filter status<select id="filter"><option value="">All statuses</option></select></label><small>Showing up to 100 recent requests. Save changes on each request before filtering.</small><div id="requests"></div></section></main><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Brysi Mix Request Manager</title><link rel="stylesheet" href="/style.css"><style>body{background:#090710;color:white;font-family:system-ui}main{max-width:1100px;margin:auto;padding:24px}img{width:150px}h1{color:#d36aff}section{background:#170e23;border:1px solid #70418c;border-radius:12px;padding:20px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stats div{padding:15px;background:#241534;border-radius:8px}small{color:#cbbdd7}input,select,textarea,button{font:inherit;color:white;background:#100b19;border:1px solid #79528c;border-radius:6px;padding:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:6px 0 12px}button{cursor:pointer;margin:4px}label{display:block}.tag{font-weight:bold}textarea{min-height:80px} .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-day{min-height:60px;background:#241534;padding:5px;border-radius:5px;overflow-wrap:anywhere}.calendar-day button{width:100%;margin:3px 0;padding:4px;font-size:.75rem}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendar-today{outline:1px solid #d36aff}.calendar-event{display:block;text-align:left;width:100%;margin:6px 0}.calendar-clash{color:#ffcc66}@media(max-width:550px){.calendar-day{min-height:42px;padding:3px}.calendar-day button{font-size:.65rem;padding:2px}.calendar-grid{gap:2px}}</style><main><img src="/brysi-logo.png" alt="Brysi"><p>BRYSI • PRIVATE DJ WORKSPACE</p><h1>Mix Request Manager</h1><p><a href="mix-admin-match.html">Track Matching Manager</a></p><p>Development preview — private request manager.</p><section class="stats"><div>Pending<br>—</div><div>Accepted<br>—</div><div>Scheduled<br>—</div><div>Mixing<br>—</div><div>Completed<br>—</div><div>Declined<br>—</div></section><section><details><summary>Audio Preview Manager</summary><p>Register an uploaded, authorised recording. Registration does not enable playback.</p><label>Track ID<input id="ap-id" inputmode="numeric"></label><label>SHA-256<input id="ap-hash" maxlength="64"></label><label>Permission evidence<textarea id="ap-evidence" maxlength="2000"></textarea></label><button id="ap-register">Register disabled preview</button><button id="ap-refresh">Refresh audio list</button><label>Import cleared preview manifest (JSON)<input id="ap-file" type="file" accept=".json,application/json"></label><button id="ap-import">Import as disabled previews</button><label>Search registered tracks<input id="ap-search" type="search"></label><label>Playback status<select id="ap-filter"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></label><p id="ap-status" role="status"></p><div id="ap-list"></div></details></section><section><details><summary>Member Management</summary><p>New members start as Invited. No email is sent. Sign-in also requires Cloudflare Access permission.</p>
+<form id="mm-form">
+<label>Email<input id="mm-email" required type="email" maxlength="254"></label>
+<label>Display name (optional)<input id="mm-name" maxlength="100"></label>
+<button>Add member</button></form>
+<p role="status" id="mm-message"></p><button type="button" id="mm-refresh">Refresh members</button><label>Search members<input id="mm-search" type="search"></label><p id="mm-status" role="status"></p><div id="mm-list"></div><div id="mm-history"></div></details></section><section><h2>Mix calendar</h2><div class="calendar-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div><div id="calendarGrid" class="calendar-grid"></div><h3>Upcoming mixes</h3><div id="upcomingMixes"></div><small>UK dates and times. Same-day bookings are flagged for review; durations are not yet tracked. Based on the 100 most recent requests.</small></section><section><h2>Incoming requests</h2><label>Preview notification template<select id="emailTemplate"><option>Pending</option><option>Accepted</option><option>Scheduled</option><option>Mixing</option><option>Completed</option><option>Declined</option></select></label><button id="testEmail">Send template test to Brysi</button><p id="emailFeedback" role="status"></p><p id='message'>Loading requests…</p><label>Search requests<input id="search" type="search" placeholder="Name, mix or reference"></label><label>Filter status<select id="filter"><option value="">All statuses</option></select></label><small>Showing up to 100 recent requests. Save changes on each request before filtering.</small><div id="requests"></div></section></main><script>
 const testEmail=document.getElementById("testEmail"),emailFeedback=document.getElementById("emailFeedback");testEmail.onclick=async()=>{testEmail.disabled=true;emailFeedback.textContent="Sending…";try{const r=await fetch("/api/mix-admin",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"test_email",status:document.getElementById("emailTemplate").value})});const d=await r.json();if(!r.ok||!d.sent)throw Error(d.error||"Test failed");emailFeedback.textContent="Accepted by Resend. Check your Gmail inbox."}catch(e){emailFeedback.textContent=e.message}finally{testEmail.disabled=false}};
 
 const msg=document.getElementById('message'),list=document.getElementById('requests'),search=document.getElementById('search'),filter=document.getElementById('filter');const statuses=['Pending','Accepted','Scheduled','Mixing','Completed','Declined'];const colors=['#ffcc66','#83c9ff','#c7a4ff','#ff9b50','#86e6a1','#ff9999'];let requests=[],notifications=[],dirty=new Set();
@@ -38,5 +43,112 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
 </script><script>
 (()=>{const el=id=>document.getElementById(id),status=el('ap-status');let busy=false,tracks=new Map();fetch('/brysi-catalogue.json').then(r=>r.json()).then(d=>{tracks=new Map(d.map(t=>[String(t.id),t]));}).catch(()=>{});function filterRows(){const q=el('ap-search').value.toLowerCase(),f=el('ap-filter').value;for(const p of el('ap-list').children)p.hidden=!p.textContent.toLowerCase().includes(q)||(f!==''&&p.dataset.enabled!==f)}el('ap-search').oninput=el('ap-filter').onchange=filterRows;async function run(payload){if(busy)return;busy=true;status.textContent='Loading…';try{const r=await fetch('/api/mix-admin/audio-catalogue',payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');const list=el('ap-list');list.replaceChildren();status.textContent=d.rows.length+' registered · '+d.rows.filter(x=>x.enabled).length+' enabled';for(const row of d.rows){const p=document.createElement('p'),b=document.createElement('button');const t=tracks.get(String(row.track_id));p.dataset.enabled=String(Number(row.enabled));p.textContent=(t?t.artist+' – '+t.title+' · ':'')+row.track_id+' · '+(row.enabled?'Enabled':'Disabled')+' · '+row.permission_evidence+' ';b.textContent=row.enabled?'Disable':'Enable';b.onclick=()=>{if(!row.enabled&&!confirm('Confirm you hold permission to stream this recording to members.'))return;run({id:row.track_id,sha256:row.sha256,action:row.enabled?'disable':'enable',confirm:true})};p.append(b);list.append(p)}filterRows()}catch(e){status.textContent=e.message||'Audio manager unavailable'}finally{busy=false}}el('ap-import').onclick=async()=>{if(busy)return;const file=el('ap-file').files[0];if(!file||file.size>5000000){status.textContent='Choose a JSON manifest under 5 MB.';return}let rows;try{const d=JSON.parse(await file.text());rows=Array.isArray(d)?d:Array.isArray(d?.tracks)?d.tracks:d&&typeof d==='object'?Object.entries(d).map(([id,t])=>({...t,id})):null;if(!Array.isArray(rows)||!rows.length||rows.length>5000||rows.some(t=>!t||!/^\d+$/.test(String(t.id??''))||!/^[a-f0-9]{64}$/i.test(String(t.sha256??''))||typeof t.permission_evidence!=='string'||!t.permission_evidence.trim()))throw Error();}catch{status.textContent='Invalid publication manifest: track ID, SHA-256 and permission evidence are required.';return}if(!confirm('Register '+rows.length+' manifest entries as disabled previews? Existing registrations will be left unchanged.'))return;busy=true;let ok=0,failed=0,skipped=0;const errors=[];try{const initial=await fetch('/api/mix-admin/audio-catalogue',{cache:'no-store'});if(!initial.ok)throw Error('Cannot read existing registrations');const existing=new Set((await initial.json()).rows.map(x=>String(x.track_id)));for(const t of rows){const id=String(t.id??'');if(existing.has(id)){skipped++;continue}try{const r=await fetch('/api/mix-admin/audio-catalogue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'register',id,sha256:t.sha256,evidence:t.permission_evidence})});if(!r.ok)throw Error((await r.json()).error||'Failed');ok++;existing.add(id);}catch(e){failed++;if(errors.length<10)errors.push(id+': '+e.message)}status.textContent='Import: '+(ok+failed+skipped)+' / '+rows.length;} }catch(e){errors.push(e.message)}finally{busy=false;await run();status.textContent+=' · Imported '+ok+' · Skipped '+skipped+' · Failed '+failed+(errors.length?' · '+errors.join('; '):'');}};el('ap-refresh').onclick=()=>run();el('ap-register').onclick=()=>run({action:'register',id:el('ap-id').value.trim(),sha256:el('ap-hash').value.trim(),evidence:el('ap-evidence').value.trim()});})();
 </script><script>
-(()=>{const el=id=>document.getElementById(id);let rows=[],sequence=0;const status=el('mm-status'),list=el('mm-list'),history=el('mm-history');async function get(email){const r=await fetch('/api/mix-admin/members'+(email?'?email='+encodeURIComponent(email):''),{cache:'no-store'});if(!r.ok)throw Error('Member directory unavailable');return r.json()}function render(){list.replaceChildren();const q=el('mm-search').value.trim().toLowerCase();for(const m of rows){if(![m.email,m.display_name,m.status].join(' ').toLowerCase().includes(q))continue;const p=document.createElement('p'),b=document.createElement('button');p.textContent=[m.email,m.display_name,m.status,m.joined_at?'Joined '+m.joined_at:'No membership date',m.request_count+' requests'].filter(Boolean).join(' · ')+' ';b.textContent='View requests';b.onclick=async()=>{const n=++sequence;history.textContent='Loading requests…';try{const d=await get(m.email);if(n!==sequence)return;history.replaceChildren();const h=document.createElement('h3');h.textContent=m.email+' – recent requests';history.append(h);if(!d.requests.length)history.append('No requests');for(const x of d.requests){const line=document.createElement('p');line.textContent=[x.mix_name,x.status,x.track_count+' tracks',x.created_at].join(' · ');history.append(line)}}catch(e){if(n===sequence)history.textContent=e.message}};p.append(b);list.append(p)}}async function load(){++sequence;history.replaceChildren();status.textContent='Loading…';try{rows=(await get()).members;status.textContent=rows.length+' contacts · '+rows.filter(m=>m.status==='Active').length+' active · '+rows.filter(m=>m.status==='Invited').length+' invited · '+rows.filter(m=>m.status==='Suspended').length+' suspended · '+rows.filter(m=>m.status==='Unregistered').length+' unregistered';render()}catch(e){rows=[];render();status.textContent=e.message}}el('mm-search').oninput=render;el('mm-refresh').onclick=load;el('mm-refresh').closest('details').addEventListener('toggle',e=>{if(e.target.open)load()});})();
+(()=>{
+  const el=id=>document.getElementById('mm-'+id);
+  const list=el('list'), message=el('message'), history=el('history');
+  let rows=[], busy=false, sequence=0;
+  function node(tag,label){
+    const item=document.createElement(tag);
+    item.textContent=label;
+    return item;
+  }
+  async function api(query='',data){
+    const response=await fetch('/api/mix-admin/members'+query,{
+      cache:'no-store',
+      ...(data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+    });
+    const result=await response.json().catch(()=>null);
+    if(!response.ok||!result)throw Error(result?.error||'Check your admin login and refresh.');
+    return result;
+  }
+  async function details(email){
+    const id=++sequence;
+    history.textContent='Loading…';
+    try{
+      const {requests,audit=[]}=await api('?email='+encodeURIComponent(email));
+      if(id!==sequence)return;
+      history.replaceChildren(node('h3',email),node('h4','Recent membership changes (UTC)'));
+      if(!audit.length)history.append('No changes recorded');
+      for(const a of audit){
+        const change=a.action==='edit'?[a.old_name||'(blank)',a.new_name||'(blank)']:
+          [a.old_status||'Unregistered',a.new_status];
+        history.append(node('p',[a.created_at,a.actor,a.action,change.join(' → ')].join(' · ')));
+      }
+      history.append(node('h4','Recent requests'));
+      if(!requests.length)history.append('No requests');
+      for(const x of requests)history.append(node('p',[x.mix_name,x.status,x.track_count+' tracks',x.created_at].join(' · ')));
+      history.scrollIntoView({block:'nearest'});
+    }catch(e){if(id===sequence)history.textContent=e.message;}
+  }
+  function render(){
+    list.replaceChildren();
+    const q=el('search').value.trim().toLowerCase();
+    for(const m of rows){
+      if(![m.email,m.display_name,m.status].join(' ').toLowerCase().includes(q))continue;
+      const p=node('p',[m.email,m.display_name,m.status,m.joined_at&&'Joined '+m.joined_at,m.request_count+' requests'].filter(Boolean).join(' · '));
+      p.style.overflowWrap='anywhere';
+      p.append(document.createElement('br'));
+      function button(label,fn){
+        const b=node('button',label);
+        b.type='button';
+        b.onclick=()=>{if(!busy)fn();};
+        p.append(b);
+      }
+      button('View requests & history',()=>details(m.email));
+      if(m.email.toLowerCase()==='brysi84@gmail.com')p.append(' Protected administrator');
+      else if(m.status==='Unregistered')button('Add member',()=>{
+        el('email').value=m.email;
+        el('name').value='';
+        el('name').focus();
+      });
+      else{
+        button('Edit name',()=>{
+          const name=prompt('Display name for '+m.email,m.display_name||'');
+          if(name!==null)run({action:'edit',email:m.email,display_name:name,previous_name:m.display_name});
+        });
+        const label={Invited:'Activate',Active:'Suspend',Suspended:'Reinstate'}[m.status];
+        if(label)button(label,()=>{
+          if(confirm(label+' '+m.email+'?'))run({action:label.toLowerCase(),email:m.email});
+        });
+      }
+      list.append(p);
+    }
+    if(!list.childElementCount)list.textContent='No matching contacts';
+  }
+  async function run(data){
+    if(busy)return;
+    busy=true;
+    ++sequence;
+    history.replaceChildren();
+    message.textContent=data?'Saving…':'';
+    el('refresh').disabled=true;
+    el('form').inert=true;
+    list.inert=true;
+    try{
+      if(data){
+        const saved=await api('',data);
+        message.textContent='Saved '+saved.email+' · '+saved.status;
+        if(data.action==='add'){el('form').reset();el('search').value=saved.email;}
+      }
+      el('status').textContent='Loading…';
+      rows=[];
+      rows=(await api()).members;
+      el('status').textContent=[rows.length+' contacts',...['Active','Invited','Suspended','Unregistered'].map(s=>rows.filter(m=>m.status===s).length+' '+s.toLowerCase())].join(' · ');
+      render();
+    }catch(e){
+      if(!rows.length){list.replaceChildren();el('status').textContent='Refresh members to reload.';}
+      message.textContent=(message.textContent.startsWith('Saved ')?message.textContent+' · ':'')+e.message;
+    }finally{
+      busy=false;
+      list.inert=el('form').inert=el('refresh').disabled=false;
+    }
+  }
+  el('form').onsubmit=e=>{
+    e.preventDefault();
+    run({action:'add',email:el('email').value,display_name:el('name').value});
+  };
+  el('search').oninput=render;
+  el('refresh').onclick=()=>run();
+  el('refresh').closest('details').addEventListener('toggle',e=>{if(e.target.open)run();});
+})();
 </script></html>
