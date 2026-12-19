@@ -62,7 +62,15 @@ export async function onRequestPost({request,env}){
            const response=await fetch('https://api.resend.com/emails',{method:'POST',
              headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
              body:JSON.stringify({from:'Club Brysi <requests@djbrysi.co.uk>',to:[email],subject:'Your Club Brysi sign-in code',
-               text:'Your Club Brysi sign-in code is '+pin+'. It expires in 10 minutes. Enter it only on the Club Brysi sign-in page. If you didn’t request this, ignore this email.'})});
+               text:'Your Club Brysi sign-in code\n\n'+pin+'\n\nExpires in 10 minutes. Keep this code private. If you did not request it, ignore this email.',
+          html:`<div style="background:#110c19;padding:24px 12px;font-family:Arial,sans-serif;text-align:center;color:#fff">
+          <div style="margin:auto;max-width:420px;background:#21152f;padding:28px 12px;border-radius:18px">
+          <strong style="color:#ffb36e;letter-spacing:3px">CLUB BRYSI</strong>
+          <h1 style="font-size:21px;color:#fff">Your sign-in code</h1>
+          <div dir="ltr" style="display:inline-block;background:#f7edff;color:#251233;border-radius:12px;padding:14px 18px;font:bold 40px/1.25 monospace;letter-spacing:4px;white-space:nowrap;user-select:all;-webkit-user-select:all">${pin}</div>
+          <p style="color:#fff">Double-click or press and hold, then choose Copy.</p>
+          <p style="color:#e0cce9;font-size:14px">Expires in 10 minutes. Keep this code private.<br>If you didn’t request it, ignore this email.</p>
+          </div></div>`})});
            if(response.ok)return;
          }catch{}
          console.error('Club Brysi sign-in email failed');
