@@ -48,32 +48,89 @@ img[width][height]{height:auto}
 .searchable-tracklist{border:1px solid #70418c;border-radius:12px;background:#140d20;margin:28px 0 40px;scroll-margin-top:120px}.searchable-tracklist summary{padding:22px;color:#ff963f;font-weight:800;cursor:pointer;line-height:1.6}.tracklist-inner{padding:0 22px 22px}.tracklist-inner>p{color:#cbbdd7;line-height:1.6}.tracklist-inner label{display:block;font-weight:700;margin:18px 0 10px}.tracklist-search-controls{display:flex;gap:12px;flex-wrap:wrap}.tracklist-search-controls input{flex:1 1 230px;min-width:0;padding:13px;background:#090710;color:white;border:1px solid #79528c;border-radius:6px;font:inherit;font-size:16px}.tracklist-search-controls button{padding:13px 18px;min-height:44px;background:#291536;color:#fff;border:1px solid #79528c;border-radius:6px}.tracklist-table-wrap{overflow:auto;max-height:580px;border:1px solid #443050;border-radius:6px}#favourites-track-table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}#favourites-track-table th{position:sticky;top:0;background:#2a153b;color:#e8d2f5;text-align:left}#favourites-track-table td,#favourites-track-table th{padding:13px 12px;border-bottom:1px solid #3b2849;line-height:1.5}#favourites-track-table td:last-child{color:#ff963f;white-space:nowrap;font-variant-numeric:tabular-nums}#favourites-track-table tr:nth-child(even){background:#1c1227}#favourites-track-table [hidden],#tracklist-empty[hidden]{display:none!important}.tracklist-note a{color:#ff963f;font-size:12px;font-weight:800}.searchable-tracklist :focus-visible{outline:3px solid #ff963f;outline-offset:3px}
 
 .track-finder{padding:26px;border:1px solid #8046a2;border-radius:12px;background:linear-gradient(120deg,#251131,#140d20);margin-bottom:32px;scroll-margin-top:120px}.track-finder h3{font-size:clamp(28px,4vw,46px)}.track-finder h3 em{font-style:normal;color:#ff963f}.track-finder>p{color:#cbbdd7;line-height:1.7}.track-finder label{display:block;margin:22px 0 10px;font-weight:700}#catalog-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.catalog-result{min-width:0;border:1px solid #61406f;border-radius:8px;background:#100b19;padding:20px}.catalog-result h4{font-size:19px;margin:0;line-height:1.5}.catalog-result p{line-height:1.6;color:#cbbdd7;margin:10px 0}.catalog-result .catalog-mix{color:#ff963f;font-weight:800}.catalog-result a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:#ff963f;font-weight:800}.catalog-track-table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}.catalog-track-table th,.catalog-track-table td{padding:13px 12px;border-bottom:1px solid #3b2849;text-align:left;line-height:1.5}.catalog-track-table th{background:#2a153b;position:sticky;top:0}.track-finder :focus-visible{outline:3px solid #ff963f;outline-offset:3px}@media(max-width:650px){#catalog-results{grid-template-columns:1fr}.track-finder{padding:18px}}
+</style><style>
+:root{--bg:#0a0a0d;--panel:#17161b;--muted:#bcb8c7}
+#b3bar{height:80px;background:#0b0b0ef5;border-bottom:1px solid #ffffff1c;padding:0 max(5vw,(100vw - 1320px)/2);gap:24px;z-index:1020}
+#b3bar .brand img{width:108px;height:auto;max-height:62px}
+#b3bar nav a,#b3more summary,.b3member,.b3buttons a,.b3kicker,.b3caption{font:700 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#b3bar nav a{white-space:nowrap}
+#b3more{position:relative;background:none;border:0;margin:0;padding:0}
+#b3more summary{cursor:pointer;list-style:none;padding:12px 6px;color:white}
+#b3more summary:after{content:' +';color:#ff924a}
+#b3more div{position:absolute;top:100%;right:0;background:#16141d;padding:14px;border:1px solid #403449;border-radius:12px;display:grid;gap:6px}
+#b3more a{padding:10px}
+.b3member,.b3buttons a{border-radius:40px;display:inline-flex;align-items:center;justify-content:center;padding:15px 23px;border:1px solid #ffffff4a;white-space:nowrap}
+.b3member{border-color:#9b63ee;padding:12px 19px;gap:12px}
+.b3member span{color:#ca93ff}
+.b3intro{scroll-margin-top:80px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 77% 55%,#65229b63,transparent 46%),radial-gradient(ellipse at 4% 115%,#a23f152c,transparent 36%),#0c0c10}
+.b3stage,.b3strip{width:min(90%,1320px);margin:auto;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5%}
+.b3stage{padding:clamp(40px,5vw,80px) 0}
+.b3copy,.b3feature{min-width:0}
+.b3kicker,.b3caption{color:#ff914c;letter-spacing:.15em;font-size:11px}
+.b3kicker i{display:inline-block;width:24px;height:3px;background:#ff792d;vertical-align:middle;margin-right:9px}
+.b3intro h1{font:900 clamp(60px,8.4vw,124px)/.9 'Barlow Condensed',Impact,'Arial Narrow',sans-serif;white-space:nowrap;letter-spacing:-.028em;text-transform:uppercase;margin:24px 0 34px;color:#fff}
+.b3intro h1 em{color:#ff792d;background:linear-gradient(100deg,#ffae62,#ff681f);background-clip:text;-webkit-text-fill-color:transparent;padding-right:.13em;font-style:italic}
+.b3buttons{display:flex;gap:12px;flex-wrap:wrap}
+.b3buttons .b3play{background:#8432df;border-color:#ad64ff;color:white}
+.b3buttons a:hover,.b3member:hover,.b3controls button:hover{background:#7132b9}
+.b3feature{position:relative;width:96%;max-width:520px;justify-self:center}
+.b3caption,.b3controls{display:flex;align-items:center;gap:10px}
+.b3caption{justify-content:space-between;color:#d6b2ff}
+#b3sleeve{display:block;position:relative;margin:20px 0;width:100%}
+#b3art{width:77%;aspect-ratio:1;object-fit:contain;background:#121116;display:block;position:relative;box-shadow:0 20px 52px #0009;border-radius:4px}
+.b3record{position:absolute;right:0;top:2%;width:74%;aspect-ratio:1;border-radius:50%;border:1px solid #554961;box-shadow:0 14px 40px #0008;background:radial-gradient(circle,#100d14 1%,#ff9c56 1.3%,#e65814 16%,#17151d 16.4%,transparent 17%),repeating-radial-gradient(circle,#ffffff10 0 1px,transparent 1px 4px),conic-gradient(from 35deg,#0b0a0f,#50485f 12%,#111015 22%,#08080b 36%,#484056 48%,#09090b 64%,#353043 85%,#0b0a0f)}
+.b3controls{position:relative}
+#b3track{flex:1}
+.b3controls strong,.b3strip strong{display:block;font-size:clamp(16px,1.4vw,22px);letter-spacing:-.03em}
+.b3controls small,.b3strip small{display:block;color:#c5bbce;margin-top:5px}
+.b3controls button{height:44px;width:44px;border-radius:50%;background:#17151e;border:1px solid #ffffff45;color:white;font:22px Arial}
+.b3strip{border-block:1px solid #37343e;align-items:stretch;gap:0}
+.b3strip a{padding:28px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.b3strip .b3show{padding-right:3vw}
+.b3strip .b3club{border-left:1px solid #37343e;padding-left:3vw}
+.b3club .b3kicker{color:#cb98ff}
+.b3strip strong{margin-top:6px;font-size:17px}
+.b3strip a>span{color:#ffad77;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.b3strip a:hover strong{color:#d2a4ff}
+@media(min-width:951px){#b3bar .menu{display:none}#b3bar #navlinks{display:flex;position:static;flex-direction:row;align-items:center;gap:clamp(10px,1.7vw,32px);flex-wrap:nowrap;background:none;padding:0}}
+@media(max-width:950px){#b3bar{height:70px;gap:12px}#b3bar .menu{order:3}#b3bar .brand{margin-right:auto}#b3bar #navlinks.open{position:absolute;top:70px;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:14px 6%;gap:0;background:#111016;overflow-y:auto}#b3more div{position:static}#b3more summary{padding:12px}.b3strip{grid-template-columns:1fr}.b3strip .b3club{border-left:0;border-top:1px solid #37343e;padding-left:0}.b3strip a,.b3strip .b3show{padding:20px 0}.b3buttons a{font-size:11px;padding:13px 14px}}
+@media(max-width:740px){.b3stage{grid-template-columns:1fr;gap:38px;width:88%;padding:38px 0}.b3feature{width:100%;max-width:420px}.b3intro h1{font-size:clamp(54px,15vw,90px);margin:20px 0 25px}.b3kicker{font-size:10px;letter-spacing:.09em}.b3kicker i{width:12px}.b3member{font-size:10px;padding:11px 12px;gap:5px}#b3bar .brand img{width:86px}.b3buttons{gap:8px}.b3buttons a{font-size:10px;letter-spacing:.025em;padding:14px 11px}.b3strip a{flex-wrap:wrap}.b3strip a>span{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.b3record{transition:transform .55s ease}#b3sleeve:hover .b3record{transform:translateX(4%) rotate(18deg)}}
 </style></head>
 <body>
-<header class="nav">
+<header class="nav" id="b3bar">
 <a aria-label="DJ Brysi home" class="brand" href="#home"><img alt="Brysi" src="brysi-logo.png?v=20261014-15" width="632" height="340" decoding="async"/></a>
 <button aria-controls="navlinks" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button>
 <nav aria-label="Main navigation" id="navlinks">
-<a href="#home">Home</a><a href="#live">Live</a><a href="#pier-mixes">Pier Mixes</a><a href="#mixes">Mixes</a><a href="#tracks">My Tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#events">UK Trance &amp; Bounce</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a>
+<a href="#home">Home</a><a href="#live">Live</a><a href="#mixes">Mixes</a><a href="#pier-mixes">Pier Mixes</a><a href="#events">Events</a>
+<details id="b3more"><summary>More</summary><div><a href="#tracks">My tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a></div></details>
 </nav>
-<a class="nav-live" href="https://www.twitch.tv/brysi84" rel="noopener noreferrer" target="_blank">● WATCH LIVE ↗</a>
+<a class="b3member" href="/members">Club Brysi <span>↗</span></a>
 </header>
 <main>
-<section class="hero" id="home">
-<div class="hero-bg"></div>
-<div class="hero-banner"><img alt="DJ Brysi header artwork" src="hero.png?v=20261014-15" width="1983" height="793" decoding="async" fetchpriority="high"/><div aria-label="Brysi social profiles" class="hero-socials"><a href="https://www.twitch.tv/brysi84" rel="noopener noreferrer" target="_blank">▶ TWITCH ↗</a><a href="https://www.facebook.com/share/g/1F3PoCfgDC/" rel="noopener noreferrer" target="_blank">f FACEBOOK ↗</a><a href="https://soundcloud.com/brysi1" rel="noopener noreferrer" target="_blank">☁ SOUNDCLOUD ↗</a></div></div><div class="hero-content">
-<p class="eyebrow">TRANCE <span>✦</span> BOUNCE <span>✦</span> CLASSICS</p>
-<h1>THE SOUND<br/>OF <em>BRYSI.</em></h1>
-<p class="lede">Big melodies. Driving beats. Pure dancefloor energy. Turn it up and lose yourself in the music.</p>
+<section id="home" class="b3intro" aria-label="DJ Brysi">
+<div class="b3stage">
+<div class="b3copy">
+<div class="b3kicker"><i></i> DJ Brysi &nbsp; / &nbsp; Trance · Bounce · Classics</div>
+<h1>Music brings<br>people<br><em>together.</em></h1>
 <div id="brysi-news" hidden></div>
-<div class="actions">
-<a class="btn primary" href="https://www.twitch.tv/brysi84" rel="noopener noreferrer" target="_blank">▶ WATCH LIVE</a>
-<a class="btn secondary" href="#mixes">♫ EXPLORE THE MIXES</a>
+<div class="b3buttons"><a class="b3play" href="#mixes">▶ &nbsp;Explore mixes</a><a href="#live">Watch on Twitch ↗</a></div>
+</div>
+<div class="b3feature" role="region" aria-roledescription="carousel" aria-label="Featured mixes">
+<div class="b3caption"><span>Featured mixes</span><span id="b3index">01 / 02</span></div>
+<a id="b3sleeve" href="https://soundcloud.com/brysi1/pier-mixes-1-free-download" target="_blank" rel="noopener noreferrer" aria-label="Play Pier Mixes #1 on SoundCloud">
+<div class="b3record" aria-hidden="true"></div>
+<img id="b3art" fetchpriority="high" src="brysi-pier-mixes-1-front.jpg?v=20261212" alt="Brysi Pier Mixes #1 cover">
+</a>
+<div class="b3controls"><a id="b3track" aria-live="polite" href="https://soundcloud.com/brysi1/pier-mixes-1-free-download" target="_blank" rel="noopener noreferrer"><strong id="b3name">Pier Mixes #1</strong><small>Play on SoundCloud ↗</small></a>
+<button type="button" aria-label="Previous mix" id="b3prev">←</button><button type="button" aria-label="Next mix" id="b3next">→</button></div>
 </div>
 </div>
-<div class="hero-bottom">LIVE DJ SETS · GOOD MUSIC · GOOD VIBES <span>SCROLL TO EXPLORE ↓</span></div>
 </section>
-<div aria-label="Trance, bounce, classics, the sound of euphoria" class="ticker"><span>TRANCE</span><i>✦</i><span>BOUNCE</span><i>✦</i><span>CLASSICS</span><i>✦</i><span>THE SOUND OF EUPHORIA</span></div>
+<div class="b3strip">
+<a href="#live" class="b3show"><div><span class="b3kicker" id="b3label">Next live show</span><strong id="b3when">Checking schedule…</strong></div><span id="b3time">Twitch ↗</span></a>
+<a class="b3club" href="/members"><div><span class="b3kicker">Club Brysi</span><strong>Save tracks and request your own mix</strong><small>Invitation only</small></div><span>Sign in ↗</span></a>
+</div>
 <section class="section live-section" id="live">
 <div class="section-heading"><p class="eyebrow">01 / TUNE IN</p><h2>THE LIVE <em>EXPERIENCE.</em></h2><p>Catch the next set on Twitch. High energy, huge tunes and good company.</p></div>
 <div class="live-grid">
@@ -273,6 +330,66 @@ img[width][height]{height:auto}
      area.append(card);area.hidden=false;
    }
  }).catch(()=>{});
+})();
+</script><script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const more=el('b3more');
+ document.addEventListener('click',e=>{
+   if(!more.contains(e.target)||e.target.closest('a'))more.open=false;
+   if(e.target.closest('#b3bar>a')&&el('navlinks').classList.contains('open'))document.querySelector('#b3bar .menu').click();
+ });
+ document.addEventListener('keydown',e=>{
+   if(e.key!=='Escape')return;
+   if(more.open){more.open=false;more.querySelector('summary').focus();}
+   else if(el('navlinks').classList.contains('open')){const menu=document.querySelector('#b3bar .menu');menu.click();menu.focus();}
+ });
+ const mixes=[
+   ['Pier Mixes #1','brysi-pier-mixes-1-front.jpg?v=20261212','pier-mixes-1-free-download'],
+   ['Put Me in a Trance – Favourites','favourites.png?v=20261014-15','put-me-in-a-trance-favourites']
+ ];
+ let current=0;
+ function slide(delta){
+   current=(current+delta+mixes.length)%mixes.length;
+   const [name,art,slug]=mixes[current];
+   el('b3art').src=art;
+   el('b3art').alt=name+' cover';
+   el('b3name').textContent=name;
+   el('b3track').href=el('b3sleeve').href='https://soundcloud.com/brysi1/'+slug;
+   el('b3sleeve').setAttribute('aria-label','Play '+name+' on SoundCloud');
+   el('b3index').textContent='0'+(current+1)+' / 02';
+ }
+ el('b3prev').onclick=()=>slide(-1);
+ el('b3next').onclick=()=>slide(1);
+ const feature=document.querySelector('.b3feature');
+ feature.onkeydown=e=>{
+   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slide(e.key==='ArrowLeft'?-1:1);}
+ };
+ let start;
+ feature.addEventListener('touchstart',e=>{start=e.touches[0];},{passive:true});
+ feature.addEventListener('touchend',e=>{
+   if(!start)return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))slide(dx<0?1:-1);
+   start=null;
+ },{passive:true});
+ function schedule(){
+   const live=el('brysi-status')?.textContent.includes('LIVE NOW');
+   const date=el('brysi-next-date')?.textContent.trim();
+   const name=el('brysi-next-title')?.textContent.trim();
+   const values=Array.from(document.querySelectorAll('#live .brysi-countdown-number'),n=>n.textContent);
+   el('b3label').textContent=live?'Live now':date?name:'Next live show';
+   el('b3when').textContent=live?'Watch DJ Brysi on Twitch':date|| (name==='Schedule unavailable'?name:'Date to be announced');
+   el('b3time').textContent=!live&&date&&values.length===4?values[0]+'d '+values.slice(1).join(':'):'Twitch ↗';
+ }
+ new MutationObserver(schedule).observe(document.querySelector('#live .live-side'),{subtree:true,characterData:true,childList:true});
+ schedule();
+ const heading=document.querySelector('.b3intro h1');
+ function fit(){
+   heading.style.fontSize='';
+   if(heading.scrollWidth>heading.clientWidth)heading.style.fontSize=(parseFloat(getComputedStyle(heading).fontSize)*heading.clientWidth/heading.scrollWidth*.98)+'px';
+ }
+ fit();document.fonts.ready.then(fit);window.addEventListener('resize',fit);
 })();
 </script></body>
 </html>
