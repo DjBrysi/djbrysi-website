@@ -65,6 +65,7 @@ img[width][height]{height:auto}
 <p class="eyebrow">TRANCE <span>✦</span> BOUNCE <span>✦</span> CLASSICS</p>
 <h1>THE SOUND<br/>OF <em>BRYSI.</em></h1>
 <p class="lede">Big melodies. Driving beats. Pure dancefloor energy. Turn it up and lose yourself in the music.</p>
+<div id="brysi-news" hidden></div>
 <div class="actions">
 <a class="btn primary" href="https://www.twitch.tv/brysi84" rel="noopener noreferrer" target="_blank">▶ WATCH LIVE</a>
 <a class="btn secondary" href="#mixes">♫ EXPLORE THE MIXES</a>
@@ -165,7 +166,7 @@ img[width][height]{height:auto}
 <a href="https://soundcloud.com/brysi1" rel="noopener noreferrer" target="_blank"><span>LISTEN ANYTIME</span><strong>SOUNDCLOUD</strong><small>soundcloud.com/brysi1 ↗</small></a>
 </div>
 </section>
-<section class="section" id="events"><div class="section-heading"><p class="eyebrow">08 / FIND YOUR NEXT NIGHT</p><h2>UK TRANCE &amp; BOUNCE <em>EVENTS.</em></h2><p>Explore trance and bounce nights, club events and festivals across the UK — with venue maps and ticket links when available.</p></div><div class="event-controls"><label>Music style <select id="event-genre"><option value="">All events</option><option value="Trance">Trance</option><option value="Bounce">Bounce</option></select></label><label>Search events <input id="event-search" placeholder="Event, artist, city or venue" type="search"/></label><label>Region <select id="event-region"><option value="">All UK regions</option><option>Scotland</option><option>North England</option><option>Midlands</option><option>Wales</option><option>South England</option><option>Northern Ireland</option></select></label><label>From <input id="event-date" type="date"/></label><button class="btn secondary" id="event-reset" type="button">RESET</button></div><div class="events-layout events-layout-stacked"><div><div aria-label="Map of UK trance and bounce event venues" id="events-map"></div><p class="map-caption">UK venue map — select a Skiddle event pin for details.</p></div><div class="events-results"><div class="empty-note" id="events-status" role="status">Loading event listings…</div><div class="events-list" id="events-list"></div><div class="events-more-wrap"><button class="btn secondary" hidden="" id="events-more" type="button">SHOW MORE EVENTS ↓</button></div><div class="event-sources"><p>Events provided by <a aria-label="Skiddle event listings" href="https://www.skiddle.com/" rel="noopener noreferrer" target="_blank"><img alt="Skiddle logo" height="18" src="https://www.skiddle.com/favicon.ico" style="vertical-align:middle;margin-right:5px" width="18"/>SKIDDLE</a>. Listings may not cover every UK trance or bounce event. Discover more:</p><a href="https://www.skiddle.com/whats-on/trance-events/" rel="noopener noreferrer" target="_blank">SKIDDLE ↗</a><a href="https://www.ticketmaster.co.uk/" rel="noopener noreferrer" target="_blank">TICKETMASTER ↗</a><a href="https://ra.co/events/uk" rel="noopener noreferrer" target="_blank">RESIDENT ADVISOR ↗</a></div></div></div></section>
+<section class="section" id="events"><div class="section-heading"><p class="eyebrow">08 / FIND YOUR NEXT NIGHT</p><h2>UK TRANCE &amp; BOUNCE <em>EVENTS.</em></h2><p>Explore trance and bounce nights, club events and festivals across the UK — with venue maps and ticket links when available.</p></div><div id="brysi-gigs" hidden></div><div class="event-controls"><label>Music style <select id="event-genre"><option value="">All events</option><option value="Trance">Trance</option><option value="Bounce">Bounce</option></select></label><label>Search events <input id="event-search" placeholder="Event, artist, city or venue" type="search"/></label><label>Region <select id="event-region"><option value="">All UK regions</option><option>Scotland</option><option>North England</option><option>Midlands</option><option>Wales</option><option>South England</option><option>Northern Ireland</option></select></label><label>From <input id="event-date" type="date"/></label><button class="btn secondary" id="event-reset" type="button">RESET</button></div><div class="events-layout events-layout-stacked"><div><div aria-label="Map of UK trance and bounce event venues" id="events-map"></div><p class="map-caption">UK venue map — select a Skiddle event pin for details.</p></div><div class="events-results"><div class="empty-note" id="events-status" role="status">Loading event listings…</div><div class="events-list" id="events-list"></div><div class="events-more-wrap"><button class="btn secondary" hidden="" id="events-more" type="button">SHOW MORE EVENTS ↓</button></div><div class="event-sources"><p>Events provided by <a aria-label="Skiddle event listings" href="https://www.skiddle.com/" rel="noopener noreferrer" target="_blank"><img alt="Skiddle logo" height="18" src="https://www.skiddle.com/favicon.ico" style="vertical-align:middle;margin-right:5px" width="18"/>SKIDDLE</a>. Listings may not cover every UK trance or bounce event. Discover more:</p><a href="https://www.skiddle.com/whats-on/trance-events/" rel="noopener noreferrer" target="_blank">SKIDDLE ↗</a><a href="https://www.ticketmaster.co.uk/" rel="noopener noreferrer" target="_blank">TICKETMASTER ↗</a><a href="https://ra.co/events/uk" rel="noopener noreferrer" target="_blank">RESIDENT ADVISOR ↗</a></div></div></div></section>
 </main>
 <footer><img alt="Brysi" src="brysi-logo.png?v=20261014-15" width="632" height="340" decoding="async"/><span>TRANCE · BOUNCE · CLASSICS</span><span>© <span id="year">2026</span> BRYSI</span></footer>
 <dialog id="tracklist-dialog"><button aria-label="Close tracklist" id="close-tracklist" type="button">✕</button><img alt="Full Put Me in a Trance tracklist" src="tracklist.png?v=20261014-15" width="1254" height="1254" decoding="async" loading="lazy"/></dialog>
@@ -253,5 +254,25 @@ img[width][height]{height:auto}
  field.addEventListener('input', searchCatalog);document.querySelector('#catalog-reset').addEventListener('click', () => {field.value='';searchCatalog();field.focus();});
 })();
 </script>
-</body>
+<script>
+(()=>{
+ if(location.hostname!=='v2-2-live-experience.djbrysi-website.pages.dev')return;
+ fetch('/api/club-updates',{method:'POST',headers:{'X-Club-View':'home'},keepalive:true}).catch(()=>{});
+ fetch('/api/club-updates',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(items=>{
+   for(const p of items){
+     const area=document.getElementById(p.kind==='notice'?'brysi-news':'brysi-gigs');
+     const card=document.createElement('div');
+     card.style.cssText='border-left:3px solid #ff9951;padding:12px 16px;margin:14px 0;background:#21142f;color:white;overflow-wrap:anywhere';
+     const label=document.createElement('strong');
+     label.textContent=(p.day?p.day.split('-').reverse().join('/')+' · ':'')+p.title;
+     card.append(label);
+     if(p.details){const desc=document.createElement('p');desc.textContent=p.details;card.append(desc);}
+     if(p.link&&new URL(p.link).protocol==='https:'){
+       const a=document.createElement('a');a.href=p.link;a.textContent='More details ↗';a.style.color='#ffbb82';a.rel='noopener noreferrer';a.target='_blank';card.append(a);
+     }
+     area.append(card);area.hidden=false;
+   }
+ }).catch(()=>{});
+})();
+</script></body>
 </html>
