@@ -29,6 +29,7 @@ await env.DB.prepare(`CREATE TABLE IF NOT EXISTS member_audit (
  id INTEGER PRIMARY KEY, email TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
  old_status TEXT, new_status TEXT, old_name TEXT, new_name TEXT,
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`).run();
+if(new URL(request.url).searchParams.has('invites')) return await invites(request,env.DB,reply);
 if(request.method==='POST') return await change(request,env.DB,reply);
 const email=new URL(request.url).searchParams.get('email');
 if(email){const {results:requests}=await env.DB.prepare("SELECT id,mix_name,status,track_count,created_at,scheduled_at FROM mix_requests WHERE lower(trim(email))=? ORDER BY created_at DESC LIMIT 100").bind(email.trim().toLowerCase()).all();const {results:audit}=await env.DB.prepare("SELECT * FROM member_audit WHERE email=? ORDER BY id DESC LIMIT 100").bind(email.trim().toLowerCase()).all();
@@ -91,3 +92,32 @@ async function change(request,db,reply){
   const [,result]=await db.batch([audit,write]);
   return result.meta.changes===1?reply(200,{email,status}):conflict();
 }
+
+async function invites(request,db,reply){
+  await db.prepare(`CREATE TABLE IF NOT EXISTS member_invites(
+    id INTEGER PRIMARY KEY, digest TEXT UNIQUE NOT NULL, approval INTEGER NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP, expires TEXT NOT NULL,
+    revoked TEXT, accepted TEXT, recipient TEXT, claim TEXT UNIQUE)`).run();
+  if(request.method==='GET'){
+    const {results}=await db.prepare(`SELECT id,approval,created_at,expires,recipient,accepted,
+      CASE WHEN accepted IS NOT NULL THEN 'Accepted' WHEN revoked IS NOT NULL THEN 'Revoked'
+      WHEN expires<=CURRENT_TIMESTAMP THEN 'Expired' ELSE 'Open' END AS state
+      FROM member_invites ORDER BY id DESC`).all();
+    return reply(200,{invites:results});
+  }
+  if(request.headers.get('Origin')!==new URL(request.url).origin||
+    request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+  const input=await request.json().catch(()=>null);
+  if(input?.action==='revoke'&&Number.isSafeInteger(input.id)){
+    const result=await db.prepare(`UPDATE member_invites SET revoked=CURRENT_TIMESTAMP
+      WHERE id=? AND accepted IS NULL AND revoked IS NULL AND expires>CURRENT_TIMESTAMP`).bind(input.id).run();
+    return result.meta.changes?reply(200,{ok:true}):reply(409,{error:'Invitation no longer open'});
+  }
+  if(input?.action!=='generate'||typeof input.approval!=='boolean')return reply(400,{error:'Choose approval mode'});
+  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  const token=hex(crypto.getRandomValues(new Uint8Array(32)));
+  const digest=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
+  const row=await db.prepare("INSERT INTO member_invites(digest,approval,expires) VALUES(?,?,datetime('now','+48 hours')) RETURNING id").bind(digest,Number(input.approval)).first();
+  return reply(201,{id:row.id,link:new URL('/join#'+token,request.url).href});
+}
+
