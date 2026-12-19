@@ -163,7 +163,7 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
           current=result.id;
           inv('link').value=result.link;
           inv('label').textContent='Invite #'+current+' · Copy now. The link cannot be recovered after leaving this page.';
-          inv('wa').href='https://wa.me/?text='+encodeURIComponent('Join DJ Brysi with this personal, single-use link. Please keep it private. '+result.link);
+          inv('wa').href='https://wa.me/?text='+encodeURIComponent('🎧 *You’re invited to Club Brysi*\n\nMusic Brings People Together.\n\nYour personal link works once and expires 48 hours after creation. Please keep it private.\n\n'+result.link);
           inv('share').hidden=false;
         }
       }
