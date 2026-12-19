@@ -32,12 +32,14 @@ else if(d.action==='register'){
 if(typeof d.sha256!=='string'||!/^[a-f0-9]{64}$/.test(d.sha256)||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return reply(400,{error:'Hash and permission evidence required'});
 const c=await env.ASSETS.fetch(new URL('/brysi-catalogue.json',request.url));if(!c.ok)throw Error();const tracks=await c.json();if(!tracks.some(t=>String(t.id)===d.id))return reply(400,{error:'Unknown track'});
 const o=await env.AUDIO_PREVIEWS.head('cleared/'+d.id+'/'+d.sha256+'.mp3');if(!o||o.size<1||o.size>1000000)return reply(400,{error:'Matching R2 object unavailable'});
-await env.DB.prepare('INSERT INTO member_audio_catalogue(track_id,sha256,permission_evidence,enabled) VALUES(?,?,?,0) ON CONFLICT(track_id) DO UPDATE SET sha256=excluded.sha256,permission_evidence=excluded.permission_evidence,enabled=0').bind(d.id,d.sha256,d.evidence.trim()).run();
+await env.DB.prepare('INSERT INTO member_audio_catalogue(track_id,sha256,permission_evidence,enabled) VALUES(?,?,?,0) ON CONFLICT(track_id) DO UPDATE SET sha256=excluded.sha256,permission_evidence=excluded.permission_evidence,enabled=0').bind(d.id,d.sha256,d.evidence.trim()).run();if(d.compact===true)return reply(200,{registered:true});
 }else if(d.action==='enable'){
 if(d.confirm!==true)return reply(400,{error:'Permission confirmation required'});
 const row=await env.DB.prepare('SELECT * FROM member_audio_catalogue WHERE track_id=?').bind(d.id).first();if(!row||!row.permission_evidence||row.sha256!==d.sha256)return reply(400,{error:'Registration changed or missing'});
 const o=await env.AUDIO_PREVIEWS.head('cleared/'+d.id+'/'+row.sha256+'.mp3');if(!o||o.size<1||o.size>1000000)return reply(400,{error:'Matching R2 object unavailable'});
-await env.DB.prepare('UPDATE member_audio_catalogue SET enabled=1 WHERE track_id=? AND sha256=? AND permission_evidence=?').bind(d.id,row.sha256,row.permission_evidence).run();
+if(d.compact===true&&row.permission_evidence!==d.evidence)return reply(409,{error:'Evidence changed'});
+const update=await env.DB.prepare('UPDATE member_audio_catalogue SET enabled=1 WHERE track_id=? AND sha256=? AND permission_evidence=?').bind(d.id,row.sha256,row.permission_evidence).run();
+if(d.compact===true)return update.meta.changes===1?reply(200,{enabled:true}):reply(409,{error:'Registration changed'});
 }else return reply(400,{error:'Invalid action'});
 }
 const {results}=await env.DB.prepare('SELECT * FROM member_audio_catalogue ORDER BY track_id').all();return reply(200,{rows:results});
