@@ -11,48 +11,95 @@
 <meta property="og:image:height" content="700">
 <meta property="og:image:alt" content="DJ Brysi logo">
 <meta property="og:url" content="https://v2-2-live-experience.djbrysi-website.pages.dev/join?v=2">
-<style>body{background:#0c0813;color:white;font:18px/1.6 system-ui;margin:10vh auto;padding:20px;max-width:460px}main{border:1px solid #74418c;border-radius:22px;background:#191123;padding:26px;overflow-wrap:anywhere}strong{color:#ef91ff;letter-spacing:.15em}a,button,input{display:block;font:inherit;color:white;background:#76259c;border:0;border-radius:10px;padding:12px;margin-top:14px;text-align:center;text-decoration:none;cursor:pointer}input{background:#302540;width:100%;box-sizing:border-box;text-align:left}[hidden]{display:none}</style>
-<main><img src="https://v2-2-live-experience.djbrysi-website.pages.dev/join?asset=logo" alt="DJ Brysi" width="632" height="340" style="display:block;width:60%;height:auto;margin:0 auto 1rem"><strong style="color:#ffad68">CLUB BRYSI</strong><h1>You’re invited</h1><p>Music Brings People Together.</p>
-<p id="info" role="status">Open the full invitation link to join.</p>
-<a id="login" hidden href="/api/members/invite">Verify my email</a>
-<form hidden><label>Display name<input required maxlength="100" autocomplete="nickname"></label><button>Accept invitation</button></form>
-<a id="members" hidden href="/members">Open members area</a></main>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(12px,5vh,60px) 14px;background:radial-gradient(ellipse at top,#32174d,transparent 65%),#0c0911;color:#faf6ff;font:16px/1.5 system-ui;min-height:100vh}
+main{max-width:460px;margin:auto;background:#18121fed;border:1px solid #553764;border-radius:24px;padding:clamp(18px,5vw,36px);text-align:center}
+img{width:144px;height:auto}h1{font-size:clamp(23px,5vw,29px);line-height:1.2;margin:12px 0 6px}strong{color:#ffb577;font-size:12px;letter-spacing:.17em;display:block;margin-top:12px}
+p{color:#d4c6df;margin:6px 0 18px;overflow-wrap:anywhere}label{display:block;text-align:left;font-weight:600;margin:14px 0}
+button,input,a{display:block;width:100%;padding:13px;border-radius:11px;font:inherit;color:white}
+input{background:#100d16;border:1px solid #675275;margin-top:6px;font-weight:400}
+button,a{background:#8236bd;cursor:pointer;border:0;font-weight:700;text-decoration:none}
+.secondary{background:transparent;color:#edccff;padding:9px;font-size:15px}
+#code{letter-spacing:.35em;text-align:center;font-size:22px}
+:focus-visible{outline:2px solid #ffb577}button:disabled{opacity:.6}#info{margin:14px 0 0;color:#ffd5aa;font-size:15px}
+[hidden]{display:none}
+</style>
+<main>
+<img src="/join?asset=logo" alt="DJ Brysi" width="632" height="340">
+<strong>CLUB BRYSI</strong>
+<h1 id="title">Welcome to Club Brysi</h1>
+<p id="intro">Music Brings People Together.</p>
+<form id="details" hidden>
+<label>Display name<input id="name" required maxlength="100" autocomplete="nickname"></label>
+<label>Email address<input id="email" required maxlength="254" type="email" autocomplete="email"></label>
+<p>We’ll email you a six-digit code to verify your address.</p>
+<button>Send verification code</button>
+</form>
+<form id="verify" hidden>
+<label>Verification code<input id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000"></label>
+<button>Verify and register</button>
+<button type="button" class="secondary" id="resend">Send another code</button>
+<button type="button" class="secondary" id="edit">Change name or email</button>
+</form>
+<p id="info" role="status">Open your full invitation link to register.</p>
+<a hidden id="members" href="/members">Open members area</a>
+</main>
 <script>
-(async()=>{
- const info=document.querySelector('#info'), login=document.querySelector('#login'), form=document.querySelector('form');
- const key='brysiInvite';
+(()=>{
+ const el=id=>document.getElementById(id);
+ const info=el('info'), details=el('details'), verify=el('verify');
+ let token=location.hash.slice(1), busy=false, fields;
  try{
-   if(location.hash){
-     sessionStorage.setItem(key,location.hash.slice(1));
-     history.replaceState(null,'','/join');
+   if(token)sessionStorage.setItem('brysiInvite',token);
+   else token=sessionStorage.getItem('brysiInvite');
+   history.replaceState(null,'','/join?v=2');
+ }catch{}
+ if(!/^[a-f0-9]{64}$/.test(token||''))return;
+ details.hidden=false;
+ info.textContent='';
+ async function submit(action){
+   if(busy)return;
+   busy=true;
+   const sending=action==='send';
+   if(!details.hidden)fields={name:el('name').value.trim(),email:el('email').value.trim()};
+   for(const control of document.querySelectorAll('button,input'))control.disabled=true;
+   info.textContent=sending?'Sending your code…':'Checking your code…';
+   try{
+     const r=await fetch('/join',{method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({...fields,action,token,code:el('code').value})});
+     const data=await r.json().catch(()=>null);
+     if(!r.ok||!data)throw Error(data?.error||'Registration unavailable. Try again later.');
+     if(sending&&data.sent){
+       details.hidden=true;
+       verify.hidden=false;
+       el('code').value='';
+       el('title').textContent='Check your email';
+       el('intro').textContent='Enter the code sent to '+fields.email+'. It expires in 10 minutes.';
+       info.textContent='Check your junk folder too. You can resend after one minute.';
+     }else if(!sending&&typeof data.pending==='boolean'){
+       verify.hidden=true;
+       el('title').textContent=data.pending?'Membership awaiting approval':'Welcome to Club Brysi';
+       el('intro').textContent=data.pending?'Your email is verified. Brysi will review your registration.':'Your membership is active. Sign in with your verified email to access the members area.';
+       info.textContent='';
+       el('members').hidden=data.pending;
+       try{sessionStorage.removeItem('brysiInvite');}catch{}
+     }else throw Error('Please try again later.');
+   }catch(e){info.textContent=e.message;}
+   finally{
+     busy=false;
+     for(const control of document.querySelectorAll('button,input'))control.disabled=false;
+     if(!verify.hidden){el('code').focus();el('code').select();}
    }
-   const token=sessionStorage.getItem(key);
-   if(!/^[a-f0-9]{64}$/.test(token||''))return;
-   async function post(fields){
-     const r=await fetch('/api/members/invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,...fields})});
-     const d=await r.json().catch(()=>null);
-     if(!r.ok||!d)throw Error(d?.error||'Please verify your email again.');
-     return d;
-   }
-   login.hidden=false;
-   info.textContent='Verify your email, then choose your display name. This link works once and expires 48 hours after creation.';
-   if(!location.search.includes('verified=1'))return;
-   const {email}=await post({});
-   login.hidden=true;
-   info.textContent='Joining as '+email+'. Brysi will see your name and email.';
-   form.hidden=false;
-   form.onsubmit=async e=>{
-     e.preventDefault();
-     const button=form.querySelector('button');
-     button.disabled=true;
-     try{
-       const {pending}=await post({confirmEmail:email,name:form.querySelector('input').value});
-       sessionStorage.removeItem(key);
-       form.hidden=true;
-       info.textContent=pending?'Thanks! Your membership is awaiting approval.':'Welcome! Your membership is active.';
-       document.querySelector('#members').hidden=pending;
-     }catch(err){info.textContent=err.message;button.disabled=false;login.hidden=false;}
-   };
- }catch(err){info.textContent=err.message;}
+ }
+ details.onsubmit=e=>{e.preventDefault();submit('send');};
+ verify.onsubmit=e=>{e.preventDefault();submit('verify');};
+ el('resend').onclick=()=>submit('send');
+ el('edit').onclick=()=>{
+   verify.hidden=true;details.hidden=false;
+   el('title').textContent='Welcome to Club Brysi';
+   el('intro').textContent='Music Brings People Together.';
+   info.textContent='Request a new code after changing your details.';
+   el('email').focus();
+ };
 })();
 </script></html>
