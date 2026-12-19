@@ -72,7 +72,7 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
     const id=++sequence;
     history.textContent='Loading…';
     try{
-      const {requests,audit=[]}=await api('?email='+encodeURIComponent(email));
+      const {requests,audit=[],logins=[]}=await api('?email='+encodeURIComponent(email));
       if(id!==sequence)return;
       history.replaceChildren(node('h3',email),node('h4','Recent membership changes (UTC)'));
       if(!audit.length)history.append('No changes recorded');
@@ -84,6 +84,9 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
       history.append(node('h4','Recent requests'));
       if(!requests.length)history.append('No requests');
       for(const x of requests)history.append(node('p',[x.mix_name,x.status,x.track_count+' tracks',x.created_at].join(' · ')));
+      history.append(node('h4','Sign-in history (UTC, up to 90 days)'));
+      if(!logins.length)history.append('No sign-ins recorded');
+      for(const login of logins)history.append(node('p',[login.signed_in,login.remember?'Remembered':'Standard',login.state].join(' · ')));
       history.scrollIntoView({block:'nearest'});
     }catch(e){if(id===sequence)history.textContent=e.message;}
   }
@@ -92,7 +95,7 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
     const q=el('search').value.trim().toLowerCase();
     for(const m of rows){
       if(![m.email,m.display_name,m.status].join(' ').toLowerCase().includes(q))continue;
-      const p=node('p',[m.email,m.display_name,m.status,m.joined_at&&'Joined '+m.joined_at,m.request_count+' requests'].filter(Boolean).join(' · '));
+      const p=node('p',[m.email,m.display_name,m.status,m.joined_at&&'Joined '+m.joined_at,m.request_count+' requests',m.last_login?'Last sign-in '+m.last_login+' UTC':null].filter(Boolean).join(' · '));
       p.style.overflowWrap='anywhere';
       p.append(document.createElement('br'));
       function button(label,fn){
@@ -102,6 +105,9 @@ fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async 
         p.append(b);
       }
       button('View requests & history',()=>details(m.email));
+      if(m.status==='Active')button('Sign out all devices',()=>{
+        if(confirm('Sign '+m.email+' out of Club Brysi on every device?'))run({action:'logout',email:m.email});
+      });
       if(m.email.toLowerCase()==='brysi84@gmail.com')p.append(' Protected administrator');
       else if(m.status==='Unregistered')button('Add member',()=>{
         el('email').value=m.email;
