@@ -17,15 +17,77 @@ async function authorized(request){
  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  return crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p));
 }
-export async function onRequestGet({request,env}){
+export const onRequestGet = handle;
+export const onRequestPost = handle;
+async function handle({request,env}){
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
 try{if(!await authorized(request))return reply(403,{error:'Authentication required'});}catch{return reply(403,{error:'Authentication required'});}
 try{
 await env.DB.prepare("CREATE TABLE IF NOT EXISTS members (email TEXT PRIMARY KEY, display_name TEXT, status TEXT NOT NULL DEFAULT 'Invited' CHECK(status IN ('Invited','Active','Suspended')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
 await env.DB.prepare("INSERT OR IGNORE INTO members(email,display_name,status) VALUES(?,?,'Active')").bind('brysi84@gmail.com','Brysi').run();
-const {results}=await env.DB.prepare("WITH history AS (SELECT lower(trim(email)) AS email, count(*) AS request_count, min(created_at) AS first_request, max(created_at) AS last_request FROM mix_requests WHERE email IS NOT NULL AND trim(email)<>'' GROUP BY lower(trim(email))), addresses AS (SELECT email FROM members UNION SELECT email FROM history) SELECT a.email,m.display_name,coalesce(m.status,'Unregistered') AS status,m.created_at AS joined_at,coalesce(h.request_count,0) AS request_count,h.first_request,h.last_request FROM addresses a LEFT JOIN members m ON m.email=a.email LEFT JOIN history h ON h.email=a.email ORDER BY a.email").all();
+await env.DB.prepare(`CREATE TABLE IF NOT EXISTS member_audit (
+ id INTEGER PRIMARY KEY, email TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL,
+ old_status TEXT, new_status TEXT, old_name TEXT, new_name TEXT,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`).run();
+if(request.method==='POST') return await change(request,env.DB,reply);
 const email=new URL(request.url).searchParams.get('email');
-if(email){const {results:requests}=await env.DB.prepare("SELECT id,mix_name,status,track_count,created_at,scheduled_at FROM mix_requests WHERE lower(trim(email))=? ORDER BY created_at DESC LIMIT 100").bind(email.trim().toLowerCase()).all();return reply(200,{requests});}
+if(email){const {results:requests}=await env.DB.prepare("SELECT id,mix_name,status,track_count,created_at,scheduled_at FROM mix_requests WHERE lower(trim(email))=? ORDER BY created_at DESC LIMIT 100").bind(email.trim().toLowerCase()).all();const {results:audit}=await env.DB.prepare("SELECT * FROM member_audit WHERE email=? ORDER BY id DESC LIMIT 100").bind(email.trim().toLowerCase()).all();
+return reply(200,{requests,audit});}
+const {results}=await env.DB.prepare("WITH history AS (SELECT lower(trim(email)) AS email, count(*) AS request_count, min(created_at) AS first_request, max(created_at) AS last_request FROM mix_requests WHERE email IS NOT NULL AND trim(email)<>'' GROUP BY lower(trim(email))), addresses AS (SELECT email FROM members UNION SELECT email FROM history) SELECT a.email,m.display_name,coalesce(m.status,'Unregistered') AS status,m.created_at AS joined_at,coalesce(h.request_count,0) AS request_count,h.first_request,h.last_request FROM addresses a LEFT JOIN members m ON m.email=a.email LEFT JOIN history h ON h.email=a.email ORDER BY a.email").all();
 return reply(200,{members:results});
 }catch{return reply(503,{error:'Member directory unavailable'});}
+}
+
+async function change(request,db,reply){
+  const fail=(status,error)=>reply(status,{error});
+  if(request.headers.get('Origin')!==new URL(request.url).origin)
+    return fail(403,'Invalid origin');
+  if(request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')
+    return fail(415,'JSON required');
+  let data;
+  try {
+    const reader=request.body.getReader();
+    let size=0, raw='';
+    const decoder=new TextDecoder('utf-8',{fatal:true});
+    while(true){
+      const {done,value}=await reader.read();
+      if(done) break;
+      if((size+=value.length)>4096){reader.cancel();return fail(413,'Request too large');}
+      raw+=decoder.decode(value,{stream:true});
+    }
+    data=JSON.parse(raw+decoder.decode());
+  } catch {return fail(400,'Invalid request');}
+  const {action,email:input,display_name:name=''}=data||{};
+  const email=typeof input==='string'?input.trim().toLowerCase():'';
+  if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||/[\x00-\x1f\x7f]/.test(email))
+    return fail(400,'Enter a valid email address');
+  const actor='brysi84@gmail.com';
+  if(email===actor) return fail(403,'Administrator protected');
+  if(typeof name!=='string'||name.length>100||/[\x00-\x1f\x7f]/.test(name))
+    return fail(400,'Invalid display name');
+  const transitions={activate:['Invited','Active'],suspend:['Active','Suspended'],reinstate:['Suspended','Active']};
+  if(typeof action!=='string'||!['add','edit',...Object.keys(transitions)].includes(action))
+    return fail(400,'Unknown action');
+  const before=await db.prepare('SELECT status,display_name FROM members WHERE email=?').bind(email).first();
+  const adding=action==='add';
+  if(adding&&before) return fail(409,'Already a member');
+  if(!adding&&!before) return fail(404,'Member missing');
+  const conflict=()=>fail(409,'Member changed. Refresh and try again.');
+  const transition=transitions[action];
+  if(transition&&before.status!==transition[0]) return conflict();
+  if(action==='edit'&&data.previous_name!==before.display_name) return conflict();
+  const status=adding?'Invited':transition?.[1]||before.status;
+  const display=transition?before.display_name:name.trim();
+  if(action==='edit'&&display===before.display_name) return fail(400,'Name unchanged');
+
+  // Both statements run in one transaction with the same precondition.
+  const guard=adding?'NOT EXISTS (SELECT 1 FROM members WHERE email=?)':
+    'EXISTS (SELECT 1 FROM members WHERE email=? AND status=? AND display_name IS ?)';
+  const args=adding?[email]:[email,before.status,before.display_name];
+  const audit=db.prepare(`INSERT INTO member_audit(email,actor,action,old_status,new_status,old_name,new_name)
+    SELECT ?,?,?,?,?,?,? WHERE ${guard}`).bind(email,actor,action,before?.status??null,status,before?.display_name??null,display,...args);
+  const write=adding?db.prepare('INSERT INTO members(email,display_name,status) SELECT ?,?,? WHERE '+guard).bind(email,display,status,...args):
+    db.prepare('UPDATE members SET display_name=?,status=? WHERE email=? AND status=? AND display_name IS ?').bind(display,status,...args);
+  const [,result]=await db.batch([audit,write]);
+  return result.meta.changes===1?reply(200,{email,status}):conflict();
 }
