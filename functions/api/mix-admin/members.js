@@ -17,6 +17,13 @@ async function authorized(request){
  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  return crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p));
 }
+async function tables(db){
+ await db.batch([
+  db.prepare("CREATE TABLE IF NOT EXISTS club_codes(email TEXT PRIMARY KEY,proof TEXT,sent INTEGER,attempts INTEGER,window_start INTEGER,sends INTEGER)"),
+  db.prepare("CREATE TABLE IF NOT EXISTS club_sessions(digest TEXT PRIMARY KEY,email TEXT NOT NULL,created INTEGER NOT NULL,expires INTEGER NOT NULL,remember INTEGER NOT NULL,ended INTEGER)"),
+ ]);
+ await db.prepare("CREATE INDEX IF NOT EXISTS club_history ON club_sessions(email,created DESC)").run();
+}
 export const onRequestGet = handle;
 export const onRequestPost = handle;
 async function handle({request,env}){
@@ -30,11 +37,15 @@ await env.DB.prepare(`CREATE TABLE IF NOT EXISTS member_audit (
  old_status TEXT, new_status TEXT, old_name TEXT, new_name TEXT,
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`).run();
 if(new URL(request.url).searchParams.has('invites')) return await invites(request,env.DB,reply);
+await tables(env.DB);
 if(request.method==='POST') return await change(request,env.DB,reply);
 const email=new URL(request.url).searchParams.get('email');
 if(email){const {results:requests}=await env.DB.prepare("SELECT id,mix_name,status,track_count,created_at,scheduled_at FROM mix_requests WHERE lower(trim(email))=? ORDER BY created_at DESC LIMIT 100").bind(email.trim().toLowerCase()).all();const {results:audit}=await env.DB.prepare("SELECT * FROM member_audit WHERE email=? ORDER BY id DESC LIMIT 100").bind(email.trim().toLowerCase()).all();
-return reply(200,{requests,audit});}
-const {results}=await env.DB.prepare("WITH history AS (SELECT lower(trim(email)) AS email, count(*) AS request_count, min(created_at) AS first_request, max(created_at) AS last_request FROM mix_requests WHERE email IS NOT NULL AND trim(email)<>'' GROUP BY lower(trim(email))), addresses AS (SELECT email FROM members UNION SELECT email FROM history) SELECT a.email,m.display_name,coalesce(m.status,'Unregistered') AS status,m.created_at AS joined_at,coalesce(h.request_count,0) AS request_count,h.first_request,h.last_request FROM addresses a LEFT JOIN members m ON m.email=a.email LEFT JOIN history h ON h.email=a.email ORDER BY a.email").all();
+const {results:logins}=await env.DB.prepare(`SELECT datetime(created,'unixepoch') AS signed_in,remember,
+ CASE WHEN ended IS NOT NULL THEN 'Signed out' WHEN expires<=unixepoch() THEN 'Expired' ELSE 'Active' END AS state
+ FROM club_sessions WHERE email=? ORDER BY created DESC LIMIT 100`).bind(email.trim().toLowerCase()).all();
+return reply(200,{requests,audit,logins});}
+const {results}=await env.DB.prepare("WITH history AS (SELECT lower(trim(email)) AS email, count(*) AS request_count, min(created_at) AS first_request, max(created_at) AS last_request FROM mix_requests WHERE email IS NOT NULL AND trim(email)<>'' GROUP BY lower(trim(email))), addresses AS (SELECT email FROM members UNION SELECT email FROM history) SELECT a.email,(SELECT datetime(max(created),'unixepoch') FROM club_sessions WHERE email=a.email) AS last_login,m.display_name,coalesce(m.status,'Unregistered') AS status,m.created_at AS joined_at,coalesce(h.request_count,0) AS request_count,h.first_request,h.last_request FROM addresses a LEFT JOIN members m ON m.email=a.email LEFT JOIN history h ON h.email=a.email ORDER BY a.email").all();
 return reply(200,{members:results});
 }catch{return reply(503,{error:'Member directory unavailable'});}
 }
@@ -63,6 +74,14 @@ async function change(request,db,reply){
   if(email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||/[\x00-\x1f\x7f]/.test(email))
     return fail(400,'Enter a valid email address');
   const actor='brysi84@gmail.com';
+  const invalidate=[
+    db.prepare("UPDATE club_sessions SET ended=unixepoch() WHERE email=? AND ended IS NULL AND expires>unixepoch()").bind(email),
+    db.prepare("DELETE FROM club_codes WHERE email=?").bind(email)
+  ];
+  if(action==='logout'){
+    await db.batch([...invalidate,db.prepare("INSERT INTO member_audit(email,actor,action,old_status,new_status) SELECT email,?,'Sign out all devices',status,status FROM members WHERE email=?").bind(actor,email)]);
+    return reply(200,{email,status:'Signed out on all devices'});
+  }
   if(email===actor) return fail(403,'Administrator protected');
   if(typeof name!=='string'||name.length>100||/[\x00-\x1f\x7f]/.test(name))
     return fail(400,'Invalid display name');
@@ -89,7 +108,7 @@ async function change(request,db,reply){
     SELECT ?,?,?,?,?,?,? WHERE ${guard}`).bind(email,actor,action,before?.status??null,status,before?.display_name??null,display,...args);
   const write=adding?db.prepare('INSERT INTO members(email,display_name,status) SELECT ?,?,? WHERE '+guard).bind(email,display,status,...args):
     db.prepare('UPDATE members SET display_name=?,status=? WHERE email=? AND status=? AND display_name IS ?').bind(display,status,...args);
-  const [,result]=await db.batch([audit,write]);
+  const [,result]=await db.batch([audit,write,...(action==='suspend'?invalidate:[])]);
   return result.meta.changes===1?reply(200,{email,status}):conflict();
 }
 
