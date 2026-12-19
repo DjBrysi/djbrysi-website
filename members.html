@@ -71,7 +71,7 @@ body:has(#private:not([hidden])) .hero{background:none;padding:0;border:none;mar
 <button id="different" type="button" hidden>Use another email</button>
 </form></div><section id="private" hidden><nav><a href="#myrequests">Requests</a><a href="#saved">Favourites</a><a href="#listen">Listen</a><button id="signout">Sign out</button></nav><article class="spot"><div><div class="eyebrow" id="focuslabel"></div><h2 id="headline"></h2><p id="summary"></p></div><a class="cta" id="next"></a></article><div class="stats"><a href="#saved"><b id="total">–</b><small>Favourites</small></a><a href="#myrequests"><b id="active">0</b><small>In progress</small></a><a href="#listen"><b id="complete">0</b><small>Completed</small></a></div>
 <details id="profile"><summary>Profile settings</summary><p id="address"></p>
-<form id="settings"><label>Display name<input id="display" required maxlength="100" autocomplete="nickname"></label><button>Save name</button><p id="feedback" role="status"></p></form></details><div class="tiles"><a class="tile" href="/build-your-mix.html"><span>01 / CREATE</span><strong>Build your own mix</strong><span>Choose the tunes for your personalised set.</span></a><a class="tile" href="/pier-archive.html"><span>02 / EXPLORE</span><strong>Wigan Pier archive</strong><span>Rediscover the original CD tracklists.</span></a><a class="tile" href="/#pier-mixes"><span>03 / LISTEN</span><strong>Brysi Pier Mixes</strong><span>Listen to the published mixes.</span></a></div><article id="myrequests"><h2>My mix requests</h2><div id="requests"></div></article><article id="saved"><h2>My favourites</h2><p>Save your favourite tunes to your member account.</p><input id="favsearch" placeholder="Search artist or track" aria-label="Search tracks" style="width:100%;padding:12px;border-radius:8px"><p id="favstatus" role="status"></p><div id="favresults"></div><h3>Saved tracks</h3><div id="favlist"></div></article><article id="listen"><div class="eyebrow">CLUB BRYSI</div><h2>Your listening room</h2>
+<form id="settings"><label>Display name<input id="display" required maxlength="100" autocomplete="nickname"></label><button>Save name</button><p id="feedback" role="status"></p></form></details><div class="tiles"><a class="tile" href="/build-your-mix.html"><span>01 / CREATE</span><strong>Build your own mix</strong><span>Choose the tunes for your personalised set.</span></a><a class="tile" href="/pier-archive.html"><span>02 / EXPLORE</span><strong>Wigan Pier archive</strong><span>Rediscover the original CD tracklists.</span></a><a class="tile" href="/#pier-mixes"><span>03 / LISTEN</span><strong>Brysi Pier Mixes</strong><span>Listen to the published mixes.</span></a></div><article id="myrequests"><h2>My mix requests</h2><div id="requests"></div></article><article id="saved"><h2>My favourites</h2><p>Save your favourite tunes to your member account.</p><input id="favsearch" placeholder="Search artist or track" aria-label="Search tracks" style="width:100%;padding:12px;border-radius:8px"><p id="favstatus" role="status"></p><small id="favAudio" role="status"></small><div id="favresults"></div><h3>Saved tracks</h3><div id="favlist"></div></article><article id="listen"><div class="eyebrow">CLUB BRYSI</div><h2>Your listening room</h2>
 <h3>Your completed mixes</h3><div id="ready">Your completed mix links will appear here.</div>
 <h3>Member previews</h3><p id="playing" role="status">Checking available previews…</p>
 <audio id="player" controls hidden preload="none"></audio><div id="tools" hidden><input type="search" id="findpreview" placeholder="Search previews by artist or track" aria-label="Search previews"><label class="check"><input type="checkbox" id="onlysaved">Favourites only</label><small id="matches" role="status"></small></div><div id="picklist"></div></article></section></main><script>
@@ -102,18 +102,33 @@ function showOverview(requests){
  el('next').href=current?'#request-'+index:done?'#listen':'/build-your-mix.html';
  el('next').textContent=current?'View progress ↓':done?'Listening room ↓':'Build your mix →';
 }
+function syncPlay(btn){
+ const audio=document.getElementById('player');
+ const active=audio.dataset.track===btn.dataset.track&&!audio.paused&&!audio.ended;
+ btn.textContent=active?'Ⅱ Pause':'▶ Play';
+ btn.setAttribute('aria-label',(active?'Pause':'Play')+' preview of '+btn.dataset.title);
+}
+function updateButtons(){
+ document.querySelectorAll('#saved button.preview').forEach(syncPlay);
+}
 async function initFavourites(){
-let previews=new Map(),refreshPicks=()=>{};
+let availability='Checking preview…',previews=new Map(),refreshPicks=()=>{};
 const el=id=>document.getElementById(id),status=el('favstatus');let tracks=[],ids=new Set(),busy=false;
 function render(){el('total').textContent=ids.size;const q=el('favsearch').value.trim().toLowerCase();el('favresults').replaceChildren();el('favlist').replaceChildren();
 function row(t,parent,saved){const div=document.createElement('p'),name=document.createElement('span'),b=document.createElement('button');name.textContent=t.artist+' – '+t.title+' ';b.textContent=saved?'Remove':'♡ Save';b.disabled=busy;b.onclick=()=>change(String(t.id),saved?'remove':'add');div.append(name);
 const play=previews.get(String(t.id));
-if(play){const btn=document.createElement('button');btn.className='preview';btn.textContent='Preview';btn.setAttribute('aria-label','Preview '+name.textContent);btn.onclick=()=>{play();el('playing').scrollIntoView({block:'center'});el('player').focus({preventScroll:true});};div.append(btn);}
+if(play){
+ const btn=document.createElement('button');
+ btn.className='preview';btn.dataset.track=String(t.id);btn.dataset.title=name.textContent.trim();
+ btn.onclick=play;syncPlay(btn);div.prepend(btn);
+}else if(saved){
+ const note=document.createElement('small');note.textContent=availability;div.append(note);
+}
 div.append(b);if(saved){const link=document.createElement('a');link.href='/build-your-mix.html?track='+encodeURIComponent(t.id);link.textContent=' Open in mix builder';div.append(link)}parent.append(div)}
 if(q.length>=2)tracks.filter(t=>(t.artist+' '+t.title).toLowerCase().includes(q)).slice(0,20).forEach(t=>row(t,el('favresults'),ids.has(String(t.id))));
 tracks.filter(t=>ids.has(String(t.id))).forEach(t=>row(t,el('favlist'),true));if(!ids.size)el('favlist').textContent='No favourites saved yet.';}
 async function change(id,action){if(busy)return;busy=true;render();try{const r=await fetch('/api/members/favourites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action})});if(!r.ok)throw Error();const d=await r.json();ids=new Set(d.ids.map(String));status.textContent=action==='add'&&!ids.has(id)?'Favourite limit reached.':'Favourites updated.';}catch{status.textContent='Could not save. Please try again.'}finally{busy=false;render();refreshPicks()}}
-try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'}).catch(()=>null)]);if(!c.ok)throw Error();const data=await c.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks))throw Error();initPreviews(tracks,previews,fn=>{refreshPicks=fn;fn();if(el('total').textContent!=='–')render();},()=>ids);if(!f?.ok)throw Error();const saved=await f.json();if(!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids.map(String));el('favsearch').addEventListener('input',render);render();refreshPicks();}catch{if(!tracks?.length)el('playing').textContent='Preview list unavailable.';status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
+try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'}).catch(()=>null)]);if(!c.ok)throw Error();const data=await c.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks))throw Error();initPreviews(tracks,previews,(fn,message)=>{availability=message||'No preview';refreshPicks=fn;fn();if(el('total').textContent!=='–')render();},()=>ids);if(!f?.ok)throw Error();const saved=await f.json();if(!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids.map(String));el('favsearch').addEventListener('input',render);render();refreshPicks();}catch{if(!tracks?.length)el('playing').textContent='Preview list unavailable.';status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
 }
 function setupProfile({profile,email}){
  const el=id=>document.getElementById(id);
@@ -143,17 +158,27 @@ async function initPreviews(tracks,previews,register,getSaved){
    const available=new Set((await r.json()).ids.map(String));
    const picks=tracks.filter(t=>available.has(String(t.id)));
    state.textContent=picks.length?'Choose a track to hear a preview.':'No member previews available yet.';
-   player.onerror=()=>state.textContent='Preview unavailable. Try another track.';
-   if(!picks.length)return;
+   const notify=text=>{state.textContent=text;el('favAudio').textContent=text;};
+   player.onerror=()=>{notify('Preview unavailable. Try another track.');updateButtons();};
+   for(const event of ['play','pause','ended'])player.addEventListener(event,()=>{
+     updateButtons();
+     el('favAudio').textContent=player.ended?'':(player.paused?'Paused · ':'Playing · ')+player.dataset.title;
+   });
+   if(!picks.length)return register(()=>{});
    const rows=[];
    for(const t of picks){
      const row=document.createElement('p'),label=document.createElement('span'),button=document.createElement('button');
      row.className='pick';label.textContent=t.artist+' – '+t.title;
      button.textContent='Play preview';button.setAttribute('aria-label','Play preview of '+label.textContent);
      button.onclick=async()=>{
-       player.hidden=false;player.src='/api/members/audio?id='+encodeURIComponent(t.id);
+       const id=String(t.id);
+       if(player.dataset.track===id&&!player.paused&&!player.ended){player.pause();return;}
+       if(player.dataset.track!==id||player.error){
+         player.dataset.track=id;player.dataset.title=label.textContent;
+         player.hidden=false;player.src='/api/members/audio?id='+encodeURIComponent(id);
+       }
        state.textContent=label.textContent;
-       try{await player.play();}catch(err){if(err.name!=='AbortError')state.textContent='Unable to start playback. Try the player controls.';}
+       try{await player.play();}catch(err){if(err.name!=='AbortError'&&player.dataset.track===id)notify('Could not play this preview. Try again.');}
      };
      previews.set(String(t.id),button.onclick);
      row.append(label,button);rows.push({row,id:String(t.id),text:label.textContent.toLowerCase()});
@@ -166,7 +191,7 @@ async function initPreviews(tracks,previews,register,getSaved){
    }
    el('tools').hidden=false;
    el('findpreview').oninput=filter;el('onlysaved').onchange=filter;register(filter);
- }catch{state.textContent='Preview list unavailable.';}
+ }catch{state.textContent='Preview list unavailable.';register(()=>{},'Preview list unavailable');}
 }
 </script><script>
 (()=>{
