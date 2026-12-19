@@ -86,11 +86,54 @@ function initEventsMap(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initEventsMap);else initEventsMap();
 
 // Highlight current section in the navigation (works on desktop and mobile).
-(()=>{const anchors=[...document.querySelectorAll('#navlinks a[href^="#"]')];if(!anchors.length)return;
-const mark=(hash)=>anchors.forEach(a=>{const active=a.getAttribute('href')===hash;a.classList.toggle('is-active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
-mark(location.hash||'#home');window.addEventListener('hashchange',()=>mark(location.hash||'#home'));
-if('IntersectionObserver'in window){const sections=anchors.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible.length)mark('#'+visible[0].target.id)},{rootMargin:'-18% 0px -52% 0px',threshold:[0,.15,.4]});sections.forEach(s=>observer.observe(s));}
+(()=>{
+ const links = [...document.querySelectorAll('#navlinks a[href^="#"]')];
+ if (!links.length) return;
+ const sections = links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
+ const more = document.querySelector('#b3more');
+ let selected, jumping=false, timer, frame;
+ function mark(section){
+   if (!section || selected===section) return;
+   selected=section;
+   links.forEach(a=>{
+     const active=a.hash==='#'+section.id;
+     a.classList.toggle('is-active',active);
+     if(active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+   more?.classList.toggle('is-active',!!more.querySelector('[aria-current]'));
+ }
+ function settle(){
+   clearTimeout(timer);
+   timer=setTimeout(()=>{jumping=false;},220);
+ }
+ function select(hash){
+   const target=document.getElementById(hash.slice(1)||'home');
+   const section=sections.find(s=>s.contains(target));
+   if(!section) return;
+   jumping=true;
+   mark(section);
+   settle();
+ }
+ function track(){
+   frame=0;
+   if(jumping) return;
+   const line=Math.max(100,window.innerHeight*.22);
+   const positions=sections.map(s=>[s,s.getBoundingClientRect().top]).sort((a,b)=>a[1]-b[1]);
+   const bottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
+   mark((bottom?positions.at(-1):positions.filter(p=>p[1]<=line).at(-1)||positions[0])?.[0]);
+ }
+ document.addEventListener('click',event=>{
+   const a=event.target.closest('a[href^="#"]');
+   if(a && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) select(a.hash);
+ });
+ window.addEventListener('hashchange',()=>select(location.hash));
+ window.addEventListener('scroll',()=>{
+   if(jumping) settle();
+   else if(!frame) frame=requestAnimationFrame(track);
+ },{passive:true});
+ if(location.hash) select(location.hash);
+ else track();
 })();
 
 // Resolve public SoundCloud profile images securely via our Pages Function.
