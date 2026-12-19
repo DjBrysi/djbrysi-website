@@ -1,0 +1,65 @@
+const issuer='https://djbrysi-website-pages.cloudflareaccess.com';
+const audience='7d9980056836d29edc3a8ab9dcea9cc386e668567b3e9074befa96510f27ba06';
+const host='v2-2-live-experience.djbrysi-website.pages.dev';
+const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const json=s=>JSON.parse(new TextDecoder().decode(decode(s)));
+async function authorized(request){
+ if(new URL(request.url).hostname!==host)return false;
+ const token=request.headers.get('Cf-Access-Jwt-Assertion');
+ if(!token||token.length>16000)return false;
+ const parts=token.split('.');if(parts.length!==3)return false;
+ const [h,p,s]=parts;const header=json(h),claims=json(p);
+ if(header.alg!=='RS256'||typeof header.kid!=='string')return false;
+ const now=Date.now()/1000;
+ if(claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(audience)||!Number.isFinite(claims.exp)||claims.exp<=now||!Number.isFinite(claims.iat)||claims.iat>now+60||(claims.nbf!==undefined&&(!Number.isFinite(claims.nbf)||claims.nbf>now))||claims.email?.toLowerCase()!=='brysi84@gmail.com')return false;
+ const response=await fetch(issuer+'/cdn-cgi/access/certs');if(!response.ok)return false;
+ const keys=await response.json();const jwk=keys.keys?.find(k=>k.kid===header.kid&&k.kty==='RSA');if(!jwk)return false;
+ const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+ return crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p));
+}
+
+const reply=(status,body)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+export async function onRequest({request,env}){
+ try{if(!await authorized(request))return reply(403,{error:'Admin only'});}catch{return reply(403,{error:'Admin only'});}
+ const db=env.DB;
+ try{
+  await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
+   id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
+  if(request.method==='GET'){
+   const {results:posts}=await db.prepare("SELECT * FROM brysi_posts ORDER BY day DESC,title").all();
+   const queries={
+    members:"SELECT count(*) n FROM members WHERE status='Active'",
+    invited:"SELECT count(*) n FROM members WHERE status='Invited'",
+    links:"SELECT count(*) n FROM member_invites WHERE accepted IS NULL AND revoked IS NULL AND expires>CURRENT_TIMESTAMP",
+    audio:"SELECT count(*) n FROM member_audio_catalogue WHERE enabled=1",
+    pending:"SELECT count(*) n FROM mix_requests WHERE status='Pending'",
+    sessions:"SELECT count(*) n FROM club_sessions WHERE created>=unixepoch()-604800",
+    listeners:"SELECT count(DISTINCT email) n FROM club_sessions WHERE created>=unixepoch()-604800",
+    mixes:"SELECT count(*) n FROM mix_requests WHERE datetime(created_at)>=datetime('now','-7 days')",
+    joined:"SELECT count(*) n FROM members WHERE datetime(created_at)>=datetime('now','-7 days')",
+    daily:"SELECT day,n FROM brysi_views WHERE day>=date('now','-6 days') ORDER BY day"
+   };
+   const stats={};
+   await Promise.all(Object.entries(queries).map(async([key,q])=>{
+     try{stats[key]=key==='daily'?(await db.prepare(q).all()).results:(await db.prepare(q).first()).n;}
+     catch{stats[key]=null;}
+   }));
+   return reply(200,{stats,posts});
+  }
+  if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+  const b=await request.json().catch(()=>null);
+  if(!b||!['event','notice'].includes(b.kind)||typeof b.published!=='boolean'||!Number.isSafeInteger(b.revision)||
+    ['title','day','link','details'].some(k=>typeof b[k]!=='string')||!b.title.trim()||b.title.length>100||b.details.length>400||b.link.length>500)
+    return reply(400,{error:'Check the title and details.'});
+  if(b.link){let u;try{u=new URL(b.link)}catch{}if(u?.protocol!=='https:'||u.username||u.password)return reply(400,{error:'Use a valid HTTPS link.'});}
+  if(b.kind==='event'&&(!/^\d{4}-\d\d-\d\d$/.test(b.day)||!Number.isFinite(Date.parse(b.day))||new Date(b.day).toISOString().slice(0,10)!==b.day))
+    return reply(400,{error:'Enter a valid event date.'});
+  const id=b.kind==='notice'?'notice':b.id||crypto.randomUUID();
+  if(b.kind==='event'&&(typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id)))return reply(400,{error:'Invalid event.'});
+  const values=[b.title.trim(),b.details.trim(),b.kind==='event'?b.day:'',b.link.trim(),Number(b.published)];
+  const result=b.revision===0?
+    await db.prepare("INSERT OR IGNORE INTO brysi_posts(title,details,day,link,published,id,kind,revision) VALUES(?,?,?,?,?,?,?,1)").bind(...values,id,b.kind).run():
+    await db.prepare("UPDATE brysi_posts SET title=?,details=?,day=?,link=?,published=?,revision=revision+1 WHERE id=? AND kind=? AND revision=?").bind(...values,id,b.kind,b.revision).run();
+  return result.meta.changes?reply(200,{id}):reply(409,{error:'This item changed. Refresh before editing again.'});
+ }catch{return reply(503,{error:'Control Centre unavailable.'});}
+}
