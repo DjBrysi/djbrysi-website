@@ -43,6 +43,24 @@ summary{cursor:pointer;font-weight:650}
 #picklist{max-height:260px;overflow:auto}
 #private .eyebrow{color:#ffad68}
 @media(max-width:540px){main{padding:16px}#private article{padding:15px}#private nav{font-size:14px}#private nav button{margin-left:0}.hero{padding:19px}}
+body:has(#private:not([hidden])) .hero{background:none;padding:0;border:none;margin:24px 0 12px}
+#private .spot{background:radial-gradient(ellipse at 100% 120%,#68288a,transparent 68%),#1b1424;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:clamp(20px,4vw,36px)}
+.spot div{min-width:0;flex:1 1 280px}.spot h2#headline{font-size:clamp(24px,4vw,34px);margin:8px 0;overflow-wrap:anywhere}.spot p{margin:0;color:#e5dbee}
+#private .cta,#private .pick button,#private .preview{background:#ff924a;color:#160d08;font-weight:700;border:0;border-radius:10px;text-decoration:none;padding:12px 16px}
+.stats a{background:#20162e;text-align:center;padding:14px 0;border-radius:14px;text-decoration:none}
+.stats a:hover,.stats a:focus-visible,.tile:hover{box-shadow:inset 0 0 0 2px #ff924a}
+#private nav a:hover,#private nav a:focus-visible{color:#ff924a}
+#private .tile:first-child{background:#291935;border-color:#ff924a}
+#private .tile span:first-child{color:#ffad68;font-weight:bold;letter-spacing:.08em}
+#private nav{gap:14px;margin:18px 0}
+#private .pick button,#private .preview{font-size:14px}
+#private :focus-visible{outline:2px solid #ffad68;outline-offset:3px}
+#private .check{display:flex;align-items:center;gap:8px}
+#private #onlysaved{width:18px;height:18px;accent-color:#ff924a}
+#private #picklist{max-height:360px}
+#private .pick span{overflow-wrap:anywhere}
+#requests article:target{border-color:#ff924a}
+@media(max-width:540px){#private nav{gap:10px}#private #signout{padding:8px;font-size:13px}#private .cta{width:100%;text-align:center}#private .tiles{grid-template-columns:1fr}.stats small{font-size:12px}}
 </style></head><body><main><header><img src="/join?asset=logo" alt="Brysi"><a href="/">Back to website</a></header><div class="hero"><div class="eyebrow">CLUB BRYSI</div><h1 id="club-title">Members area</h1><p id="status" role="status">Checking membership…</p><form id="signin" hidden>
 <label>Email address<input id="club-email" type="email" autocomplete="email" required maxlength="254"></label>
 <div id="challenge" hidden><label>Six-digit code<input id="club-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button type="button" id="paste-pin">Paste code</button><small id="paste-note" role="status"></small></div>
@@ -51,13 +69,13 @@ summary{cursor:pointer;font-weight:650}
 <button id="continue" type="submit">Send sign-in code</button>
 <button id="again" type="button" hidden>Resend code</button>
 <button id="different" type="button" hidden>Use another email</button>
-</form></div><section id="private" hidden><nav><a href="#myrequests">Requests</a><a href="#saved">Favourites</a><a href="#listen">Listen</a><button id="signout">Sign out</button></nav>
+</form></div><section id="private" hidden><nav><a href="#myrequests">Requests</a><a href="#saved">Favourites</a><a href="#listen">Listen</a><button id="signout">Sign out</button></nav><article class="spot"><div><div class="eyebrow" id="focuslabel"></div><h2 id="headline"></h2><p id="summary"></p></div><a class="cta" id="next"></a></article><div class="stats"><a href="#saved"><b id="total">–</b><small>Favourites</small></a><a href="#myrequests"><b id="active">0</b><small>In progress</small></a><a href="#listen"><b id="complete">0</b><small>Completed</small></a></div>
 <details id="profile"><summary>Profile settings</summary><p id="address"></p>
-<form id="settings"><label>Display name<input id="display" required maxlength="100" autocomplete="nickname"></label><button>Save name</button><p id="feedback" role="status"></p></form></details><div class="tiles"><a class="tile" href="/build-your-mix.html"><span>01 / CREATE</span><strong>Build your own mix</strong><span>Choose the tunes for your personalised set.</span></a><a class="tile" href="/pier-archive.html"><span>02 / EXPLORE</span><strong>Wigan Pier archive</strong><span>Rediscover the original CD tracklists.</span></a><a class="tile" href="/#pier-mixes"><span>03 / LISTEN</span><strong>Brysi Pier Mixes</strong><span>Listen to the published mixes.</span></a></div><div class="stats"><div><b id="total">–</b><small>Favourites</small></div><div><b id="active">0</b><small>In progress</small></div><div><b id="complete">0</b><small>Completed</small></div></div><article id="myrequests"><h2>My mix requests</h2><div id="requests"></div></article><article id="saved"><h2>My favourites</h2><p>Save your favourite tunes to your member account.</p><input id="favsearch" placeholder="Search artist or track" aria-label="Search tracks" style="width:100%;padding:12px;border-radius:8px"><p id="favstatus" role="status"></p><div id="favresults"></div><h3>Saved tracks</h3><div id="favlist"></div></article><article id="listen"><div class="eyebrow">CLUB BRYSI</div><h2>Your listening room</h2>
+<form id="settings"><label>Display name<input id="display" required maxlength="100" autocomplete="nickname"></label><button>Save name</button><p id="feedback" role="status"></p></form></details><div class="tiles"><a class="tile" href="/build-your-mix.html"><span>01 / CREATE</span><strong>Build your own mix</strong><span>Choose the tunes for your personalised set.</span></a><a class="tile" href="/pier-archive.html"><span>02 / EXPLORE</span><strong>Wigan Pier archive</strong><span>Rediscover the original CD tracklists.</span></a><a class="tile" href="/#pier-mixes"><span>03 / LISTEN</span><strong>Brysi Pier Mixes</strong><span>Listen to the published mixes.</span></a></div><article id="myrequests"><h2>My mix requests</h2><div id="requests"></div></article><article id="saved"><h2>My favourites</h2><p>Save your favourite tunes to your member account.</p><input id="favsearch" placeholder="Search artist or track" aria-label="Search tracks" style="width:100%;padding:12px;border-radius:8px"><p id="favstatus" role="status"></p><div id="favresults"></div><h3>Saved tracks</h3><div id="favlist"></div></article><article id="listen"><div class="eyebrow">CLUB BRYSI</div><h2>Your listening room</h2>
 <h3>Your completed mixes</h3><div id="ready">Your completed mix links will appear here.</div>
 <h3>Member previews</h3><p id="playing" role="status">Checking available previews…</p>
-<audio id="player" controls hidden preload="none"></audio><div id="picklist"></div></article></section></main><script>
-(async()=>{const status=document.getElementById('status');try{const r=await fetch('/api/members/',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(typeof d.email!=='string'||!Array.isArray(d.requests))throw Error();setupProfile(d);document.getElementById('private').hidden=false;initFavourites();document.getElementById('active').textContent=d.requests.filter(x=>['Pending','Accepted','Scheduled','Mixing'].includes(x.status)).length;document.getElementById('complete').textContent=d.requests.filter(x=>x.status==='Completed').length;const list=document.getElementById('requests');if(!d.requests.length)list.textContent='No mix requests yet.';for(const item of d.requests){const a=document.createElement('article');const h=document.createElement('h3');h.textContent=item.mix_name;const p=document.createElement('p');p.textContent=item.status+' · '+item.track_count+' tracks';a.append(h,p);
+<audio id="player" controls hidden preload="none"></audio><div id="tools" hidden><input type="search" id="findpreview" placeholder="Search previews by artist or track" aria-label="Search previews"><label class="check"><input type="checkbox" id="onlysaved">Favourites only</label><small id="matches" role="status"></small></div><div id="picklist"></div></article></section></main><script>
+(async()=>{const status=document.getElementById('status');try{const r=await fetch('/api/members/',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(typeof d.email!=='string'||!Array.isArray(d.requests))throw Error();setupProfile(d);showOverview(d.requests);document.getElementById('private').hidden=false;initFavourites();document.getElementById('active').textContent=d.requests.filter(x=>['Pending','Accepted','Scheduled','Mixing'].includes(x.status)).length;document.getElementById('complete').textContent=d.requests.filter(x=>x.status==='Completed').length;const list=document.getElementById('requests');if(!d.requests.length)list.textContent='No mix requests yet.';for(const item of d.requests){const a=document.createElement('article');a.id='request-'+list.children.length;const h=document.createElement('h3');h.textContent=item.mix_name;const p=document.createElement('p');p.textContent=item.status+' · '+item.track_count+' tracks';a.append(h,p);
 const steps=['Pending','Accepted','Scheduled','Mixing','Completed'];
 if(steps.includes(item.status)){
  const meter=document.createElement('progress');
@@ -72,14 +90,30 @@ const ready=document.getElementById('ready');
 if(!ready.children.length)ready.replaceChildren();
 const row=document.createElement('p'),listen=link.cloneNode(true);
 listen.textContent=item.mix_name||'Listen to your mix';row.append(listen);ready.append(row);}}catch{}}list.append(a);}}catch{document.getElementById('club-title').textContent='Welcome back';status.textContent='Sign in with your active membership email.';document.getElementById('signin').hidden=false;}})();
+function showOverview(requests){
+ const el=id=>document.getElementById(id);
+ const index=requests.findIndex(r=>['Mixing','Scheduled','Accepted','Pending'].includes(r.status));
+ const current=requests[index];
+ const done=requests.find(r=>r.status==='Completed');
+ const item=current||done;
+ el('focuslabel').textContent=item?'YOUR MIX  /  '+item.status.toUpperCase():'PERSONALISED MIXES';
+ el('headline').textContent=item?(item.mix_name||'Your mix'):'What’s on your playlist?';
+ el('summary').textContent=item?item.track_count+' tracks'+(current?.scheduled_at&&['Scheduled','Mixing'].includes(current.status)?' · '+current.scheduled_at.replace('T',' ')+' UK time':''):'Pick your favourite tunes and send Brysi a mix request.';
+ el('next').href=current?'#request-'+index:done?'#listen':'/build-your-mix.html';
+ el('next').textContent=current?'View progress ↓':done?'Listening room ↓':'Build your mix →';
+}
 async function initFavourites(){
+let previews=new Map(),refreshPicks=()=>{};
 const el=id=>document.getElementById(id),status=el('favstatus');let tracks=[],ids=new Set(),busy=false;
 function render(){el('total').textContent=ids.size;const q=el('favsearch').value.trim().toLowerCase();el('favresults').replaceChildren();el('favlist').replaceChildren();
-function row(t,parent,saved){const div=document.createElement('p'),name=document.createElement('span'),b=document.createElement('button');name.textContent=t.artist+' – '+t.title+' ';b.textContent=saved?'Remove':'♡ Save';b.disabled=busy;b.onclick=()=>change(String(t.id),saved?'remove':'add');div.append(name,b);if(saved){const link=document.createElement('a');link.href='/build-your-mix.html?track='+encodeURIComponent(t.id);link.textContent=' Open in mix builder';div.append(link)}parent.append(div)}
+function row(t,parent,saved){const div=document.createElement('p'),name=document.createElement('span'),b=document.createElement('button');name.textContent=t.artist+' – '+t.title+' ';b.textContent=saved?'Remove':'♡ Save';b.disabled=busy;b.onclick=()=>change(String(t.id),saved?'remove':'add');div.append(name);
+const play=previews.get(String(t.id));
+if(play){const btn=document.createElement('button');btn.className='preview';btn.textContent='Preview';btn.setAttribute('aria-label','Preview '+name.textContent);btn.onclick=()=>{play();el('playing').scrollIntoView({block:'center'});el('player').focus({preventScroll:true});};div.append(btn);}
+div.append(b);if(saved){const link=document.createElement('a');link.href='/build-your-mix.html?track='+encodeURIComponent(t.id);link.textContent=' Open in mix builder';div.append(link)}parent.append(div)}
 if(q.length>=2)tracks.filter(t=>(t.artist+' '+t.title).toLowerCase().includes(q)).slice(0,20).forEach(t=>row(t,el('favresults'),ids.has(String(t.id))));
 tracks.filter(t=>ids.has(String(t.id))).forEach(t=>row(t,el('favlist'),true));if(!ids.size)el('favlist').textContent='No favourites saved yet.';}
-async function change(id,action){if(busy)return;busy=true;render();try{const r=await fetch('/api/members/favourites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action})});if(!r.ok)throw Error();const d=await r.json();ids=new Set(d.ids);status.textContent=action==='add'&&!ids.has(id)?'Favourite limit reached.':'Favourites updated.';}catch{status.textContent='Could not save. Please try again.'}finally{busy=false;render()}}
-try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'}).catch(()=>null)]);if(!c.ok)throw Error();const data=await c.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks))throw Error();initPreviews(tracks);if(!f?.ok)throw Error();const saved=await f.json();if(!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids);el('favsearch').addEventListener('input',render);render();}catch{if(!tracks?.length)el('playing').textContent='Preview list unavailable.';status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
+async function change(id,action){if(busy)return;busy=true;render();try{const r=await fetch('/api/members/favourites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action})});if(!r.ok)throw Error();const d=await r.json();ids=new Set(d.ids.map(String));status.textContent=action==='add'&&!ids.has(id)?'Favourite limit reached.':'Favourites updated.';}catch{status.textContent='Could not save. Please try again.'}finally{busy=false;render();refreshPicks()}}
+try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'}).catch(()=>null)]);if(!c.ok)throw Error();const data=await c.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks))throw Error();initPreviews(tracks,previews,fn=>{refreshPicks=fn;fn();if(el('total').textContent!=='–')render();},()=>ids);if(!f?.ok)throw Error();const saved=await f.json();if(!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids.map(String));el('favsearch').addEventListener('input',render);render();refreshPicks();}catch{if(!tracks?.length)el('playing').textContent='Preview list unavailable.';status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
 }
 function setupProfile({profile,email}){
  const el=id=>document.getElementById(id);
@@ -101,7 +135,7 @@ function setupProfile({profile,email}){
    finally{form.inert=false;}
  };
 }
-async function initPreviews(tracks){
+async function initPreviews(tracks,previews,register,getSaved){
  const el=id=>document.getElementById(id),player=el('player'),state=el('playing');
  try{
    const r=await fetch('/api/members/audio-catalogue',{cache:'no-store'});
@@ -110,6 +144,8 @@ async function initPreviews(tracks){
    const picks=tracks.filter(t=>available.has(String(t.id)));
    state.textContent=picks.length?'Choose a track to hear a preview.':'No member previews available yet.';
    player.onerror=()=>state.textContent='Preview unavailable. Try another track.';
+   if(!picks.length)return;
+   const rows=[];
    for(const t of picks){
      const row=document.createElement('p'),label=document.createElement('span'),button=document.createElement('button');
      row.className='pick';label.textContent=t.artist+' – '+t.title;
@@ -119,8 +155,17 @@ async function initPreviews(tracks){
        state.textContent=label.textContent;
        try{await player.play();}catch(err){if(err.name!=='AbortError')state.textContent='Unable to start playback. Try the player controls.';}
      };
-     row.append(label,button);el('picklist').append(row);
+     previews.set(String(t.id),button.onclick);
+     row.append(label,button);rows.push({row,id:String(t.id),text:label.textContent.toLowerCase()});
    }
+   function filter(){
+     const q=el('findpreview').value.trim().toLowerCase(),saved=getSaved();
+     const visible=rows.filter(r=>(!el('onlysaved').checked||saved.has(r.id))&&r.text.includes(q));
+     el('matches').textContent=visible.length?visible.length+' available':'No matching previews. Try another search or change the filter.';
+     el('picklist').replaceChildren(...visible.map(r=>r.row));
+   }
+   el('tools').hidden=false;
+   el('findpreview').oninput=filter;el('onlysaved').onchange=filter;register(filter);
  }catch{state.textContent='Preview list unavailable.';}
 }
 </script><script>
