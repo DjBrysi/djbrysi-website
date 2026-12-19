@@ -118,6 +118,6 @@ async function invites(request,db,reply){
   const token=hex(crypto.getRandomValues(new Uint8Array(32)));
   const digest=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
   const row=await db.prepare("INSERT INTO member_invites(digest,approval,expires) VALUES(?,?,datetime('now','+48 hours')) RETURNING id").bind(digest,Number(input.approval)).first();
-  return reply(201,{id:row.id,link:new URL('/join#'+token,request.url).href});
+  return reply(201,{id:row.id,link:new URL('/join?v=2#'+token,request.url).href});
 }
 
