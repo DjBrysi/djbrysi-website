@@ -14,6 +14,35 @@ body:has(#private[hidden]) .eyebrow{color:#ffad68}
 #club-code#club-code{font:700 clamp(24px,7vw,34px)/1.3 monospace;text-align:center;letter-spacing:.17em;color:white;background:#100b18;border:2px solid #c58bff;padding:12px 4px;margin:8px 0}
 #paste-pin#paste-pin{background:#39224c;border:1px solid #a475c2;color:#fff;margin:4px 0 12px;font-size:16px;padding:10px}
 #paste-note{display:block;color:#ffd4a6;margin-bottom:10px}
+
+body:has(#private:not([hidden])){background:radial-gradient(ellipse at top left,#291337,transparent 46%),#0e0c12}
+#private article,.hero,.tile,.stats div{border-radius:18px}
+#private nav{align-items:center;gap:12px}
+#private nav a{text-decoration:none;font-weight:600}
+#signout{margin-left:auto}
+#profile{margin:16px 0;padding:16px;border:1px solid #614573;border-radius:14px}
+summary{cursor:pointer;font-weight:650}
+#private input{background:#100c18;color:white;border:1px solid #79528c;padding:12px;width:100%;font:inherit;border-radius:10px;margin:8px 0}
+#private button{font:inherit;padding:9px 14px}
+#private h2{margin-top:0;font-size:21px}
+#private .tiles{margin:20px 0}
+.tile:first-child,#profile button{background:linear-gradient(120deg,#712ca3,#8d38b6)}
+.tile:first-child span{color:white}
+#private .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{min-width:0;text-align:center;padding:12px 4px}
+.stats b{color:#ffb06c}
+#private article{background:#1a1522;border-color:#3c2b4e;scroll-margin:14px}
+#requests article{background:#110e18}
+#requests h3{margin:0}
+#private p,#club-title,small{overflow-wrap:anywhere}
+#club-title{line-height:1.12}
+#private progress{width:100%;accent-color:#c77afc}
+#favlist p,#favresults p,.pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #49345c;padding-top:12px}
+#private p span{flex:1 1 180px}
+#private audio{width:100%}
+#picklist{max-height:260px;overflow:auto}
+#private .eyebrow{color:#ffad68}
+@media(max-width:540px){main{padding:16px}#private article{padding:15px}#private nav{font-size:14px}#private nav button{margin-left:0}.hero{padding:19px}}
 </style></head><body><main><header><img src="/join?asset=logo" alt="Brysi"><a href="/">Back to website</a></header><div class="hero"><div class="eyebrow">CLUB BRYSI</div><h1 id="club-title">Members area</h1><p id="status" role="status">Checking membership…</p><form id="signin" hidden>
 <label>Email address<input id="club-email" type="email" autocomplete="email" required maxlength="254"></label>
 <div id="challenge" hidden><label>Six-digit code<input id="club-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button type="button" id="paste-pin">Paste code</button><small id="paste-note" role="status"></small></div>
@@ -22,18 +51,79 @@ body:has(#private[hidden]) .eyebrow{color:#ffad68}
 <button id="continue" type="submit">Send sign-in code</button>
 <button id="again" type="button" hidden>Resend code</button>
 <button id="different" type="button" hidden>Use another email</button>
-</form></div><section id="private" hidden><nav><button id="signout">Sign out</button></nav><h2>Your music. Your mix.</h2><div class="tiles"><a class="tile" href="/build-your-mix.html"><span>01 / CREATE</span><strong>Build your own mix</strong><span>Choose the tunes for your personalised set.</span></a><a class="tile" href="/pier-archive.html"><span>02 / EXPLORE</span><strong>Wigan Pier archive</strong><span>Rediscover the original CD tracklists.</span></a><a class="tile" href="/#pier-mixes"><span>03 / LISTEN</span><strong>Brysi Pier Mixes</strong><span>Listen to the published mixes.</span></a></div><h2>My activity</h2><div class="stats"><div><b id="total">0</b><small>Recent requests</small></div><div><b id="active">0</b><small>In progress</small></div><div><b id="complete">0</b><small>Completed</small></div></div><article><h2>My mix requests</h2><div id="requests"></div></article><article><h2>My Favourites</h2><p>Save your favourite tunes to your member account.</p><input id="favsearch" placeholder="Search artist or track" aria-label="Search tracks" style="width:100%;padding:12px;border-radius:8px"><p id="favstatus" role="status"></p><div id="favresults"></div><h3>Saved tracks</h3><div id="favlist"></div></article><article><h2>Audio previews</h2><p>Protected playback pilot. Only appropriately authorised recordings will be made available.</p><button id="audio-test" type="button">Load test preview</button><p id="audio-status" role="status"></p><audio id="member-audio" controls preload="none" controlslist="nodownload" style="width:100%" hidden></audio></article></section></main><script>
-(async()=>{const status=document.getElementById('status');try{const r=await fetch('/api/members/',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(typeof d.email!=='string'||!Array.isArray(d.requests))throw Error();status.textContent='Signed in as '+d.email;document.getElementById('private').hidden=false;initFavourites();initAudio();document.getElementById('total').textContent=d.requests.length;document.getElementById('active').textContent=d.requests.filter(x=>['Pending','Accepted','Scheduled','Mixing'].includes(x.status)).length;document.getElementById('complete').textContent=d.requests.filter(x=>x.status==='Completed').length;const list=document.getElementById('requests');if(!d.requests.length)list.textContent='No mix requests yet.';for(const item of d.requests){const a=document.createElement('article');const h=document.createElement('h3');h.textContent=item.mix_name;const p=document.createElement('p');p.textContent=item.status+' · '+item.track_count+' tracks';a.append(h,p);if(item.scheduled_at&&['Scheduled','Mixing'].includes(item.status)){const s=document.createElement('p');s.textContent=item.scheduled_at.replace('T',' ')+' UK time';a.append(s);}if(item.status==='Completed'&&item.mix_url){try{const u=new URL(item.mix_url);if(u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname)){const link=document.createElement('a');link.href=u.href;link.textContent='Listen to your mix';a.append(link);}}catch{}}list.append(a);}}catch{document.getElementById('club-title').textContent='Welcome back';status.textContent='Sign in with your active membership email.';document.getElementById('signin').hidden=false;}})();
+</form></div><section id="private" hidden><nav><a href="#myrequests">Requests</a><a href="#saved">Favourites</a><a href="#listen">Listen</a><button id="signout">Sign out</button></nav>
+<details id="profile"><summary>Profile settings</summary><p id="address"></p>
+<form id="settings"><label>Display name<input id="display" required maxlength="100" autocomplete="nickname"></label><button>Save name</button><p id="feedback" role="status"></p></form></details><div class="tiles"><a class="tile" href="/build-your-mix.html"><span>01 / CREATE</span><strong>Build your own mix</strong><span>Choose the tunes for your personalised set.</span></a><a class="tile" href="/pier-archive.html"><span>02 / EXPLORE</span><strong>Wigan Pier archive</strong><span>Rediscover the original CD tracklists.</span></a><a class="tile" href="/#pier-mixes"><span>03 / LISTEN</span><strong>Brysi Pier Mixes</strong><span>Listen to the published mixes.</span></a></div><div class="stats"><div><b id="total">–</b><small>Favourites</small></div><div><b id="active">0</b><small>In progress</small></div><div><b id="complete">0</b><small>Completed</small></div></div><article id="myrequests"><h2>My mix requests</h2><div id="requests"></div></article><article id="saved"><h2>My favourites</h2><p>Save your favourite tunes to your member account.</p><input id="favsearch" placeholder="Search artist or track" aria-label="Search tracks" style="width:100%;padding:12px;border-radius:8px"><p id="favstatus" role="status"></p><div id="favresults"></div><h3>Saved tracks</h3><div id="favlist"></div></article><article id="listen"><div class="eyebrow">CLUB BRYSI</div><h2>Your listening room</h2>
+<h3>Your completed mixes</h3><div id="ready">Your completed mix links will appear here.</div>
+<h3>Member previews</h3><p id="playing" role="status">Checking available previews…</p>
+<audio id="player" controls hidden preload="none"></audio><div id="picklist"></div></article></section></main><script>
+(async()=>{const status=document.getElementById('status');try{const r=await fetch('/api/members/',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(typeof d.email!=='string'||!Array.isArray(d.requests))throw Error();setupProfile(d);document.getElementById('private').hidden=false;initFavourites();document.getElementById('active').textContent=d.requests.filter(x=>['Pending','Accepted','Scheduled','Mixing'].includes(x.status)).length;document.getElementById('complete').textContent=d.requests.filter(x=>x.status==='Completed').length;const list=document.getElementById('requests');if(!d.requests.length)list.textContent='No mix requests yet.';for(const item of d.requests){const a=document.createElement('article');const h=document.createElement('h3');h.textContent=item.mix_name;const p=document.createElement('p');p.textContent=item.status+' · '+item.track_count+' tracks';a.append(h,p);
+const steps=['Pending','Accepted','Scheduled','Mixing','Completed'];
+if(steps.includes(item.status)){
+ const meter=document.createElement('progress');
+ meter.max=steps.length;meter.value=steps.indexOf(item.status)+1;
+ meter.setAttribute('aria-label','Request stage: '+item.status);
+ a.append(meter);
+}
+const detail=document.createElement('small');
+detail.textContent=({Pending:'Waiting for Brysi to review your tracks.',Accepted:'Brysi has accepted your request.',Scheduled:'Your mix is booked in.',Mixing:'Brysi is working on your mix.',Completed:'Your mix is complete.',Declined:'This request was declined.'})[item.status]||'';
+a.append(detail);if(item.scheduled_at&&['Scheduled','Mixing'].includes(item.status)){const s=document.createElement('p');s.textContent=item.scheduled_at.replace('T',' ')+' UK time';a.append(s);}if(item.status==='Completed'&&item.mix_url){try{const u=new URL(item.mix_url);if(u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname)){const link=document.createElement('a');link.href=u.href;link.textContent='Listen to your mix';a.append(document.createElement('br'),link);
+const ready=document.getElementById('ready');
+if(!ready.children.length)ready.replaceChildren();
+const row=document.createElement('p'),listen=link.cloneNode(true);
+listen.textContent=item.mix_name||'Listen to your mix';row.append(listen);ready.append(row);}}catch{}}list.append(a);}}catch{document.getElementById('club-title').textContent='Welcome back';status.textContent='Sign in with your active membership email.';document.getElementById('signin').hidden=false;}})();
 async function initFavourites(){
 const el=id=>document.getElementById(id),status=el('favstatus');let tracks=[],ids=new Set(),busy=false;
-function render(){const q=el('favsearch').value.trim().toLowerCase();el('favresults').replaceChildren();el('favlist').replaceChildren();
+function render(){el('total').textContent=ids.size;const q=el('favsearch').value.trim().toLowerCase();el('favresults').replaceChildren();el('favlist').replaceChildren();
 function row(t,parent,saved){const div=document.createElement('p'),name=document.createElement('span'),b=document.createElement('button');name.textContent=t.artist+' – '+t.title+' ';b.textContent=saved?'Remove':'♡ Save';b.disabled=busy;b.onclick=()=>change(String(t.id),saved?'remove':'add');div.append(name,b);if(saved){const link=document.createElement('a');link.href='/build-your-mix.html?track='+encodeURIComponent(t.id);link.textContent=' Open in mix builder';div.append(link)}parent.append(div)}
 if(q.length>=2)tracks.filter(t=>(t.artist+' '+t.title).toLowerCase().includes(q)).slice(0,20).forEach(t=>row(t,el('favresults'),ids.has(String(t.id))));
 tracks.filter(t=>ids.has(String(t.id))).forEach(t=>row(t,el('favlist'),true));if(!ids.size)el('favlist').textContent='No favourites saved yet.';}
 async function change(id,action){if(busy)return;busy=true;render();try{const r=await fetch('/api/members/favourites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action})});if(!r.ok)throw Error();const d=await r.json();ids=new Set(d.ids);status.textContent=action==='add'&&!ids.has(id)?'Favourite limit reached.':'Favourites updated.';}catch{status.textContent='Could not save. Please try again.'}finally{busy=false;render()}}
-try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'})]);if(!c.ok||!f.ok)throw Error();const data=await c.json(),saved=await f.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks)||!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids);el('favsearch').addEventListener('input',render);render();}catch{status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
+try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'}).catch(()=>null)]);if(!c.ok)throw Error();const data=await c.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks))throw Error();initPreviews(tracks);if(!f?.ok)throw Error();const saved=await f.json();if(!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids);el('favsearch').addEventListener('input',render);render();}catch{if(!tracks?.length)el('playing').textContent='Preview list unavailable.';status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
 }
-function initAudio(){const b=document.getElementById('audio-test'),a=document.getElementById('member-audio'),s=document.getElementById('audio-status');b.onclick=async()=>{b.disabled=true;s.textContent='Checking protected audio…';try{const r=await fetch('/api/members/audio',{method:'HEAD',cache:'no-store'});if(!r.ok||!r.headers.get('Content-Type')?.startsWith('audio/'))throw Error();a.src='/api/members/audio';a.hidden=false;s.textContent='Test preview ready. Press play.';}catch{s.textContent='Test audio unavailable. Sign in again or check the pilot recording.';}finally{b.disabled=false;}};a.onerror=()=>{s.textContent='Playback unavailable. Please sign in again or retry.';};}</script><script>
+function setupProfile({profile,email}){
+ const el=id=>document.getElementById(id);
+ const welcome=name=>el('club-title').textContent=name?'Welcome back, '+name:'Welcome back';
+ welcome(profile.display_name);
+ el('status').textContent=profile.status+' member · Joined '+new Date(profile.created_at.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-GB',{dateStyle:'long'});
+ el('address').textContent='Sign-in email · '+email;
+ el('display').value=profile.display_name||'';
+ el('settings').onsubmit=async e=>{
+   e.preventDefault();
+   const form=el('settings'), feedback=el('feedback');
+   form.inert=true;feedback.textContent='Saving…';
+   try{
+     const r=await fetch('/api/members/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({display_name:el('display').value})});
+     const data=await r.json();
+     if(!r.ok||!data.display_name)throw Error(data.error||'Please sign in again.');
+     el('display').value=data.display_name;welcome(data.display_name);feedback.textContent='Name saved.';
+   }catch(err){feedback.textContent=err.message;}
+   finally{form.inert=false;}
+ };
+}
+async function initPreviews(tracks){
+ const el=id=>document.getElementById(id),player=el('player'),state=el('playing');
+ try{
+   const r=await fetch('/api/members/audio-catalogue',{cache:'no-store'});
+   if(!r.ok)throw Error();
+   const available=new Set((await r.json()).ids.map(String));
+   const picks=tracks.filter(t=>available.has(String(t.id)));
+   state.textContent=picks.length?'Choose a track to hear a preview.':'No member previews available yet.';
+   player.onerror=()=>state.textContent='Preview unavailable. Try another track.';
+   for(const t of picks){
+     const row=document.createElement('p'),label=document.createElement('span'),button=document.createElement('button');
+     row.className='pick';label.textContent=t.artist+' – '+t.title;
+     button.textContent='Play preview';button.setAttribute('aria-label','Play preview of '+label.textContent);
+     button.onclick=async()=>{
+       player.hidden=false;player.src='/api/members/audio?id='+encodeURIComponent(t.id);
+       state.textContent=label.textContent;
+       try{await player.play();}catch(err){if(err.name!=='AbortError')state.textContent='Unable to start playback. Try the player controls.';}
+     };
+     row.append(label,button);el('picklist').append(row);
+   }
+ }catch{state.textContent='Preview list unavailable.';}
+}
+</script><script>
 (()=>{
  const el=id=>document.getElementById(id),form=el('signin'),email=el('club-email'),code=el('club-code'),status=el('status');
  let nonce='',busy=false,timer;
