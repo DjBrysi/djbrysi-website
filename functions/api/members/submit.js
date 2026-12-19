@@ -1,28 +1,10 @@
-const issuer='https://djbrysi-website-pages.cloudflareaccess.com';
 const host='v2-2-live-experience.djbrysi-website.pages.dev';
-const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-const json=s=>JSON.parse(new TextDecoder().decode(decode(s)));
-async function authorized(request,env){
- const audience='b14c963a1b4c3fca36a86ab58d2edd9bc4832d988892403cb73c631cdf2ed735';if(!audience||new URL(request.url).hostname!==host)return false;
- const token=request.headers.get('Cf-Access-Jwt-Assertion');
- if(!token||token.length>16000)return false;
- const parts=token.split('.');if(parts.length!==3)return false;
- const [h,p,s]=parts;const header=json(h),claims=json(p);
- if(header.alg!=='RS256'||typeof header.kid!=='string')return false;
- const now=Date.now()/1000;
- if(claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(audience)||!Number.isFinite(claims.exp)||claims.exp<=now||!Number.isFinite(claims.iat)||claims.iat>now+60||(claims.nbf!==undefined&&(!Number.isFinite(claims.nbf)||claims.nbf>now))||typeof claims.email!=='string'||!claims.email.includes('@'))return false;
- const response=await fetch(issuer+'/cdn-cgi/access/certs');if(!response.ok)return false;
- const keys=await response.json();const jwk=keys.keys?.find(k=>k.kid===header.kid&&k.kty==='RSA');if(!jwk)return false;
- const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
- return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p))?claims.email.toLowerCase():false;
-}
-
-export async function onRequestPost({request,env}) {
+export async function onRequestPost({request,env,data:auth}) {
  const url=new URL(request.url);
  const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
  if (url.hostname!==host || request.headers.get('Origin')!==url.origin) return reply(403,{error:'Preview only'});
- // Require an authenticated Cloudflare Access session; preview access policy must remain enabled.
- let email;try{email=await authorized(request,env);}catch{}if(!email)return reply(403,{error:'Member authentication required'});
+
+ const email=auth?.clubEmail;if(!email)return reply(403,{error:'Member authentication required'});
  try {
  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return reply(415,{error:'JSON required'});
  const reader=request.body.getReader();let size=0, chunks=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>20000){await reader.cancel();return reply(413,{error:'Request too large'});}chunks.push(value);}
