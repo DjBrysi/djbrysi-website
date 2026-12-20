@@ -61,7 +61,7 @@ body:has(#private:not([hidden])) .hero{background:none;padding:0;border:none;mar
 #private .pick span{overflow-wrap:anywhere}
 #requests article:target{border-color:#ff924a}
 @media(max-width:540px){#private nav{gap:10px}#private #signout{padding:8px;font-size:13px}#private .cta{width:100%;text-align:center}#private .tiles{grid-template-columns:1fr}.stats small{font-size:12px}}
-</style><link rel="stylesheet" href="/brysi-spray.css?v=4-balanced"><link rel="stylesheet" href="/club-vip.css?v=1"><link rel="stylesheet" href="/club-content.css?v=1"><script src="/club-content.js?v=1"></script><link rel="stylesheet" href="/club-polls.css?v=1"><script src="/club-polls.js?v=1"></script><link rel="stylesheet" href="/club-listening.css?v=1"></head><body><main class="brysi-utility brysi-club"><header class="club-header"><a class="club-brand" href="/" aria-label="DJ Brysi home"><img src="/join?asset=logo" alt="Brysi"></a><a class="club-site-link" href="/">Back to website ↗</a></header><div class="hero club-welcome" id="club-home"><div class="eyebrow">CLUB BRYSI</div><h1 id="club-title">Members area</h1><p id="status" role="status">Checking membership…</p><form id="signin" hidden>
+</style><link rel="stylesheet" href="/brysi-spray.css?v=4-balanced"><link rel="stylesheet" href="/club-vip.css?v=1"><link rel="stylesheet" href="/club-content.css?v=1"><script src="/club-content.js?v=1"></script><link rel="stylesheet" href="/club-polls.css?v=1"><script src="/club-polls.js?v=1"></script><link rel="stylesheet" href="/club-listening.css?v=1"><script src="/brysi-track-display.js?v=1"></script></head><body><main class="brysi-utility brysi-club"><header class="club-header"><a class="club-brand" href="/" aria-label="DJ Brysi home"><img src="/join?asset=logo" alt="Brysi"></a><a class="club-site-link" href="/">Back to website ↗</a></header><div class="hero club-welcome" id="club-home"><div class="eyebrow">CLUB BRYSI</div><h1 id="club-title">Members area</h1><p id="status" role="status">Checking membership…</p><form id="signin" hidden>
 <label>Email address<input id="club-email" type="email" autocomplete="email" required maxlength="254"></label>
 <div id="challenge" hidden><label>Six-digit code<input id="club-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label><button type="button" id="paste-pin">Paste code</button><small id="paste-note" role="status"></small></div>
 <label><input type="checkbox" id="remember"> Remember me for 30 days</label>
@@ -118,7 +118,7 @@ async function initFavourites(){
 let availability='Checking preview…',previews=new Map(),refreshPicks=()=>{};
 const el=id=>document.getElementById(id),status=el('favstatus');let tracks=[],ids=new Set(),busy=false,favouritesReady=false;
 function render(){el('total').textContent=ids.size;const q=el('favsearch').value.trim().toLowerCase();el('favresults').replaceChildren();el('favlist').replaceChildren();
-function row(t,parent,saved){const div=document.createElement('p'),name=document.createElement('span'),b=document.createElement('button');name.textContent=t.artist+' – '+t.title+' ';b.textContent=saved?'Remove':'♡ Save';b.disabled=busy;b.onclick=()=>change(String(t.id),saved?'remove':'add');div.append(name);
+function row(t,parent,saved){const div=document.createElement('p'),name=document.createElement('span'),b=document.createElement('button');const display=brysiTrackDisplay(t);name.textContent=display.label+(display.code?' · '+display.code:'')+' ';b.textContent=saved?'Remove':'♡ Save';b.disabled=busy;b.onclick=()=>change(String(t.id),saved?'remove':'add');div.append(name);
 const play=previews.get(String(t.id));
 if(play){
  const btn=document.createElement('button');
@@ -128,7 +128,7 @@ if(play){
  const note=document.createElement('small');note.textContent=availability;div.append(note);
 }
 div.append(b);if(saved){const link=document.createElement('a');link.href='/build-your-mix.html?track='+encodeURIComponent(t.id);link.textContent=' Open in mix builder';div.append(link)}parent.append(div)}
-if(q.length>=2)tracks.filter(t=>(t.artist+' '+t.title).toLowerCase().includes(q)).slice(0,20).forEach(t=>row(t,el('favresults'),ids.has(String(t.id))));
+if(q.length>=2)tracks.filter(t=>brysiTrackDisplay(t).search.includes(q)).slice(0,20).forEach(t=>row(t,el('favresults'),ids.has(String(t.id))));
 tracks.filter(t=>ids.has(String(t.id))).forEach(t=>row(t,el('favlist'),true));if(!ids.size)el('favlist').textContent='No favourites saved yet.';}
 async function change(id,action){if(busy||!favouritesReady)return;busy=true;render();refreshPicks();try{const r=await fetch('/api/members/favourites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action})});if(!r.ok)throw Error();const d=await r.json();ids=new Set(d.ids.map(String));status.textContent=action==='add'&&!ids.has(id)?'Favourite limit reached.':'Favourites updated.';}catch{status.textContent='Could not save. Please try again.'}finally{busy=false;render();refreshPicks()}}
 try{const [c,f]=await Promise.all([fetch('/api/members/?catalogue=1'),fetch('/api/members/favourites',{cache:'no-store'}).catch(()=>null)]);if(!c.ok)throw Error();const data=await c.json();tracks=Array.isArray(data)?data:data.tracks;if(!Array.isArray(tracks))throw Error();initPreviews(tracks,previews,(fn,message)=>{availability=message||'No preview';refreshPicks=fn;fn();if(el('total').textContent!=='–')render();},()=>({ids,busy,ready:favouritesReady}),change);if(!f?.ok)throw Error();const saved=await f.json();if(!Array.isArray(saved.ids))throw Error();ids=new Set(saved.ids.map(String));favouritesReady=true;el('favsearch').addEventListener('input',render);render();refreshPicks();}catch{if(!tracks?.length)el('playing').textContent='Preview list unavailable.';status.textContent='Favourites could not be loaded. Please sign in again or retry later.';}
@@ -158,8 +158,8 @@ async function initPreviews(tracks,previews,register,getFavourites,changeFavouri
  try{
   const r=await fetch('/api/members/audio-catalogue',{cache:'no-store'});if(!r.ok)throw Error();
   const available=new Set((await r.json()).ids.map(String));
-  const picks=tracks.filter(t=>available.has(String(t.id))).map(t=>({id:String(t.id),artist:String(t.artist||''),title:String(t.title||''),genres:Array.isArray(t.categories)?t.categories.map(String):[]}));
-  for(const t of picks)t.search=(t.artist+' '+t.title+' '+t.genres.join(' ')).toLowerCase();
+  const picks=tracks.filter(t=>available.has(String(t.id))).map(t=>({...brysiTrackDisplay(t),id:String(t.id),genres:Array.isArray(t.categories)?t.categories.map(String):[]}));
+  for(const t of picks)t.search=(t.search+' '+t.genres.join(' ')).toLowerCase();
   state.textContent=picks.length?picks.length.toLocaleString('en-GB')+' member previews available.':'No member previews available yet.';
   if(!picks.length)return register(()=>{});
   const byId=new Map(picks.map(t=>[t.id,t])),genres=[...new Set(picks.flatMap(t=>t.genres))].sort((a,b)=>a.localeCompare(b));
@@ -177,9 +177,9 @@ async function initPreviews(tracks,previews,register,getFavourites,changeFavouri
    const t=byId.get(id);if(!t)return;
    if(toggle&&player.dataset.track===id&&!player.paused&&!player.ended){player.pause();return}
    const n=++sequence;
-   if(player.dataset.track!==id||player.error){player.dataset.track=id;player.dataset.title=t.artist+' – '+t.title;player.src='/api/members/audio?id='+encodeURIComponent(id);}
+   if(player.dataset.track!==id||player.error){player.dataset.track=id;player.dataset.title=t.label;player.src='/api/members/audio?id='+encodeURIComponent(id);}
    else if(player.ended)player.currentTime=0;
-   el('preview-title').textContent=t.title;el('preview-artist').textContent=t.artist;player.hidden=false;state.textContent='Selected: '+player.dataset.title;sync();
+   el('preview-title').textContent=t.title;el('preview-artist').textContent=[t.artist||'Artist not specified',t.code].filter(Boolean).join(' · ');player.hidden=false;state.textContent='Selected: '+player.dataset.title;sync();
    try{await player.play()}catch(e){if(n===sequence&&e.name!=='AbortError')notify('Could not play this preview. Try again.');sync()}
   }
   function step(dir){
@@ -193,14 +193,14 @@ async function initPreviews(tracks,previews,register,getFavourites,changeFavouri
   function render(){
    const fav=getFavourites(),q=el('findpreview').value.trim().toLowerCase(),g=el('preview-genre').value,sort=el('preview-sort').value;
    el('onlysaved').disabled=!fav.ready;
-   queue=picks.filter(t=>(!el('onlysaved').checked||fav.ids.has(t.id))&&(!g||t.genres.includes(g))&&t.search.includes(q)).sort((a,b)=>(sort==='title'?a.title.localeCompare(b.title):a.artist.localeCompare(b.artist))||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
+   queue=picks.filter(t=>(!el('onlysaved').checked||fav.ids.has(t.id))&&(!g||t.genres.includes(g))&&t.search.includes(q)).sort((a,b)=>(sort==='title'?a.title.localeCompare(b.title):(a.artist||'\uffff').localeCompare(b.artist||'\uffff'))||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
    const pages=Math.max(1,Math.ceil(queue.length/pageSize));page=Math.min(page,pages-1);
    const list=el('picklist');list.replaceChildren();
    for(const t of queue.slice(page*pageSize,(page+1)*pageSize)){
     const row=document.createElement('div');row.className='preview-row';
-    const label=document.createElement('div');label.className='preview-track';const title=document.createElement('strong');title.textContent=t.title;const artist=document.createElement('small');artist.textContent=t.artist;label.append(title,artist);
+    const label=document.createElement('div');label.className='preview-track';const title=document.createElement('strong');title.textContent=t.title;const artist=document.createElement('small');artist.textContent=[t.artist||'Artist not specified',t.code].filter(Boolean).join(' · ');label.append(title,artist);
     if(t.genres.length){const genre=document.createElement('small');genre.className='preview-genres';genre.textContent=t.genres.join(' · ');label.append(genre)}
-    const playBtn=document.createElement('button');playBtn.type='button';playBtn.className='preview';playBtn.dataset.track=t.id;playBtn.dataset.title=t.artist+' – '+t.title;playBtn.onclick=previews.get(t.id);
+    const playBtn=document.createElement('button');playBtn.type='button';playBtn.className='preview';playBtn.dataset.track=t.id;playBtn.dataset.title=t.label;playBtn.onclick=previews.get(t.id);
     const save=document.createElement('button');save.type='button';save.className='preview-save';const saved=fav.ids.has(t.id);save.textContent=saved?'♥ Saved':'♡ Save';save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',(saved?'Remove ':'Save ')+t.title);save.disabled=!fav.ready||fav.busy;save.onclick=async()=>{await changeFavourite(t.id,saved?'remove':'add');el('room-fav-status').textContent=el('favstatus').textContent};
     const add=document.createElement('a');add.href='/build-your-mix.html?track='+encodeURIComponent(t.id);add.textContent='Add to mix ↗';add.className='preview-add';
     const actions=document.createElement('div');actions.className='preview-row-actions';actions.append(playBtn,save,add);row.append(label,actions);list.append(row)
