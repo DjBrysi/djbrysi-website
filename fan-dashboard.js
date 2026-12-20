@@ -60,7 +60,7 @@ async function load(){if(busy)return;busy=true;$('refresh').disabled=true;const 
    const chosen=reports.find(r=>r.start+'|'+r.end===selected)||reports.find(r=>r.listeners.length)||reports[0];
    if(chosen)$('period').value=chosen.start+'|'+chosen.end;
   }).catch(e=>{scError=e.message;reports=[];$('period').replaceChildren(new Option('Reports unavailable',''))}),
-  request('/api/mix-admin/control?view=fans').then(data=>{if(!Array.isArray(data.leaders)||!Array.isArray(data.totals))throw Error('Attendance unavailable.');live=data;liveError=''}).catch(e=>{live=null;liveError=e.message})
+  request('/api/mix-admin/control?view=fans').then(data=>{if(!Array.isArray(data.leaders)||!Array.isArray(data.totals))throw Error('Attendance unavailable.');live=data;window.brysiPerformance?.publish('fans',data);liveError=''}).catch(e=>{live=null;window.brysiPerformance?.publish('fans',null);liveError=e.message})
  ]);loaded=true;busy=false;$('refresh').disabled=false;render();
 }
 document.querySelectorAll('[data-fd]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.fd;document.querySelectorAll('[data-fd]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));render()}));

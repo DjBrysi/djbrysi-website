@@ -20,8 +20,8 @@ function render(){
  $('status').textContent=count+' of '+fmt(data.total)+' ranked tracks'+(data.total>data.tracks.length?' · Top '+data.tracks.length+' returned for this ranking; search filters these rows.':'')+'.';
 }
 async function load(){const id=++seq;$('refresh').disabled=true;$('status').textContent='Loading live track history…';data=null;$('rows').replaceChildren();$('summary').replaceChildren();
- try{const params=new URLSearchParams({view:'tracks',period:$('period').value,sort:$('sort').value});const r=await fetch('/api/mix-admin/control?'+params,{cache:'no-store'});if(!r.ok)throw Error(r.status===403?'Admin sign-in required.':'Track insights unavailable (HTTP '+r.status+').');const d=await r.json();if(id!==seq)return;if(!Array.isArray(d.tracks)||!d.summary)throw Error('Unexpected response');data=d;summary();render()}
- catch(e){if(id===seq)$('status').textContent=e.message}finally{if(id===seq)$('refresh').disabled=false}
+ try{const params=new URLSearchParams({view:'tracks',period:$('period').value,sort:$('sort').value});const r=await fetch('/api/mix-admin/control?'+params,{cache:'no-store'});if(!r.ok)throw Error(r.status===403?'Admin sign-in required.':'Track insights unavailable (HTTP '+r.status+').');const d=await r.json();if(id!==seq)return;if(!Array.isArray(d.tracks)||!d.summary)throw Error('Unexpected response');data=d;window.brysiPerformance?.publish('tracks',d);summary();render()}
+ catch(e){if(id===seq){window.brysiPerformance?.publish('tracks',null);$('status').textContent=e.message}}finally{if(id===seq)$('refresh').disabled=false}
 }
 $('period').onchange=load;$('sort').onchange=load;$('refresh').onclick=load;$('search').oninput=render;load();
 })();

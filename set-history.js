@@ -34,8 +34,8 @@ async function open(session){
  catch(e){if(id===seq)$('detail-status').textContent=e.message}
 }
 async function load(){const id=++listSeq;seq++;$('refresh').disabled=true;$('copy').disabled=true;$('detail').hidden=true;$('status').textContent='Loading set history…';$('sets').replaceChildren();
- try{const d=await req({});if(id!==listSeq)return;if(!Array.isArray(d.sets))throw Error('Unexpected history response');sets=d.sets;total=d.total;rankings();if(selected&&sets.some(s=>s.session===selected))await open(selected);else{selected=null;$('detail').hidden=true;rankings()}}
- catch(e){if(id===listSeq){sets=[];$('status').textContent=e.message}}
+ try{const d=await req({});if(id!==listSeq)return;if(!Array.isArray(d.sets))throw Error('Unexpected history response');sets=d.sets;total=d.total;window.brysiPerformance?.publish('sets',d);rankings();if(selected&&sets.some(s=>s.session===selected))await open(selected);else{selected=null;$('detail').hidden=true;rankings()}}
+ catch(e){if(id===listSeq){sets=[];window.brysiPerformance?.publish('sets',null);$('status').textContent=e.message}}
  finally{if(id===listSeq)$('refresh').disabled=false}
 }
 $('copy').onclick=async()=>{if(!detail?.tracklist.length)return;const text=detail.tracklist.map((t,i)=>String(i+1).padStart(2,'0')+'. '+t.artist+' — '+t.title).join('\n');try{await navigator.clipboard.writeText(text);$('detail-status').textContent='Copied '+detail.tracklist.length+' displayed tracks.'}catch{$('detail-status').replaceChildren(el('span','Clipboard unavailable. Select and copy the tracklist below.'));const box=el('textarea');box.value=text;box.readOnly=true;box.rows=Math.min(15,detail.tracklist.length);box.style.width='100%';$('detail-status').append(box);box.select()}};
