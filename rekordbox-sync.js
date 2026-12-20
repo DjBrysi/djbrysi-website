@@ -1,9 +1,11 @@
 (()=>{
 'use strict';
 const root=document.getElementById('rekordbox-sync');if(!root||location.hostname!=='v2-2-live-experience.djbrysi-website.pages.dev')return;
-const $=id=>document.getElementById(id),select=$('rb-folder'),start=$('rb-start'),stop=$('rb-stop'),status=$('rb-status'),detected=$('rb-track'),mode=$('reaction-mode'),forget=$('rb-forget');
+const $=id=>document.getElementById(id),select=$('rb-folder'),start=$('rb-start'),stop=$('rb-stop'),status=$('rb-status'),detected=$('rb-track'),mode=$('reaction-mode'),forget=$('rb-forget'),source=$('rb-source'),fileControls=$('rb-file-controls');
 let dir=null,granted=false,active=false,busy=false,last=null,generation=0,chosenMode=null;
-let cachedFile=null,cachedTrack=null,observed=null;
+let cachedFile=null,cachedTrack=null,observed=null,localObserved=null;
+const isLocal=()=>source.value==='local';
+const localUrl='http://127.0.0.1:9011/track';
 function timestamp(value){
  if(typeof value==='number'||typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value.trim())){
   const n=Number(value);return Number.isFinite(n)&&n>0?Math.round(n<1e12?n*1000:n):null;
@@ -32,15 +34,32 @@ function parse(raw,lastModified){
  observed={fingerprint,played_at};
  return {artist,title,played_at};
 }
-async function read(){
+async function readConfig(){
  const handle=dir.kind==='file'?dir:await dir.getFileHandle('config.json'),file=await handle.getFile(),key=file.lastModified+':'+file.size;
  if(file.size>64*1024*1024)throw Error('Now Playing config is too large for browser sync.');
  if(cachedFile===key&&cachedTrack)return cachedTrack;
  const track=parse(await file.text(),file.lastModified);
  cachedFile=key;cachedTrack=track;return track;
 }
+function localTrack(data,now){
+ const artist=typeof data?.artist==='string'?data.artist.trim():'',title=typeof data?.title==='string'?data.title.trim():'';
+ if(!artist||!title||title==='Waiting for current track...'||artist.length>100||title.length>160)return null;
+ const fingerprint=JSON.stringify([artist,title]);
+ const played_at=localObserved?.fingerprint===fingerprint?localObserved.played_at:now;
+ localObserved={fingerprint,played_at};
+ return {artist,title,played_at};
+}
+async function readLocal(){
+ let response;
+ try{response=await fetch(localUrl,{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(5000)})}
+ catch{throw Error('Cannot reach the existing Brysi Now Playing overlay on port 9011. Check it is running and allow local network access if prompted.')}
+ if(!response.ok)throw Error('Local Now Playing returned HTTP '+response.status+'.');
+ let data;try{data=await response.json()}catch{throw Error('Port 9011 did not return track JSON. Check your Brysi Now Playing script.')}
+ return localTrack(data,Date.now());
+}
+const read=()=>isLocal()?readLocal():readConfig();
 function say(message){status.textContent=message}
-function controls(){select.disabled=active||busy;select.textContent=dir?'Change config file':'Choose config.json';start.disabled=!dir||active||busy||!mode;start.textContent=dir&&!granted?'Reconnect & start':'Start sync';stop.disabled=!active;forget.disabled=!dir||active||busy;forget.hidden=!dir}
+function controls(){const local=isLocal();source.disabled=active||busy;fileControls.hidden=local;select.disabled=active||busy||!window.showOpenFilePicker;select.textContent=dir?'Change config file':'Choose config.json';start.disabled=(!local&&!dir)||active||busy||!mode;start.textContent=!local&&dir&&!granted?'Reconnect & start':'Start sync';stop.disabled=!active;forget.disabled=!dir||active||busy;forget.hidden=!dir}
 function storage(action,value){
  return new Promise((resolve,reject)=>{
   const open=indexedDB.open('brysi-local-sync',1);
@@ -54,7 +73,7 @@ function storage(action,value){
  });
 }
 async function preview(prefix){
- try{const track=await read();detected.textContent=track.artist+' — '+track.title;say(prefix+' Choose Test or Real mode below, then start sync.')}
+ try{const track=await readConfig();detected.textContent=track.artist+' — '+track.title;say(prefix+' Choose Test or Real mode below, then start sync.')}
  catch(e){detected.textContent='No readable track yet';say(prefix+' '+(e.name==='NotFoundError'?'Waiting for config.json.':e.message))}
 }
 async function restore(){
@@ -62,17 +81,17 @@ async function restore(){
  try{
   const saved=await storage('get');if(!['file','directory'].includes(saved?.kind))return;
   dir=saved;granted=await dir.queryPermission({mode:'read'})==='granted';
-  if(granted)await preview('Saved Now Playing source connected.');
-  else say('Saved config found. Click Reconnect & start to restore browser permission.');
- }catch{say('Choose your Now Playing config file. Browser storage may be unavailable.')}
+  if(!isLocal()){if(granted)await preview('Saved Now Playing source connected.');else say('Saved config found. Click Reconnect & start to restore browser permission.');}
+ }catch{if(!isLocal())say('Choose your Now Playing config file. Browser storage may be unavailable.')}
  finally{busy=false;controls()}
 }
 function halt(message){active=false;++generation;controls();if(message)say(message)}
 async function tick(){
- if(!dir||busy||!active)return;
+ if((!isLocal()&&!dir)||busy||!active)return;
  const token=generation;busy=true;controls();
  try{
   const track=await read();if(token!==generation||!active)return;
+  if(!track){say('Connected to your local overlay. Waiting for a track in Rekordbox…');detected.textContent='Waiting for track';return;}
   detected.textContent=track.artist+' — '+track.title;
   if(!track.played_at){say('Waiting for the next track — current track has no play timestamp.');return}if(track.played_at===last)return;
   if(Date.now()-track.played_at>15*60*1000||track.played_at>Date.now()+15000){last=track.played_at;say('Waiting for a fresh track from Rekordbox.');return}
@@ -82,7 +101,7 @@ async function tick(){
   if(!response.ok){if(response.status===409||response.status===400){last=track.played_at;say(data.error+' Waiting for the next track.');return}throw Error(data.error||'Unable to sync track')}
   last=track.played_at;say((chosenMode==='test'?'Test · ':'')+(data.saved?'Now playing synced: ':data.unchanged?'Already playing: ':'Already processed: ')+track.artist+' — '+track.title);
   document.dispatchEvent(new Event('brysi-now-playing-updated'));
- }catch(error){if(token===generation&&active&&error.name==='NotAllowedError'){granted=false;halt('File access expired. Click Reconnect & start.')}else if(token===generation&&active)say(error.name==='NotFoundError'?'Could not reopen config.json. If Now Playing replaced the file, stop sync and choose it again.':error.message||'Unable to read track file. Retrying…')}
+ }catch(error){if(token===generation&&active&&isLocal()&&(error.message.startsWith('Cannot reach')||error.message.startsWith('Local Now Playing')||error.message.startsWith('Port 9011'))){halt(error.message)}else if(token===generation&&active&&error.name==='NotAllowedError'){granted=false;halt('File access expired. Click Reconnect & start.')}else if(token===generation&&active)say(error.name==='NotFoundError'?'Could not reopen config.json. If Now Playing replaced the file, stop sync and choose it again.':error.message||'Unable to read track file. Retrying…')}
  finally{busy=false;controls()}
 }
 select.addEventListener('click',async()=>{
@@ -97,11 +116,11 @@ select.addEventListener('click',async()=>{
  finally{busy=false;controls()}
 });
 start.addEventListener('click',async()=>{
- if(!dir||active||busy||!mode)return;busy=true;controls();
+ if((!isLocal()&&!dir)||active||busy||!mode)return;busy=true;controls();
  try{
   // Permission requests must originate from this button click.
-  if(!granted){granted=await dir.requestPermission({mode:'read'})==='granted';if(!granted){say('File permission not granted. Reconnect or choose the file again.');return}}
-  chosenMode=mode.value;active=true;last=null;++generation;say('Watching your existing Now Playing config ('+chosenMode+' mode)…');
+  if(!isLocal()&&!granted){granted=await dir.requestPermission({mode:'read'})==='granted';if(!granted){say('File permission not granted. Reconnect or choose the file again.');return}}
+  chosenMode=mode.value;active=true;last=null;++generation;say('Connecting to '+(isLocal()?'your local Brysi overlay':'your Now Playing config')+' ('+chosenMode+' mode)…');
  }catch(e){granted=false;say('Unable to reconnect file: '+e.message)}
  finally{busy=false;controls();if(active)tick()}
 });
@@ -116,6 +135,6 @@ mode?.addEventListener('change',()=>{if(active)halt('Paused because the mode cha
 $('reaction-set')?.addEventListener('submit',()=>{if(active)halt('Automatic sync paused for manual track selection.')},true);
 $('reaction-close')?.addEventListener('click',()=>{if(active)halt('Automatic sync paused when voting was closed.')},true);
 window.addEventListener('pagehide',()=>halt());
-if(!window.showOpenFilePicker){select.disabled=true;say('Open this dashboard in desktop Chrome or Edge on your Rekordbox computer to select config.json.');return}
+source.addEventListener('change',()=>{if(active)return;detected.textContent='No track detected';controls();if(isLocal())say('Ready to connect to your existing local Brysi overlay on port 9011.');else if(dir&&granted)preview('Saved config connected.');else if(dir)say('Saved config found. Click Reconnect & start.');else say('Choose your existing config.json.');});
 restore();setInterval(tick,2500);
 })();
