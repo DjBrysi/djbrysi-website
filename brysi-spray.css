@@ -22,3 +22,65 @@ body{background-color:#09070c}
 .brysi-painted-footer{margin-top:32px;padding:20px 0;border-top:2px solid #ff6500;color:#ffad77;font-weight:800}
 body:has(.brysi-painted-header) .card{background:#100a17;border:1px solid #71398e;border-top:2px solid #ff6500}
 @media(max-width:740px){.b3intro{background-size:auto,auto 100%,auto!important;background-position:center,center,center!important}.b3feature{box-sizing:border-box;padding:12px}.b3intro h1{text-shadow:2px 3px 0 #100817,0 0 15px #000}.section-heading::before{left:0;opacity:.27}.brysi-painted-header{padding:16px}}
+
+/* Graffiti V4 — site-wide extension. The approved #home hero and carousel are unchanged. */
+:root{
+ --brysi-surface:#16101e;--brysi-edge:#694080;--brysi-accent:#ff963f;
+ --brysi-banner:linear-gradient(90deg,rgba(9,7,12,.89) 0%,rgba(9,7,12,.7) 46%,rgba(9,7,12,.22) 100%),var(--graffiti-v4);
+}
+#b3bar ~ main > .section:not(#home){padding-top:clamp(55px,6vw,92px);padding-bottom:clamp(55px,6vw,92px)}
+#b3bar ~ main > .section .section-heading{background:var(--brysi-banner) center/cover no-repeat,#100b17;border:1px solid var(--brysi-edge);border-bottom:2px solid #ff7900;border-radius:8px;padding:clamp(20px,4vw,42px);margin-bottom:30px;overflow:hidden;box-shadow:0 10px 30px #0005}
+#b3bar ~ main > .section .section-heading::before{content:none}
+#b3bar ~ main > .section .section-heading h2{margin:10px 0 14px;text-shadow:2px 3px 0 #100817,0 3px 15px #000b}
+#b3bar ~ main > .section .section-heading>p:last-child{color:#f1e6f5;max-width:720px;margin-bottom:0}
+#b3bar ~ main > .section .eyebrow{color:#ffb16f}
+#b3bar ~ main #mixes .section-heading,#b3bar ~ main #tracks .section-heading{background-position:center 75%}
+#b3bar ~ main #events .section-heading,#b3bar ~ main #bounce .section-heading{background-position:center 18%}
+#b3bar ~ main .live-side,#b3bar ~ main .soundcloud-feature,#b3bar ~ main .track-card,#b3bar ~ main .friend-card,#b3bar ~ main .event-card,#b3bar ~ main .feature-grid,#b3bar ~ main .booking-enquiry{
+ background:linear-gradient(145deg,#211329,#110d18 75%);border:1px solid var(--brysi-edge);border-top:2px solid #a04ada;border-radius:8px;box-shadow:0 7px 22px #0003
+}
+#b3bar ~ main .feature-grid{padding:clamp(14px,2.4vw,28px)}
+#b3bar ~ main .mix-card .mix-info{background:linear-gradient(130deg,#251431,#120e1b)}
+#b3bar ~ main .friend-card:hover,#b3bar ~ main .event-card:hover,#b3bar ~ main .mix-card:hover{border-color:#bd70f4!important}
+#b3bar ~ main .event-controls{padding:18px;background:#17101f;border:1px solid var(--brysi-edge);border-radius:8px}
+#b3bar ~ main .mix-library-controls,#b3bar ~ main .track-finder,#b3bar ~ main .searchable-tracklist{background:#17101f;border-color:var(--brysi-edge)}
+#b3bar ~ main #events-map{border:1px solid #a45dd0;box-shadow:0 0 20px #9600e51a}
+#b3bar ~ main #about>div:first-child{padding:clamp(20px,4vw,38px);background:var(--brysi-banner) left center/cover no-repeat,#120e1b;border-radius:8px;border:1px solid var(--brysi-edge);align-self:start}
+#b3bar ~ main #about h2,#b3bar ~ main #connect h2{font-style:italic;text-shadow:2px 3px 0 #100817}
+#b3bar ~ main #connect{background:linear-gradient(180deg,#09070cca,#09070cf2),var(--graffiti-v4) center/cover no-repeat}
+#b3bar ~ main #connect .social-grid a{background:#17101fed;border:1px solid var(--brysi-edge);border-top:2px solid #ff850f;border-radius:8px}
+body:has(#b3bar) > footer{background:linear-gradient(90deg,#09070cd9,#09070ce8),var(--graffiti-v4) center 90%/cover no-repeat;border-top:2px solid #ff850f;color:#e0d2e8}
+#b3bar ~ main .section :is(button,a,input,select,summary,textarea):focus-visible{outline:2px solid #ffad68;outline-offset:3px}
+@media(max-width:740px){
+ #b3bar ~ main > .section .section-heading{padding:20px 16px;background-position:65% center}
+ #b3bar ~ main > .section .section-heading h2{font-size:clamp(38px,10vw,62px)}
+ #b3bar ~ main .event-controls{padding:12px}
+ #b3bar ~ main .feature-grid{padding:12px}
+}
+
+/* Club Brysi and utility pages: preserve forms, controls, layout and protected behavior. */
+body:has(main.brysi-utility){background:radial-gradient(ellipse at top right,#2c103e 0%,transparent 46%),#0c0911;color:#faf6ff}
+main.brysi-utility{color:#faf6ff}
+.brysi-utility .brysi-page-banner,.brysi-utility #cc-top,.brysi-utility .hero,.brysi-utility #private .spot{
+ background:var(--brysi-banner) center/cover no-repeat,#17101f;border:1px solid var(--brysi-edge);border-bottom:2px solid #ff7900;border-radius:10px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 28px #0005
+}
+.brysi-utility .brysi-page-banner{margin:0 0 22px}
+.brysi-utility .brysi-page-banner h1,.brysi-utility #club-title,.brysi-utility #cc-top h1{font-weight:900;color:#fff;letter-spacing:-.025em;text-shadow:2px 3px 0 #100817;line-height:1.08;margin:10px 0}
+.brysi-utility .brysi-page-banner h1 em{color:#ff963f;font-style:italic}
+.brysi-utility .brysi-page-banner p,.brysi-utility .hero p{color:#f0e6f5}
+.brysi-utility .brysi-page-banner > p:first-of-type,.brysi-utility .eyebrow,.brysi-utility .cc-label{color:#ffb16f}
+.brysi-utility .brysi-page-banner img{max-width:150px;height:auto}
+.brysi-utility .panel,.brysi-utility .tile,.brysi-utility #private article,.brysi-utility #private .stats a,.brysi-utility #profile,.brysi-utility #results article,.brysi-utility #rows article,.brysi-utility.brysi-control > section{
+ background:linear-gradient(140deg,#21142d,#120e1b);border:1px solid var(--brysi-edge);border-radius:9px
+}
+.brysi-utility .tile:first-child,.brysi-utility #private .tile:first-child{border-color:#ff8b42;background:linear-gradient(125deg,#38204d,#1c1427)}
+.brysi-utility #private .cta,.brysi-utility #signin button[type=submit],.brysi-utility #submit:not(:disabled),.brysi-utility #cc-nav button[aria-pressed=true]{background:#7937c7;color:white;border:1px solid #c08cf9;font-weight:800}
+.brysi-utility input:not([type=checkbox]):not([type=radio]),.brysi-utility select,.brysi-utility textarea{background:#100b19;border-color:#79528c;color:white}
+.brysi-utility :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #ffad68;outline-offset:3px}
+.brysi-utility button:disabled{opacity:.55;cursor:not-allowed}
+.brysi-utility .preview-dock,#preview-player{background:#17101f;border-top:2px solid #ff8a28;box-shadow:0 -5px 24px #0005}
+body:has(main.brysi-utility) .preview-dock{background:#17101f;border-top:2px solid #ff8a28;box-shadow:0 -5px 24px #0005}
+body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero{background:transparent;border:0;box-shadow:none;padding:0}
+.brysi-utility.brysi-join{background:linear-gradient(145deg,#21142dee,#100b18f5);border-color:#9c5fbe;border-top:2px solid #ff8b42}
+body:has(main.brysi-join){background:linear-gradient(#09070c80,#09070ccc),var(--graffiti-v4) center/cover no-repeat fixed,#0c0911}
+@media(max-width:600px){.brysi-utility .brysi-page-banner,.brysi-utility #cc-top,.brysi-utility .hero,.brysi-utility #private .spot{padding:16px}.brysi-utility .brysi-page-banner h1{font-size:clamp(32px,8vw,48px)}}
