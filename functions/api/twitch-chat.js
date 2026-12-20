@@ -23,7 +23,7 @@ const insertCheckin="INSERT OR IGNORE INTO live_checkins(session,nickname,nickna
 const insertVote="INSERT INTO live_track_votes(track_id,nickname_key,reaction,updated_at) SELECT id,?,?,? FROM live_tracks WHERE session=? AND closed=0 AND started_at<=? AND id=(SELECT id FROM live_tracks WHERE session=? ORDER BY started_at DESC,rowid DESC LIMIT 1) AND EXISTS(SELECT 1 FROM twitch_chat_commands WHERE id=? AND nonce=?) ON CONFLICT(track_id,nickname_key) DO UPDATE SET reaction=excluded.reaction,updated_at=excluded.updated_at WHERE excluded.updated_at>=live_track_votes.updated_at";
 export async function onRequest({request,env}){
  const url=new URL(request.url);if(url.origin!==origin)return reply(404,{error:'Not found'});
- if(!await authorized(request).catch(()=>false))return reply(403,{error:'Preview authentication required'});
+ if(!await authorized(request,env).catch(()=>false))return reply(403,{error:'Preview authentication required'});
  if(!env.TWITCH_CLIENT_ID||!env.TWITCH_CLIENT_SECRET)return reply(503,{error:'Twitch credentials are not configured'});
  try{
  const action=url.searchParams.get('action');

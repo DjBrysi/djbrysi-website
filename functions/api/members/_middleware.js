@@ -1,4 +1,4 @@
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
+import {allowedOrigin} from '../../_shared/deployment.js';
 const cookie='__Host-brysi';
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 async function hash(value){
@@ -10,7 +10,7 @@ const session=request=>request.headers.get('cookie')?.match(/(?:^|;\s*)__Host-br
 export async function onRequest(context){
  const {request,env}=context,url=new URL(request.url);
  const deny=(status=401)=>Response.json({error:'Member sign-in required'},{status,headers});
- if(url.hostname!==host)return deny(403);
+ if(!allowedOrigin(request,env))return deny(403);
  if(url.pathname==='/api/members/login')return context.next();
  const token=session(request);
  if(!token)return deny();

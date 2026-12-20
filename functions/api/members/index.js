@@ -1,3 +1,4 @@
+import {ownerAccount} from '../../_shared/admin-auth.js';
 export async function onRequestGet({request,env,data:auth}){
  const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
  const email=auth?.clubEmail;
@@ -13,7 +14,7 @@ export async function onRequestGet({request,env,data:auth}){
  if(!profile)return reply(403,{error:'Active membership required'});
  // This is only a navigation hint for the verified member, not admin authorization.
  // Match the owner identity already enforced by Cloudflare Access JWT checks on admin APIs.
- const admin_dashboard_available=email.toLowerCase()==="brysi84@gmail.com";
+ const admin_dashboard_available=ownerAccount(email);
  return reply(200,{email,profile,requests:results,admin_dashboard_available});
  }catch{return reply(503,{error:'Member service unavailable'});}
 }

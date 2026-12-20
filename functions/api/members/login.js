@@ -1,4 +1,4 @@
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
+import {allowedOrigin} from '../../_shared/deployment.js';
 const cookie='__Host-brysi';
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 async function hash(value){
@@ -17,10 +17,10 @@ async function tables(db){
 const random=()=>crypto.randomUUID().replaceAll('-','')+crypto.randomUUID().replaceAll('-','');
 const setCookie=(token,age)=>cookie+'='+token+'; Secure; HttpOnly; Path=/; SameSite=Lax'+(age==null?'':'; Max-Age='+age);
 const reply=(status,body,value)=>Response.json(body,{status,headers:{...headers,...(value?{'Set-Cookie':value}:{})}});
-export function onRequestGet(){return Response.redirect('https://'+host+'/members',303);}
+export function onRequestGet({request,env}){const origin=allowedOrigin(request,env);return origin?Response.redirect(origin+'/members',303):reply(403,{error:'Invalid request'});}
 export async function onRequestPost({request,env}){
  const url=new URL(request.url);
- if(url.hostname!==host||request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+ if(!allowedOrigin(request,env)||request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
  let body;
  try{
    const reader=request.body.getReader(),buf=new Uint8Array(2048);

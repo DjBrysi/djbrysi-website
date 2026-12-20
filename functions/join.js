@@ -1,3 +1,4 @@
+import {allowedOrigin} from './_shared/deployment.js';
 // Keep the invitation artwork on the same Access path as the public page.
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -24,8 +25,8 @@ async function hash(value){
 }
 
 async function register({request,env}){
-  const origin='https://v2-2-live-experience.djbrysi-website.pages.dev';
-  if(new URL(request.url).origin!==origin||request.headers.get('Origin')!==origin||
+  const origin=allowedOrigin(request,env);
+  if(!origin||new URL(request.url).origin!==origin||request.headers.get('Origin')!==origin||
     request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
   if(!request.body)return reply(400,{error:'Missing details'});
   const reader=request.body.getReader(), buf=new Uint8Array(4096);

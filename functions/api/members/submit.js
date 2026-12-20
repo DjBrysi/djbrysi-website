@@ -1,8 +1,8 @@
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
+import {previewOnly} from '../../_shared/deployment.js';
 export async function onRequestPost({request,env,data:auth}) {
  const url=new URL(request.url);
  const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
- if (url.hostname!==host || request.headers.get('Origin')!==url.origin) return reply(403,{error:'Preview only'});
+ if (!previewOnly(request,env) || request.headers.get('Origin')!==url.origin) return reply(403,{error:'Preview only'});
 
  const email=auth?.clubEmail;if(!email)return reply(403,{error:'Member authentication required'});
  try {

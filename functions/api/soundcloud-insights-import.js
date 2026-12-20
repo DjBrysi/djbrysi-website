@@ -1,11 +1,11 @@
+import {allowedOrigin} from '../_shared/deployment.js';
 import {authorized} from './soundcloud-test.js';
-const host='https://v2-2-live-experience.djbrysi-website.pages.dev';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
 const validCount=v=>Number.isSafeInteger(v)&&v>=0;
 const keys=['plays','likes','comments','reposts','downloads'];
 export async function onRequest({request,env}){
- if(!await authorized(request).catch(()=>false))return reply(403,{error:'Preview authentication required'});
+ if(!await authorized(request,env).catch(()=>false))return reply(403,{error:'Preview authentication required'});
  try{
  const db=env.DB;
  await db.prepare('CREATE TABLE IF NOT EXISTS brysi_sc_insights(start_day TEXT NOT NULL,end_day TEXT NOT NULL,imported_at TEXT NOT NULL,metrics_json TEXT NOT NULL,listeners_json TEXT NOT NULL,PRIMARY KEY(start_day,end_day))').run();
@@ -13,7 +13,7 @@ export async function onRequest({request,env}){
   const {results}=await db.prepare('SELECT start_day,end_day,imported_at,metrics_json,listeners_json FROM brysi_sc_insights ORDER BY end_day DESC,imported_at DESC LIMIT 30').all();
   return reply(200,{imports:results.map(r=>({start:r.start_day,end:r.end_day,imported_at:r.imported_at,metrics:JSON.parse(r.metrics_json),listeners:JSON.parse(r.listeners_json)}))});
  }
- if(request.method!=='POST'||request.headers.get('Origin')!==host||request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(403,{error:'Invalid request'});
+ if(request.method!=='POST'||request.headers.get('Origin')!==allowedOrigin(request,env)||request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(403,{error:'Invalid request'});
  const raw=await request.text();if(raw.length>32000)return reply(413,{error:'Import is too large'});
  let b;try{b=JSON.parse(raw)}catch{return reply(400,{error:'Invalid import'})}
  if(!b||!validDate(b.start)||!validDate(b.end)||b.start>b.end||b.end>new Date().toISOString().slice(0,10)||!b.metrics||!Array.isArray(b.listeners)||b.listeners.length>50)return reply(400,{error:'Check the period and listener list (maximum 50).'});

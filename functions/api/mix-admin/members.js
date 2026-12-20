@@ -1,22 +1,5 @@
-const issuer='https://djbrysi-website-pages.cloudflareaccess.com';
-const audience='7d9980056836d29edc3a8ab9dcea9cc386e668567b3e9074befa96510f27ba06';
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
-const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-const json=s=>JSON.parse(new TextDecoder().decode(decode(s)));
-async function authorized(request){
- if(new URL(request.url).hostname!==host)return false;
- const token=request.headers.get('Cf-Access-Jwt-Assertion');
- if(!token||token.length>16000)return false;
- const parts=token.split('.');if(parts.length!==3)return false;
- const [h,p,s]=parts;const header=json(h),claims=json(p);
- if(header.alg!=='RS256'||typeof header.kid!=='string')return false;
- const now=Date.now()/1000;
- if(claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(audience)||!Number.isFinite(claims.exp)||claims.exp<=now||!Number.isFinite(claims.iat)||claims.iat>now+60||(claims.nbf!==undefined&&(!Number.isFinite(claims.nbf)||claims.nbf>now))||claims.email?.toLowerCase()!=='brysi84@gmail.com')return false;
- const response=await fetch(issuer+'/cdn-cgi/access/certs');if(!response.ok)return false;
- const keys=await response.json();const jwk=keys.keys?.find(k=>k.kid===header.kid&&k.kty==='RSA');if(!jwk)return false;
- const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
- return crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p));
-}
+import {authorized} from '../../_shared/admin-auth.js';
+
 async function tables(db){
  await db.batch([
   db.prepare("CREATE TABLE IF NOT EXISTS club_codes(email TEXT PRIMARY KEY,proof TEXT,sent INTEGER,attempts INTEGER,window_start INTEGER,sends INTEGER)"),
@@ -28,7 +11,7 @@ export const onRequestGet = handle;
 export const onRequestPost = handle;
 async function handle({request,env}){
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
-try{if(!await authorized(request))return reply(403,{error:'Authentication required'});}catch{return reply(403,{error:'Authentication required'});}
+try{if(!await authorized(request,env))return reply(403,{error:'Authentication required'});}catch{return reply(403,{error:'Authentication required'});}
 try{
 await env.DB.prepare("CREATE TABLE IF NOT EXISTS members (email TEXT PRIMARY KEY, display_name TEXT, status TEXT NOT NULL DEFAULT 'Invited' CHECK(status IN ('Invited','Active','Suspended')), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
 await env.DB.prepare("INSERT OR IGNORE INTO members(email,display_name,status) VALUES(?,?,'Active')").bind('brysi84@gmail.com','Brysi').run();

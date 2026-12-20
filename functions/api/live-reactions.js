@@ -1,6 +1,6 @@
+import {allowedOrigin} from '../_shared/deployment.js';
 import {authorized} from './live-checkin.js';
 import {onRequestGet as twitch} from './twitch-status.js';
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const clean=(value,max)=>typeof value==='string'?value.normalize('NFKC').trim().replace(/\s+/g,' ').slice(0,max+1):'';
 export async function sessionFor(env,test){
@@ -18,8 +18,8 @@ export async function setup(db){
 }
 const historySQL="SELECT t.id,t.artist,t.title,t.started_at,t.closed,SUM(CASE WHEN v.reaction='love' THEN 1 ELSE 0 END) AS love,SUM(CASE WHEN v.reaction='like' THEN 1 ELSE 0 END) AS likes,SUM(CASE WHEN v.reaction='not_for_me' THEN 1 ELSE 0 END) AS not_for_me FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE t.session=? GROUP BY t.id ORDER BY t.started_at DESC,t.rowid DESC LIMIT 20";
 export async function onRequest({request,env}){
- const url=new URL(request.url);if(url.hostname!==host)return reply(404,{error:'Not found'});
- if(!await authorized(request).catch(()=>false))return reply(403,{error:'Preview authentication required'});
+ const url=new URL(request.url);if(!allowedOrigin(request,env))return reply(404,{error:'Not found'});
+ if(!await authorized(request,env).catch(()=>false))return reply(403,{error:'Preview authentication required'});
  try{
  const db=env.DB;await setup(db);
  if(request.method==='GET'){
@@ -35,7 +35,7 @@ export async function onRequest({request,env}){
   }
   return reply(200,result);
  }
- if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(403,{error:'Not allowed'});
+ if(request.method!=='POST'||request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(403,{error:'Not allowed'});
  const raw=await request.text();if(raw.length>2048)return reply(413,{error:'Too large'});
  let data;try{data=JSON.parse(raw)}catch{return reply(400,{error:'Invalid request'})}
  if(!data||typeof data.test!=='boolean')return reply(400,{error:'Select test or live mode'});

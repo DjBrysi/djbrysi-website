@@ -1,26 +1,10 @@
-const issuer='https://djbrysi-website-pages.cloudflareaccess.com';
-const audience='7d9980056836d29edc3a8ab9dcea9cc386e668567b3e9074befa96510f27ba06';
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
-const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-const json=s=>JSON.parse(new TextDecoder().decode(decode(s)));
-async function authorized(request){
- if(new URL(request.url).hostname!==host)return false;
- const token=request.headers.get('Cf-Access-Jwt-Assertion');
- if(!token||token.length>16000)return false;
- const parts=token.split('.');if(parts.length!==3)return false;
- const [h,p,s]=parts;const header=json(h),claims=json(p);
- if(header.alg!=='RS256'||typeof header.kid!=='string')return false;
- const now=Date.now()/1000;
- if(claims.iss!==issuer||!Array.isArray(claims.aud)||!claims.aud.includes(audience)||!Number.isFinite(claims.exp)||claims.exp<=now||!Number.isFinite(claims.iat)||claims.iat>now+60||(claims.nbf!==undefined&&(!Number.isFinite(claims.nbf)||claims.nbf>now))||claims.email?.toLowerCase()!=='brysi84@gmail.com')return false;
- const response=await fetch(issuer+'/cdn-cgi/access/certs');if(!response.ok)return false;
- const keys=await response.json();const jwk=keys.keys?.find(k=>k.kid===header.kid&&k.kty==='RSA');if(!jwk)return false;
- const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
- return crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p));
-}
+import {allowedOrigin} from '../../_shared/deployment.js';
+import {authorized} from '../../_shared/admin-auth.js';
+
 
 const reply=(status,body)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 export async function onRequest({request,env}){
- try{if(!await authorized(request))return reply(403,{error:'Admin only'});}catch{return reply(403,{error:'Admin only'});}
+ try{if(!await authorized(request,env))return reply(403,{error:'Admin only'});}catch{return reply(403,{error:'Admin only'});}
  const db=env.DB;
  try{
   if(request.method==='GET'&&new URL(request.url).searchParams.get('view')==='fans'){
@@ -75,7 +59,7 @@ export async function onRequest({request,env}){
     const {results}=await db.prepare("SELECT * FROM club_content ORDER BY updated_at DESC,id LIMIT 200").all();
     return reply(200,{items:results});
    }
-   if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+   if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
    const raw=await request.text();if(raw.length>12000)return reply(413,{error:'Content too long'});
    let b;try{b=JSON.parse(raw)}catch{return reply(400,{error:'Invalid content'})}
    if(!b||!['exclusive','early','announcement','live'].includes(b.kind)||typeof b.published!=='boolean'||!Number.isSafeInteger(b.revision)||b.revision<0||
@@ -99,7 +83,7 @@ export async function onRequest({request,env}){
     const [p,v]=await db.batch([db.prepare("SELECT * FROM club_polls ORDER BY updated_at DESC,id LIMIT 100"),db.prepare("SELECT poll_id,choice,COUNT(*) AS n FROM club_poll_votes WHERE poll_id IN (SELECT id FROM club_polls ORDER BY updated_at DESC,id LIMIT 100) GROUP BY poll_id,choice")]);
     return reply(200,{polls:p.results.map(x=>{const options=JSON.parse(x.options_json),counts=options.map((_,i)=>v.results.find(r=>r.poll_id===x.id&&r.choice===i)?.n||0);return {id:x.id,question:x.question,options,status:x.status,revision:x.revision,updated_at:x.updated_at,counts,total:counts.reduce((a,b)=>a+b,0)}})});
    }
-   if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+   if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
    const raw=await request.text();if(raw.length>10000)return reply(413,{error:'Poll too long'});
    let b;try{b=JSON.parse(raw)}catch{return reply(400,{error:'Invalid poll'})}
    if(!b||!['save','publish','close'].includes(b.action)||!Number.isSafeInteger(b.revision)||b.revision<0)return reply(400,{error:'Invalid poll action'});
@@ -175,7 +159,7 @@ export async function onRequest({request,env}){
    }));
    return reply(200,{stats,posts});
   }
-  if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+  if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
   const b=await request.json().catch(()=>null);
   if(!b||!['event','notice'].includes(b.kind)||typeof b.published!=='boolean'||!Number.isSafeInteger(b.revision)||
     ['title','day','link','details'].some(k=>typeof b[k]!=='string')||!b.title.trim()||b.title.length>100||b.details.length>400||b.link.length>500)

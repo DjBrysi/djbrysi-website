@@ -1,9 +1,9 @@
-const host='v2-2-live-experience.djbrysi-website.pages.dev';
+import {allowedOrigin} from '../_shared/deployment.js';
 export async function onRequest({request,env}){
- if(new URL(request.url).hostname!==host)return new Response(null,{status:404});
+ if(!allowedOrigin(request,env))return new Response(null,{status:404});
  const db=env.DB;
  if(request.method==='POST'){
-   if(request.headers.get('Origin')!=='https://'+host||request.headers.get('X-Club-View')!=='home')return new Response(null,{status:403});
+   if(request.headers.get('Origin')!==new URL(request.url).origin||request.headers.get('X-Club-View')!=='home')return new Response(null,{status:403});
    await db.prepare('CREATE TABLE IF NOT EXISTS brysi_views(day TEXT PRIMARY KEY,n INTEGER)').run();
    await db.prepare("INSERT INTO brysi_views(day,n) VALUES(date('now'),1) ON CONFLICT(day) DO UPDATE SET n=n+1").run();
    return new Response(null,{status:204});

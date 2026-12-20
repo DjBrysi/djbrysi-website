@@ -34,7 +34,7 @@ async function history(db,profile,rows,totals,complete,updated){
  return {saved:snapshots.some(s=>s.day===today),snapshots:snapshots.map(s=>({day:s.day,captured_at:s.captured_at,followers:s.followers,retrieved:s.retrieved,totals:JSON.parse(s.totals_json)})),baseline};
 }
 export async function onRequestGet({request,env}){
- if(!await authorized(request).catch(()=>false))return reply(403,{error:'Preview authentication required'});
+ if(!await authorized(request,env).catch(()=>false))return reply(403,{error:'Preview authentication required'});
  try{
  const token=await getToken(env);
  const get=async url=>{const u=new URL(url);if(u.origin!=='https://api.soundcloud.com')throw Error('Unexpected API host');const r=await fetch(u,{headers:{Authorization:'OAuth '+token,Accept:'application/json'}});if(!r.ok)throw Error('SoundCloud API HTTP '+r.status);return r.json();};
