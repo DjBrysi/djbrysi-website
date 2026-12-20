@@ -1,0 +1,16 @@
+.ma-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ma-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}
+.ma-filters label{flex:1;min-width:145px;font-size:13px}
+.ma-filters input,.ma-filters select{margin:5px 0 0}
+.ma-filters button{margin:0}
+.ma-scroll{overflow:auto}
+.ma-table{width:100%;border-collapse:collapse;font-size:13px}
+.ma-table th,.ma-table td{border-bottom:1px solid #483554;padding:12px 8px;text-align:right;white-space:nowrap}
+.ma-table th{color:#d6b8ec;font-size:12px}
+.ma-table th:first-child,.ma-table td:first-child{text-align:left;min-width:180px;white-space:normal;overflow-wrap:anywhere}
+.ma-table td:first-child small{display:block;margin-top:4px;color:#cbb2dc}
+.ma-status{display:inline-block;font-size:11px;padding:4px 8px;border-radius:14px;background:#372444;border:1px solid #78518c;color:#edcef7}
+.ma-status[data-status=Active]{border-color:#489663;background:#173b29;color:#b0f0ca}
+.ma-status[data-status=Invited]{border-color:#b57a38;background:#3f2a17;color:#ffce9c}
+.ma-status[data-status=Suspended]{border-color:#b36a70;background:#421e2a;color:#ffc1c9}
+#ma-summary small{display:block;line-height:1.4;font-size:12px}

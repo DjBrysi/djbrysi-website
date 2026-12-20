@@ -116,6 +116,27 @@ export async function onRequest({request,env}){
    }
    return result.meta.changes?reply(200,{id,saved:true}):reply(409,{error:'Poll changed or is no longer editable. Refresh the list.'});
   }
+  if(request.method==='GET'&&new URL(request.url).searchParams.get('view')==='member-activity'){
+   // Authenticated admin-only analytics. No sign-in tokens, vote choices or preview telemetry.
+   const selection="SELECT email,display_name,status,created_at AS joined_at FROM members ORDER BY CASE status WHEN 'Active' THEN 0 WHEN 'Invited' THEN 1 ELSE 2 END,created_at DESC,email LIMIT 1000";
+   const [list,total]=await db.batch([db.prepare(selection),db.prepare("SELECT status,COUNT(*) AS n FROM members GROUP BY status")]);
+   const members=list.results, sources={};
+   const byEmail=new Map(members.map(m=>[m.email,{...m,last_login:null,signins_30:null,favourites:null,requests:null,completed:null,polls:null,achievements:null}]));
+   const queries=[
+    ['sessions',"SELECT s.email,datetime(MAX(s.created),'unixepoch') AS last_login,COALESCE(SUM(s.created>=unixepoch()-2592000),0) AS signins_30 FROM club_sessions s JOIN ("+selection+") m ON m.email=s.email GROUP BY s.email",['last_login','signins_30']],
+    ['favourites',"SELECT f.email,COUNT(*) AS favourites FROM member_favourites f JOIN ("+selection+") m ON m.email=f.email GROUP BY f.email",['favourites']],
+    ['mixes',"SELECT m.email,COUNT(*) AS requests,COALESCE(SUM(r.status='Completed'),0) AS completed FROM mix_requests r JOIN ("+selection+") m ON m.email=lower(trim(r.email)) GROUP BY m.email",['requests','completed']],
+    ['polls',"SELECT v.email,COUNT(DISTINCT v.poll_id) AS polls FROM club_poll_votes v JOIN ("+selection+") m ON m.email=v.email GROUP BY v.email",['polls']],
+    ['achievements',"SELECT a.email,COUNT(*) AS achievements FROM member_achievements a JOIN ("+selection+") m ON m.email=a.email GROUP BY a.email",['achievements']]
+   ];
+   await Promise.all(queries.map(async([name,sql,fields])=>{
+    try{const {results}=await db.prepare(sql).all();sources[name]=true;
+     for(const m of byEmail.values())for(const f of fields)m[f]=f==='last_login'?null:0;
+     for(const row of results){const m=byEmail.get(row.email);if(m)for(const f of fields)m[f]=row[f]}
+    }catch{sources[name]=false}
+   }));
+   return reply(200,{members:[...byEmail.values()],status_counts:total.results,sources});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){
