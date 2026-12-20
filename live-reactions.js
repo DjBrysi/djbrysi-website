@@ -46,5 +46,5 @@ async function send(data){
 function changed(){++seq;current=null;selected=null;status.textContent='';track.textContent='Loading…';buttons();if(!refreshing)refresh();}
 if(admin){$('reaction-mode').addEventListener('change',changed);$('reaction-set').addEventListener('submit',e=>{e.preventDefault();send({action:'set',artist:$('reaction-artist').value,title:$('reaction-title').value})});$('reaction-close').addEventListener('click',()=>send({action:'close'}))}
 else{testToggle.addEventListener('change',changed);nickname.addEventListener('input',()=>{selected=null;buttons()});controls.forEach(b=>b.addEventListener('click',()=>{if(!current||!nickname.value.trim()){status.textContent='Enter your check-in nickname above.';return}send({action:'vote',track_id:current.id,nickname:nickname.value,reaction:b.dataset.vote})}))}
-buttons();refresh();setInterval(()=>{if(!document.hidden)refresh()},10000);
+if(admin)document.addEventListener('brysi-now-playing-updated',refresh);buttons();refresh();setInterval(()=>{if(!document.hidden)refresh()},10000);
 })();

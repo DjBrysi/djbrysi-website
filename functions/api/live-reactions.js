@@ -40,6 +40,19 @@ export async function onRequest({request,env}){
  let data;try{data=JSON.parse(raw)}catch{return reply(400,{error:'Invalid request'})}
  if(!data||typeof data.test!=='boolean')return reply(400,{error:'Select test or live mode'});
  const session=await sessionFor(env,data.test);if(!session)return reply(409,{error:'Brysi must be live for real reactions. Use test mode instead.'});
+ if(data.action==='auto-set'){
+  const artist=clean(data.artist,100),title=clean(data.title,160),played=data.played_at,now=Date.now();
+  if(!artist||!title||artist.length>100||title.length>160||!Number.isSafeInteger(played)||played<now-15*60*1000||played>now+15000)return reply(400,{error:'Track must have a valid artist, title and recent play time.'});
+  if(data.test?session!=='TEST-'+new Date(played).toISOString().slice(0,10):played<Date.parse(session))return reply(409,{error:'Track belongs to an earlier session.'});
+  const nonce=crypto.randomUUID(),id=crypto.randomUUID();
+  await db.prepare('CREATE TABLE IF NOT EXISTS live_auto_events(session TEXT NOT NULL, played_at INTEGER NOT NULL, nonce TEXT NOT NULL, PRIMARY KEY(session,played_at))').run();
+  const statements=[
+   db.prepare("INSERT OR IGNORE INTO live_auto_events(session,played_at,nonce) SELECT ?,?,? WHERE NOT EXISTS(SELECT 1 FROM live_auto_events WHERE session=? AND played_at>=?)").bind(session,played,nonce,session,played),
+   db.prepare("UPDATE live_tracks SET closed=1 WHERE session=? AND closed=0 AND NOT (artist=? COLLATE NOCASE AND title=? COLLATE NOCASE) AND EXISTS(SELECT 1 FROM live_auto_events WHERE session=? AND played_at=? AND nonce=?)").bind(session,artist,title,session,played,nonce),
+   db.prepare("INSERT INTO live_tracks(id,session,artist,title) SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM live_auto_events WHERE session=? AND played_at=? AND nonce=?) AND NOT EXISTS(SELECT 1 FROM live_tracks WHERE session=? AND closed=0)").bind(id,session,artist,title,session,played,nonce,session)
+  ];
+  const results=await db.batch(statements);return reply(200,{saved:!!results[2].meta.changes,duplicate:!results[0].meta.changes,unchanged:!!results[0].meta.changes&&!results[2].meta.changes,session,test:data.test});
+ }
  if(data.action==='set'){
   const artist=clean(data.artist,100),title=clean(data.title,160);
   if(!artist||!title||artist.length>100||title.length>160)return reply(400,{error:'Enter an artist and track title.'});
