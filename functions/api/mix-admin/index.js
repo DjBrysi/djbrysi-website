@@ -25,6 +25,7 @@ export async function onRequestPost({request,env}){
  return reply(200,{simulated:true});
  }
  if(d.action==='retry_email'){
+ if(mode==='in-app')return reply(403,{error:'Mix request emails are not enabled'});
  const failed=await env.DB.prepare('SELECT * FROM mix_notifications WHERE id=? AND delivery_status=?').bind(String(d.notification_id||''),'Rejected').first();if(!failed)return reply(409,{error:'Only confirmed rejected emails can be retried'});
  const row=await env.DB.prepare('SELECT * FROM mix_requests WHERE id=?').bind(failed.request_id).first();const eligible=row&&(mode==='live'?['AUTO '+row.status,'AUTO '+row.status+' (rescheduled)'].includes(failed.notification_type)&&failed.recipient===row.email:['AUTO TEST '+row.status,'TEST '+row.status,'SIMULATED TEST '+row.status].includes(failed.notification_type)&&failed.recipient===OWNER_EMAIL);if(!eligible)return reply(409,{error:'Notification superseded or request unavailable'});
  const newer=await env.DB.prepare('SELECT id FROM mix_notifications WHERE request_id=? AND created_at>=? AND id<>? AND delivery_status IN (?,?,?) LIMIT 1').bind(row.id,failed.created_at,failed.id,'Accepted by provider','Sending','Unknown').first();if(newer)return reply(409,{error:'A newer or uncertain attempt exists; check history'});
@@ -32,6 +33,7 @@ export async function onRequestPost({request,env}){
  return await sendMixNotification({request,env,row,status:row.status,automatic:true,rescheduled:failed.notification_type.endsWith(' (rescheduled)')});
  }
  if(d.action==='test_email'){
+ if(mode==='in-app')return reply(403,{error:'Mix request emails are not enabled'});
  let row={listener_name:'Brysi Test',mix_name:'Pier Mix Test',id:'TEST'};
  if(mode==='test'&&typeof d.id==='string'){row=await env.DB.prepare('SELECT * FROM mix_requests WHERE id=?').bind(d.id).first();if(!row)return reply(404,{error:'Request not found'});}
  return await sendMixNotification({request,env,row,status:d.status||'Pending',test:true});
@@ -48,7 +50,8 @@ export async function onRequestPost({request,env}){
  const notify=before.status!==next.status||rescheduled;
  const result=await env.DB.prepare('UPDATE mix_requests SET status=?,admin_notes=?,mix_url=?,scheduled_at=?,mix_type=?,updated_at=CURRENT_TIMESTAMP WHERE id=? AND status=? AND scheduled_at IS ? AND mix_type IS ? AND admin_notes IS ? AND mix_url IS ?').bind(next.status,next.admin_notes,next.mix_url,next.scheduled_at,next.mix_type,d.id,before.status,before.scheduled_at,before.mix_type,before.admin_notes,before.mix_url).run();
  if(!result.meta.changes)return reply(409,{error:'Request changed elsewhere; reload before saving'});
- if(!notify)return reply(200,{saved:true,notification:'No email needed'});
+ if(!notify)return reply(200,{saved:true,notification:'Request saved.'});
+ if(mode==='in-app')return reply(200,{saved:true,notification:'Updated in the member’s Club Notifications Centre.'});
  try{const response=await sendMixNotification({request,env,row:next,status:next.status,automatic:true,rescheduled});const outcome=await response.json();return reply(200,{saved:true,notification:outcome.sent?(mode==='live'?'Member notification accepted by Resend':'Automatic test accepted by Resend'):(outcome.error||'Email failed')});}catch{return reply(200,{saved:true,notification:'Email outcome unknown; check history and Resend before retrying'});}
  }catch{return reply(500,{error:'Unable to save changes'});}
 }

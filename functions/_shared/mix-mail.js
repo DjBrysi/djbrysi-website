@@ -2,7 +2,7 @@ import {deployment,PREVIEW_ORIGIN,PRODUCTION_ORIGIN} from './deployment.js';
 import {OWNER_EMAIL} from './admin-auth.js';
 export function notificationMode(request,env){
  const mode=deployment(request,env);
- return mode==='preview'?'test':mode==='production'&&env.BRYSI_MEMBER_EMAILS_ENABLED==='1'?'live':'paused';
+ return mode==='preview'?'test':mode==='production'?(env.BRYSI_MEMBER_EMAILS_ENABLED==='1'?'live':'in-app'):'paused';
 }
 export const ensureVerifiedRequests=db=>db.prepare("CREATE TABLE IF NOT EXISTS club_verified_mix_requests(request_id TEXT PRIMARY KEY,email TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
 const templates={Pending:['Request received','Thanks for building your own mix! Your request is awaiting review.'],Accepted:['Your mix is accepted','Brysi has accepted your request. Get ready for some tunes!'],Scheduled:['Your mix is scheduled','Your mix has been scheduled. Follow Brysi on Twitch for upcoming live sets.'],Mixing:['Your mix is in progress','Brysi is working on your personalised mix.'],Completed:['Your mix is ready','Your personalised mix is complete. Thanks for being part of the Brysi community!'],Declined:['An update on your request','Unfortunately Brysi cannot take on your request this time. Thanks for submitting it.']};
@@ -10,7 +10,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reply=(status,body)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function sendMixNotification({request,env,row,status,automatic=false,rescheduled=false,test=false,notificationId}){
  const mode=notificationMode(request,env);
- if(mode==='paused')return reply(503,{error:'Mix request notifications are paused'});
+ if(mode==='paused'||mode==='in-app')return reply(403,{error:'Mix request emails are not enabled'});
  const live=mode==='live'&&!test;
  if(!Object.hasOwn(templates,status)||!row?.id)return reply(400,{error:'Invalid notification'});
  let recipient=OWNER_EMAIL;

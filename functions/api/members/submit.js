@@ -17,6 +17,7 @@ export async function onRequestPost({request,env,data:auth}) {
  const id=crypto.randomUUID();
  const insert=env.DB.prepare('INSERT INTO mix_requests (id,listener_name,email,mix_name,dedication,tracks,track_count,mixing_order,additional_tracks) VALUES (?,?,?,?,?,?,?,?,?)').bind(id,data.listener_name.trim(),data.email.trim(),data.mix_name.trim(),data.dedication,JSON.stringify(data.tracks.map(t=>({id:String(t.id??'').slice(0,100),artist:t.artist,title:t.title}))),data.tracks.length,data.mixing_order,data.additional_tracks);
  if(mode==='live'){await ensureVerifiedRequests(env.DB);await env.DB.batch([insert,env.DB.prepare('INSERT INTO club_verified_mix_requests(request_id,email) VALUES (?,?)').bind(id,email)]);}else await insert.run();
+ if(mode==='in-app')return reply(201,{reference:id,mode,notification:'Updates will appear in your Club Notifications Centre.'});
  let notification='Request saved. Email not confirmed; check your Club request status.';
  try{const response=await sendMixNotification({request,env,row:{id,email,listener_name:data.listener_name.trim(),mix_name:data.mix_name.trim(),track_count:data.tracks.length},status:'Pending',automatic:true,notificationId:'ack-'+id});const result=await response.json();notification=result.sent?(mode==='live'?'Acknowledgement accepted by email provider.':'Test acknowledgement accepted by email provider.'):'Request saved. Email not confirmed; check your Club request status.';}catch{/* Request is already saved; do not encourage duplicate submission. */}
  return reply(201,{reference:id,mode,notification});
