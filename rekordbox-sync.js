@@ -33,14 +33,14 @@ function parse(raw,lastModified){
  return {artist,title,played_at};
 }
 async function read(){
- const handle=await dir.getFileHandle('config.json'),file=await handle.getFile(),key=file.lastModified+':'+file.size;
+ const handle=dir.kind==='file'?dir:await dir.getFileHandle('config.json'),file=await handle.getFile(),key=file.lastModified+':'+file.size;
  if(file.size>64*1024*1024)throw Error('Now Playing config is too large for browser sync.');
  if(cachedFile===key&&cachedTrack)return cachedTrack;
  const track=parse(await file.text(),file.lastModified);
  cachedFile=key;cachedTrack=track;return track;
 }
 function say(message){status.textContent=message}
-function controls(){select.disabled=active||busy;select.textContent=dir?'Change folder':'Choose .nowplaying folder';start.disabled=!dir||active||busy||!mode;start.textContent=dir&&!granted?'Reconnect & start':'Start sync';stop.disabled=!active;forget.disabled=!dir||active||busy;forget.hidden=!dir}
+function controls(){select.disabled=active||busy;select.textContent=dir?'Change config file':'Choose config.json';start.disabled=!dir||active||busy||!mode;start.textContent=dir&&!granted?'Reconnect & start':'Start sync';stop.disabled=!active;forget.disabled=!dir||active||busy;forget.hidden=!dir}
 function storage(action,value){
  return new Promise((resolve,reject)=>{
   const open=indexedDB.open('brysi-local-sync',1);
@@ -60,11 +60,11 @@ async function preview(prefix){
 async function restore(){
  busy=true;controls();
  try{
-  const saved=await storage('get');if(saved?.kind!=='directory')return;
+  const saved=await storage('get');if(!['file','directory'].includes(saved?.kind))return;
   dir=saved;granted=await dir.queryPermission({mode:'read'})==='granted';
-  if(granted)await preview('Saved Now Playing folder connected.');
-  else say('Saved folder found. Click Reconnect & start to restore browser permission.');
- }catch{say('Choose your Now Playing folder. Browser storage may be unavailable.')}
+  if(granted)await preview('Saved Now Playing source connected.');
+  else say('Saved config found. Click Reconnect & start to restore browser permission.');
+ }catch{say('Choose your Now Playing config file. Browser storage may be unavailable.')}
  finally{busy=false;controls()}
 }
 function halt(message){active=false;++generation;controls();if(message)say(message)}
@@ -82,33 +82,33 @@ async function tick(){
   if(!response.ok){if(response.status===409||response.status===400){last=track.played_at;say(data.error+' Waiting for the next track.');return}throw Error(data.error||'Unable to sync track')}
   last=track.played_at;say((chosenMode==='test'?'Test · ':'')+(data.saved?'Now playing synced: ':data.unchanged?'Already playing: ':'Already processed: ')+track.artist+' — '+track.title);
   document.dispatchEvent(new Event('brysi-now-playing-updated'));
- }catch(error){if(token===generation&&active&&error.name==='NotAllowedError'){granted=false;halt('Folder access expired. Click Reconnect & start.')}else if(token===generation&&active)say(error.name==='NotFoundError'?'Waiting for config.json. Play a track in Rekordbox.':error.message||'Unable to read track file. Retrying…')}
+ }catch(error){if(token===generation&&active&&error.name==='NotAllowedError'){granted=false;halt('File access expired. Click Reconnect & start.')}else if(token===generation&&active)say(error.name==='NotFoundError'?'Could not reopen config.json. If Now Playing replaced the file, stop sync and choose it again.':error.message||'Unable to read track file. Retrying…')}
  finally{busy=false;controls()}
 }
 select.addEventListener('click',async()=>{
  if(active||busy)return;busy=true;controls();
  try{
-  const chosen=await window.showDirectoryPicker({mode:'read',id:'brysi-now-playing'});
-  await chosen.getFileHandle('config.json');
+  const [chosen]=await window.showOpenFilePicker({multiple:false,id:'brysi-now-playing-file',types:[{description:'Now Playing configuration',accept:{'application/json':['.json']}}],excludeAcceptAllOption:true});
+  if(chosen.name.toLowerCase()!=='config.json'){say('Please select config.json from your .nowplaying folder.');return}
   dir=chosen;granted=true;last=null;cachedFile=cachedTrack=observed=null;
   let saved=true;try{await storage('put',dir)}catch{saved=false}
-  await preview(saved?'Folder saved on this browser.':'Folder selected, but this browser could not remember it.');
- }catch(e){if(e.name!=='AbortError')say(e.name==='NotFoundError'?'That folder has no config.json. Choose your existing .nowplaying folder.':'Unable to select folder: '+e.message)}
+  await preview(saved?'Config file saved on this browser.':'Config file selected, but this browser could not remember it.');
+ }catch(e){if(e.name!=='AbortError')say(e.name==='NotFoundError'?'Cannot find config.json. Check your .nowplaying folder.':'Unable to select config: '+e.message)}
  finally{busy=false;controls()}
 });
 start.addEventListener('click',async()=>{
  if(!dir||active||busy||!mode)return;busy=true;controls();
  try{
   // Permission requests must originate from this button click.
-  if(!granted){granted=await dir.requestPermission({mode:'read'})==='granted';if(!granted){say('Folder permission not granted. Reconnect or choose the folder again.');return}}
+  if(!granted){granted=await dir.requestPermission({mode:'read'})==='granted';if(!granted){say('File permission not granted. Reconnect or choose the file again.');return}}
   chosenMode=mode.value;active=true;last=null;++generation;say('Watching your existing Now Playing config ('+chosenMode+' mode)…');
- }catch(e){granted=false;say('Unable to reconnect folder: '+e.message)}
+ }catch(e){granted=false;say('Unable to reconnect file: '+e.message)}
  finally{busy=false;controls();if(active)tick()}
 });
 forget.addEventListener('click',async()=>{
  if(active||busy||!dir)return;busy=true;controls();
- try{await storage('delete');dir=null;granted=false;last=null;cachedFile=cachedTrack=observed=null;detected.textContent='No track file selected';say('Saved folder forgotten. Choose the folder again when needed.')}
- catch{say('Could not remove saved folder from browser storage.')}
+ try{await storage('delete');dir=null;granted=false;last=null;cachedFile=cachedTrack=observed=null;detected.textContent='No track file selected';say('Saved config forgotten. Choose the file again when needed.')}
+ catch{say('Could not remove saved config from browser storage.')}
  finally{busy=false;controls()}
 });
 stop.addEventListener('click',()=>halt('Automatic sync stopped. Manual Now Playing is available.'));
@@ -116,6 +116,6 @@ mode?.addEventListener('change',()=>{if(active)halt('Paused because the mode cha
 $('reaction-set')?.addEventListener('submit',()=>{if(active)halt('Automatic sync paused for manual track selection.')},true);
 $('reaction-close')?.addEventListener('click',()=>{if(active)halt('Automatic sync paused when voting was closed.')},true);
 window.addEventListener('pagehide',()=>halt());
-if(!window.showDirectoryPicker){select.disabled=true;say('Open this dashboard in desktop Chrome or Edge on your Rekordbox computer to select the local output folder.');return}
+if(!window.showOpenFilePicker){select.disabled=true;say('Open this dashboard in desktop Chrome or Edge on your Rekordbox computer to select config.json.');return}
 restore();setInterval(tick,2500);
 })();
