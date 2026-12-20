@@ -2,6 +2,7 @@
 [hidden]{display:none!important}
 #cc-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #cc-top img{width:115px}
+.cc-top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cc-top-actions .cc-club-return{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid #ff963f;border-radius:8px;background:#28192e;color:#ffb16f;font-weight:750;text-decoration:none}.cc-top-actions .cc-club-return:hover{background:#ff963f;color:#160d08}.cc-top-actions .cc-club-return:focus-visible{outline:2px solid #ff963f;outline-offset:3px}
 #cc-top h1{font:800 clamp(24px,4vw,40px)/1.1 system-ui;letter-spacing:-1px;margin:5px 0;color:white}
 .cc-label{color:#ffab67;font:bold 12px system-ui;letter-spacing:2px}
 #cc-nav{display:flex;flex-wrap:wrap;margin:24px 0;gap:6px}
@@ -30,7 +31,7 @@
 @media(max-width:480px){.cc-workspace{grid-template-columns:1fr}.cc-workspace a,.cc-workspace button{min-height:68px}}
 @media(max-width:620px){main{padding:12px}section{padding:14px}.cc-grid{grid-template-columns:1fr 1fr}.cc-grid>*{padding:10px}#cc-nav button{padding:9px 12px;font-size:14px}}
 </style><link rel="stylesheet" href="/club-content.css?v=1"><link rel="stylesheet" href="/brysi-spray.css?v=4-balanced"><main class="brysi-utility brysi-control">
-<div id="cc-top"><img src="/join?asset=logo" alt="Brysi"><div><span class="cc-label">DJ BRYSI / PREVIEW</span><h1>Control Centre</h1></div><button id="cc-refresh">Refresh overview</button></div>
+<div id="cc-top"><img src="/join?asset=logo" alt="Brysi"><div><span class="cc-label">DJ BRYSI / PREVIEW</span><h1>Control Centre</h1></div><div class="cc-top-actions"><a class="cc-club-return" href="/members">← Club Brysi</a><button id="cc-refresh">Refresh overview</button></div></div>
 <div id="cc-nav" role="navigation" aria-label="Control Centre"></div>
 <p id="cc-msg" role="status"></p>
 <section id="cc-home"><h2>Overview</h2><div class="cc-grid" id="cc-summary"></div>
