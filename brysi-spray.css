@@ -29,3 +29,19 @@ body{background-color:#080609}
 .brysi-painted-footer{border-top:3px solid #ff6500;color:#ff8a28;font-weight:800}
 body:has(.brysi-painted-header) .card{background:#100a17;border:1px solid #a600ff;border-top:3px solid #ff6500}
 @media(max-width:600px){.b3intro{background-size:auto,auto 100%,auto!important}.section-heading::before{opacity:.35}.brysi-painted-header{padding:16px}}
+
+/* Graffiti V3: club lighting, perforated speaker texture and distressed accents. */
+.b3intro{position:relative;isolation:isolate;background:radial-gradient(ellipse at 0% 85%,#ff54002b,transparent 42%),radial-gradient(ellipse at 100% 20%,#8500ff35,transparent 48%),#09070e!important;border-bottom:2px solid #ff7100;box-shadow:0 2px 14px #b000ff80}
+.b3intro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at center,#000 0 1.5px,transparent 2.4px) 0 0/7px 7px,linear-gradient(115deg,#ff620040,transparent 35%,transparent 65%,#9200ff55);opacity:.65;mask-image:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000)}
+.b3intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/brysi-graffiti.svg') center/cover no-repeat;opacity:.38;filter:brightness(1.7) saturate(1.4);mask-image:linear-gradient(90deg,#000,transparent 28%,transparent 72%,#000)}
+.b3intro h1{color:#fff;text-shadow:2px 3px 0 #38004d,0 0 22px #b000ff30}
+.b3intro h1 em{color:#ff7900!important;-webkit-text-fill-color:#ff7900!important;text-shadow:0 0 24px #ff50004a}
+.b3intro h1 em::after{height:13px;bottom:-12px;background:linear-gradient(90deg,#ff6500,#ff9900 65%,#c000ff);clip-path:polygon(0 60%,8% 35%,3% 29%,28% 22%,22% 12%,78% 8%,100% 0,94% 28%,99% 38%,68% 63%,88% 70%,40% 85%,7% 100%,14% 78%)}
+.b3feature{isolation:isolate}
+.b3feature::before{content:"";position:absolute;z-index:-1;inset:8% -4% 8% -4%;pointer-events:none;background:radial-gradient(ellipse at 25% 60%,#ff650025,transparent 65%),radial-gradient(ellipse at 85% 40%,#a000ff50,transparent 65%);filter:blur(16px)}
+.b3buttons .b3play,.btn.primary{background:linear-gradient(110deg,#5d00b9,#a500e8)!important;border:1px solid #f082ff!important;box-shadow:0 0 15px #a000ff55,inset 0 0 12px #ff74ff25;border-radius:4px!important}
+.b3buttons a:hover,.btn.primary:hover{box-shadow:0 0 20px #d52cb988}
+.stream-wrap,.mix-card,.brysi-hub-card{border:1px solid #77349a!important;box-shadow:0 0 18px #9d00ff20;border-radius:7px!important}
+.section-heading::before{opacity:.23;filter:brightness(1.4);mask-image:linear-gradient(90deg,#000,transparent)}
+.brysi-painted-header{border:1px solid #a34ce2;box-shadow:0 0 18px #a600ff30}
+@media(max-width:600px){.b3intro::after{background-size:auto 100%;opacity:.25}.b3feature::before{inset:8% 0}.b3intro::before{opacity:.4}}
