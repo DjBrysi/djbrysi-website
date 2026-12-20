@@ -29,3 +29,12 @@
 .brysi-club #preview-pagination{justify-content:space-between}
 @media(max-width:700px){.brysi-club .preview-filters{grid-template-columns:1fr 1fr}.brysi-club .preview-filters label:first-child{grid-column:1/-1}.brysi-club .preview-row{align-items:flex-start;flex-direction:column}.brysi-club .preview-row-actions{justify-content:flex-start}.brysi-club #private .club-player-controls .check{margin-left:0}}
 @media(max-width:380px){.brysi-club .preview-filters{grid-template-columns:1fr}.brysi-club .preview-filters label:first-child{grid-column:auto}}
+
+/* Discovery keeps the same player and queue as the full library. */
+.brysi-club .discovery-panel{margin:16px 0;padding:16px;border:1px solid #79528c;border-radius:12px;background:linear-gradient(115deg,#291a36,#18111f 70%);min-width:0}
+.brysi-club .discovery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.brysi-club .discovery-head h3{margin:0}
+.brysi-club .discovery-modes{display:flex;flex-wrap:wrap;gap:8px}
+.brysi-club #private .discovery-modes button[aria-pressed=true]{background:#ff924a;color:#160d08;border-color:#ff924a;font-weight:700}
+.brysi-club #discovery-note{font-size:13px;color:#ded0ed;margin:12px 0 0}
+.brysi-club .discovery-reason{color:#ffb16f;font-weight:650}
