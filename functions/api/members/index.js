@@ -1,3 +1,4 @@
+import {notificationMode} from '../../_shared/mix-mail.js';
 import {ownerAccount} from '../../_shared/admin-auth.js';
 export async function onRequestGet({request,env,data:auth}){
  const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
@@ -15,7 +16,7 @@ export async function onRequestGet({request,env,data:auth}){
  // This is only a navigation hint for the verified member, not admin authorization.
  // Match the owner identity already enforced by Cloudflare Access JWT checks on admin APIs.
  const admin_dashboard_available=ownerAccount(email);
- return reply(200,{email,profile,requests:results,admin_dashboard_available});
+ return reply(200,{email,profile,requests:results,admin_dashboard_available,mix_request_mode:notificationMode(request,env)});
  }catch{return reply(503,{error:'Member service unavailable'});}
 }
 

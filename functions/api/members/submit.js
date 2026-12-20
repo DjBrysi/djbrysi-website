@@ -1,8 +1,9 @@
-import {previewOnly} from '../../_shared/deployment.js';
+import {notificationMode,ensureVerifiedRequests,sendMixNotification} from '../../_shared/mix-mail.js';
 export async function onRequestPost({request,env,data:auth}) {
  const url=new URL(request.url);
  const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
- if (!previewOnly(request,env) || request.headers.get('Origin')!==url.origin) return reply(403,{error:'Preview only'});
+ const mode=notificationMode(request,env);
+ if (mode==='paused'||request.headers.get('Origin')!==url.origin) return reply(403,{error:'Mix requests are not enabled on this website'});
 
  const email=auth?.clubEmail;if(!email)return reply(403,{error:'Member authentication required'});
  try {
@@ -14,29 +15,10 @@ export async function onRequestPost({request,env,data:auth}) {
  if(!valid(data.listener_name,100)||!valid(data.email,254)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)||!valid(data.mix_name,100)||!optional(data.dedication,500)||!optional(data.additional_tracks,500)||!['brysi','listener'].includes(data.mixing_order)||!Array.isArray(data.tracks)||data.tracks.length<15||data.tracks.length>30||!data.tracks.every(t=>t&&valid(t.title,500)&&optional(t.artist,500)))return reply(400,{error:'Check your details and select 15–30 tracks'});
  const catalogueResponse=await env.ASSETS.fetch(new URL('/brysi-catalogue.json',request.url));if(!catalogueResponse.ok)throw Error('Catalogue unavailable');const catalogue=await catalogueResponse.json();const byId=new Map(catalogue.map(t=>[String(t.id),t]));const ids=data.tracks.map(t=>String(t.id));if(new Set(ids).size!==ids.length||ids.some(id=>!byId.has(id)))return reply(400,{error:'Select distinct tracks from the catalogue'});data.tracks=ids.map(id=>byId.get(id));
  const id=crypto.randomUUID();
- await env.DB.prepare('INSERT INTO mix_requests (id,listener_name,email,mix_name,dedication,tracks,track_count,mixing_order,additional_tracks) VALUES (?,?,?,?,?,?,?,?,?)').bind(id,data.listener_name.trim(),data.email.trim(),data.mix_name.trim(),data.dedication,JSON.stringify(data.tracks.map(t=>({id:String(t.id??'').slice(0,100),artist:t.artist,title:t.title}))),data.tracks.length,data.mixing_order,data.additional_tracks).run();
- try{await sendPreview({snapshot:{id,listener_name:data.listener_name.trim(),mix_name:data.mix_name.trim(),track_count:data.tracks.length},status:'Pending',automatic:true},env,reply);}catch{/* Request is already saved; do not encourage duplicate submission. */}
- return reply(201,{reference:id});
+ const insert=env.DB.prepare('INSERT INTO mix_requests (id,listener_name,email,mix_name,dedication,tracks,track_count,mixing_order,additional_tracks) VALUES (?,?,?,?,?,?,?,?,?)').bind(id,data.listener_name.trim(),data.email.trim(),data.mix_name.trim(),data.dedication,JSON.stringify(data.tracks.map(t=>({id:String(t.id??'').slice(0,100),artist:t.artist,title:t.title}))),data.tracks.length,data.mixing_order,data.additional_tracks);
+ if(mode==='live'){await ensureVerifiedRequests(env.DB);await env.DB.batch([insert,env.DB.prepare('INSERT INTO club_verified_mix_requests(request_id,email) VALUES (?,?)').bind(id,email)]);}else await insert.run();
+ let notification='Request saved. Email not confirmed; check your Club request status.';
+ try{const response=await sendMixNotification({request,env,row:{id,email,listener_name:data.listener_name.trim(),mix_name:data.mix_name.trim(),track_count:data.tracks.length},status:'Pending',automatic:true,notificationId:'ack-'+id});const result=await response.json();notification=result.sent?(mode==='live'?'Acknowledgement accepted by email provider.':'Test acknowledgement accepted by email provider.'):'Request saved. Email not confirmed; check your Club request status.';}catch{/* Request is already saved; do not encourage duplicate submission. */}
+ return reply(201,{reference:id,mode,notification});
  } catch {return reply(500,{error:'Unable to save request. Please try again.'});}
 }
-
-async function sendPreview(d,env,reply){
- 
- const templates={Pending:['Request received','Thanks for building your own mix! Your request is awaiting review.'],Accepted:['Your mix is accepted','Brysi has accepted your request. Get ready for some tunes!'],Scheduled:['Your mix is scheduled','Your mix has been scheduled. Follow Brysi on Twitch for upcoming live sets.'],Mixing:['Your mix is in progress','Brysi is working on your personalised mix.'],Completed:['Your mix is ready','Your personalised mix is complete. Thanks for being part of the Brysi community!'],Declined:['An update on your request','Unfortunately Brysi cannot take on your request this time. Thanks for submitting it.']};
- const status=d.status||'Pending';if(!Object.hasOwn(templates,status))return reply(400,{error:'Invalid template'});
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- let row=d.snapshot||{listener_name:'Brysi Test',mix_name:'Pier Mix Test',id:'TEST'};
-
- if(!d.snapshot&&typeof d.id==='string'){row=await env.DB.prepare('SELECT listener_name,mix_name,id,mix_url,scheduled_at,mix_type FROM mix_requests WHERE id=?').bind(d.id).first();if(!row)return reply(404,{error:'Request not found'});}
- let [heading,body]=templates[status];if(d.rescheduled)heading='Your mix schedule has changed';if(status==='Scheduled'&&row.mix_type==='private')body='Your private recording has been scheduled.';let mixLink='';if(status==='Completed'&&row.mix_url){try{const u=new URL(row.mix_url);if(u.protocol==='https:'&&['soundcloud.com','www.soundcloud.com','on.soundcloud.com'].includes(u.hostname))mixLink='<p><a style="color:#d36aff" href="'+esc(u.href)+'">Listen to your mix</a></p>'}catch{}}
- const schedule=status==='Scheduled'&&row.scheduled_at?'<p>Scheduled (UK): '+esc(new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'UTC'}).format(new Date(row.scheduled_at+'Z'))+' (UK time)')+'</p><p>'+esc(row.mix_type==='private'?'Private recording':'Live on Twitch')+'</p>':'';
- const html='<div style="background:#100b19;color:#fff;padding:30px;font-family:Arial,sans-serif"><div style="max-width:560px;margin:auto"><img src="https://www.djbrysi.co.uk/brysi-logo.png" width="150" alt="DJ Brysi"><p style="color:#d36aff">BUILD YOUR OWN MIX</p><h1>'+esc(heading)+'</h1><p>Hi '+esc(row.listener_name)+',</p><p>'+esc(body)+'</p><div style="background:#241534;padding:18px;border-radius:8px"><strong>'+esc(row.mix_name)+'</strong><p>Status: '+esc(status)+'</p><p>Reference: '+esc(row.id)+'</p><p>Tracks: '+esc(row.track_count)+'</p>'+schedule+'</div>'+mixLink+(row.id==='TEST'?'':'<p><a style="display:inline-block;background:#70418c;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none" href="https://v2-2-live-experience.djbrysi-website.pages.dev/track-your-mix.html#ref='+encodeURIComponent(row.id)+'">Track your mix</a></p>')+'<p><a style="color:#d36aff" href="https://www.twitch.tv/brysi84">Watch Brysi on Twitch</a></p><p><a style="color:#d36aff" href="https://www.djbrysi.co.uk">www.djbrysi.co.uk</a></p><p style="font-size:12px;color:#ccc">Private preview email. No listener has been contacted.</p></div></div>';
- const notificationId='ack-'+row.id;
- const claim=await env.DB.prepare('INSERT OR IGNORE INTO mix_notifications (id,request_id,notification_type,recipient,delivery_status) VALUES (?,?,?,?,?)').bind(notificationId,row.id,'AUTO TEST Pending','brysi84@gmail.com','Sending').run();if(!claim.meta.changes)return reply(200,{sent:false,error:'Acknowledgement already recorded'});
- if(!env.RESEND_API_KEY){await env.DB.prepare('UPDATE mix_notifications SET delivery_status=? WHERE id=?').bind('Rejected',notificationId).run();return reply(503,{error:'Preview email secret missing'});}
- let response;try{response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Idempotency-Key':notificationId,Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({from:'DJ Brysi – Mix Requests <requests@djbrysi.co.uk>',to:['brysi84@gmail.com'],reply_to:'requests@djbrysi.co.uk',subject:'[TEST] DJ Brysi | '+heading,html})});}catch{if(row.id!=='TEST')await env.DB.prepare('UPDATE mix_notifications SET delivery_status=? WHERE id=?').bind('Unknown',notificationId).run();return reply(502,{error:'Email outcome unknown; check Resend before retrying'});}
- const provider=await response.json().catch(()=>({}));
- if(row.id!=='TEST')await env.DB.prepare('UPDATE mix_notifications SET delivery_status=?,provider_message_id=? WHERE id=?').bind(response.ok?'Accepted by provider':(response.status>=500?'Unknown':'Rejected'),provider.id||null,notificationId).run();
- if(!response.ok)return reply(502,{error:'Email provider rejected test ('+response.status+')'});
- return reply(200,{sent:true});
- }
