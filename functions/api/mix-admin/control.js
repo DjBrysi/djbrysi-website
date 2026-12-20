@@ -69,6 +69,30 @@ export async function onRequest({request,env}){
    const total=await db.prepare("SELECT COUNT(*) AS n FROM ("+sessions+")").first();
    return reply(200,{sets:list.results,total:total.n});
   }
+  if(new URL(request.url).searchParams.get('view')==='club-content'){
+   await db.prepare("CREATE TABLE IF NOT EXISTS club_content(id TEXT PRIMARY KEY,kind TEXT NOT NULL,title TEXT NOT NULL,description TEXT NOT NULL,link TEXT NOT NULL,available_on TEXT NOT NULL,published INTEGER NOT NULL DEFAULT 0,revision INTEGER NOT NULL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)").run();
+   if(request.method==='GET'){
+    const {results}=await db.prepare("SELECT * FROM club_content ORDER BY updated_at DESC,id LIMIT 200").all();
+    return reply(200,{items:results});
+   }
+   if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+   const raw=await request.text();if(raw.length>12000)return reply(413,{error:'Content too long'});
+   let b;try{b=JSON.parse(raw)}catch{return reply(400,{error:'Invalid content'})}
+   if(!b||!['exclusive','early','announcement','live'].includes(b.kind)||typeof b.published!=='boolean'||!Number.isSafeInteger(b.revision)||b.revision<0||
+    ['title','description','link','available_on'].some(k=>typeof b[k]!=='string')||!b.title.trim()||b.title.length>120||b.description.length>1500||b.link.length>1000)return reply(400,{error:'Check title, type and description.'});
+   if(b.available_on&&(!/^\d{4}-\d\d-\d\d$/.test(b.available_on)||!Number.isFinite(Date.parse(b.available_on))||new Date(b.available_on).toISOString().slice(0,10)!==b.available_on))return reply(400,{error:'Invalid availability date'});
+   let link='';if(b.link.trim()){let u;try{u=new URL(b.link.trim())}catch{}if(!u||u.protocol!=='https:'||u.username||u.password||u.port)return reply(400,{error:'Use a valid HTTPS content link.'});link=u.href;}
+   if(['exclusive','early'].includes(b.kind)&&!link)return reply(400,{error:'A release needs a listening link.'});
+   const values=[b.kind,b.title.trim(),b.description.trim(),link,b.available_on,Number(b.published)];
+   let result,id;
+   if(b.revision===0){
+    id=crypto.randomUUID();result=await db.prepare("INSERT INTO club_content(id,kind,title,description,link,available_on,published,revision) VALUES(?,?,?,?,?,?,?,1)").bind(id,...values).run();
+   }else{
+    id=b.id;if(typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))return reply(400,{error:'Invalid content ID'});
+    result=await db.prepare("UPDATE club_content SET kind=?,title=?,description=?,link=?,available_on=?,published=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND revision=?").bind(...values,id,b.revision).run();
+   }
+   return result.meta.changes?reply(200,{id,saved:true}):reply(409,{error:'This content changed. Refresh before saving.'});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){
