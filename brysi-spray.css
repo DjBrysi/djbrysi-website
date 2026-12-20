@@ -84,3 +84,29 @@ body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero{backgro
 .brysi-utility.brysi-join{background:linear-gradient(145deg,#21142dee,#100b18f5);border-color:#9c5fbe;border-top:2px solid #ff8b42}
 body:has(main.brysi-join){background:linear-gradient(#09070c80,#09070ccc),var(--graffiti-v4) center/cover no-repeat fixed,#0c0911}
 @media(max-width:600px){.brysi-utility .brysi-page-banner,.brysi-utility #cc-top,.brysi-utility .hero,.brysi-utility #private .spot{padding:16px}.brysi-utility .brysi-page-banner h1{font-size:clamp(32px,8vw,48px)}}
+
+/* V4 colour balance — allow the original orange paint to show at the left edge.
+   Keep the centre dim enough for readable headings; never apply to #home. */
+:root{
+ --brysi-banner:linear-gradient(90deg,rgba(9,7,12,.18) 0%,rgba(9,7,12,.60) 18%,rgba(9,7,12,.73) 42%,rgba(9,7,12,.54) 65%,rgba(9,7,12,.16) 100%),var(--graffiti-v4);
+}
+#b3bar ~ main > .section .section-heading,
+#b3bar ~ main #mixes .section-heading,#b3bar ~ main #tracks .section-heading,
+#b3bar ~ main #events .section-heading,#b3bar ~ main #bounce .section-heading{
+ background-position:center,center 100%;
+}
+#b3bar ~ main > .section .section-heading h2,
+#b3bar ~ main > .section .section-heading p{ text-shadow:1px 2px 8px #09070c,0 0 12px #09070c; }
+#b3bar ~ main #about>div:first-child,
+.brysi-utility .brysi-page-banner,.brysi-utility #cc-top,.brysi-utility .hero,.brysi-utility #private .spot{
+ background-position:center,center 90%;
+}
+@media(max-width:740px){
+ #b3bar ~ main > .section .section-heading,
+ #b3bar ~ main #mixes .section-heading,#b3bar ~ main #tracks .section-heading,
+ #b3bar ~ main #events .section-heading,#b3bar ~ main #bounce .section-heading{
+  background-position:center,center bottom;
+  background-size:cover,100% 100%;
+  background-color:#100b17;
+ }
+}
