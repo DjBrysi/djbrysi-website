@@ -27,7 +27,13 @@ export async function onRequest({request,env}){
   const session=await sessionFor(env,test);
   if(!session)return reply(200,{test,session:null,current:null,history:[]});
   const {results}=await db.prepare(historySQL).bind(session).all();
-  return reply(200,{test,session,current:results[0]?.closed===0?results[0]:null,history:results});
+  const result={test,session,current:results[0]?.closed===0?results[0]:null,history:results};
+  // Individual nicknames are returned only to the authenticated private dashboard.
+  if(url.searchParams.get('details')==='1'){
+   const {results:details}=await db.prepare("WITH recent AS (SELECT id,session FROM live_tracks WHERE session=? ORDER BY started_at DESC,rowid DESC LIMIT 20) SELECT v.track_id,COALESCE(c.nickname,v.nickname_key) AS nickname,v.reaction,v.updated_at FROM recent t JOIN live_track_votes v ON v.track_id=t.id LEFT JOIN live_checkins c ON c.session=t.session AND c.nickname_key=v.nickname_key ORDER BY v.updated_at DESC,v.track_id,v.nickname_key LIMIT 501").bind(session).all();
+   result.votes=details.slice(0,500);result.votes_truncated=details.length>500;
+  }
+  return reply(200,result);
  }
  if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(403,{error:'Not allowed'});
  const raw=await request.text();if(raw.length>2048)return reply(413,{error:'Too large'});
