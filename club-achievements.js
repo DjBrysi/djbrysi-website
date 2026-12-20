@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById('ba-'+id),el=(tag,value)=>{const n=document.createElement(tag);n.textContent=value??'';return n};
-let busy=false,again=false,timer;
+let busy=false,again=false,timer,lastEarned=null;
 const fmt=x=>Number(x).toLocaleString('en-GB');
 function date(v){if(!v)return '';const d=new Date(v.includes('T')?v:v.replace(' ','T')+'Z');return Number.isNaN(d.valueOf())?'':d.toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',year:'numeric'})}
 function render(data){
@@ -25,7 +25,7 @@ function render(data){
 window.loadClubAchievements=async()=>{
  if(!$('groups')||document.getElementById('private').hidden)return;
  if(busy){again=true;return}busy=true;$('refresh').disabled=true;$('refresh').onclick=window.loadClubAchievements;$('status').textContent='Loading achievements…';
- try{const r=await fetch('/api/members/achievements',{cache:'no-store'});if(!r.ok)throw Error(r.status===401||r.status===403?'Sign in again to view achievements.':'Achievements unavailable.');const data=await r.json();if(!Array.isArray(data.achievements))throw Error('Achievements unavailable.');render(data)}
+ try{const r=await fetch('/api/members/achievements',{cache:'no-store'});if(!r.ok)throw Error(r.status===401||r.status===403?'Sign in again to view achievements.':'Achievements unavailable.');const data=await r.json();if(!Array.isArray(data.achievements))throw Error('Achievements unavailable.');render(data);if(lastEarned!==null&&lastEarned!==data.earned)document.dispatchEvent(new Event('brysi-notifications-update'));lastEarned=data.earned}
  catch(e){$('groups').replaceChildren();$('progress').hidden=true;$('status').textContent=e.message}
  finally{busy=false;$('refresh').disabled=false;if(again){again=false;window.loadClubAchievements()}}
 };
