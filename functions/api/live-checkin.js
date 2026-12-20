@@ -3,7 +3,7 @@ const audience='7d9980056836d29edc3a8ab9dcea9cc386e668567b3e9074befa96510f27ba06
 const host='v2-2-live-experience.djbrysi-website.pages.dev';
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const json=s=>JSON.parse(new TextDecoder().decode(decode(s)));
-async function authorized(request){
+export async function authorized(request){
  if(new URL(request.url).hostname!==host)return false;
  const token=request.headers.get('Cf-Access-Jwt-Assertion');
  if(!token||token.length>16000)return false;

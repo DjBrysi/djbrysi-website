@@ -7,6 +7,7 @@
 <header class="brysi-painted-header"><img src="/brysi-logo.png" alt="DJ Brysi" width="632" height="340"><h1>Live listener dashboard</h1><p>Private development preview · listener check-ins, not concurrent viewers.</p></header>
 <nav class="dash-nav"><a href="/#live">Back to live</a><a href="/mix-admin.html">Control Centre</a><button id="refresh" type="button">Refresh</button></nav>
 <p id="status" role="status">Loading attendance…</p>
+<section class="panel" id="reaction-admin" aria-label="Track reactions"></section>
 <section class="metrics" aria-label="Real attendance overview"><div class="metric"><span>Real check-ins</span><strong id="total">—</strong></div><div class="metric"><span>Unique nicknames</span><strong id="listeners">—</strong></div><div class="metric"><span>Live sets attended</span><strong id="sessionCount">—</strong></div></section>
 <div class="dash-grid">
 <section class="panel"><h2>Recent live sets</h2><p class="muted">Real check-ins by stream, latest 10.</p><div class="table-wrap"><table><thead><tr><th>Live set (UK)</th><th class="num">Check-ins</th></tr></thead><tbody id="sessions"></tbody></table></div></section>
@@ -25,4 +26,4 @@ function clear(){rows=[];for(const id of ['total','listeners','sessionCount'])$(
 async function load(){if(loading)return;loading=true;$('refresh').disabled=true;try{const response=await fetch('/api/live-checkin',{cache:'no-store'});const data=await response.json();if(!response.ok)throw Error(data.error||'Unable to load check-ins');if(!data.totals||!Array.isArray(data.sessions)||!Array.isArray(data.supporters)||!Array.isArray(data.checkins))throw Error('Dashboard update is not deployed yet.');rows=data.checkins;for(const [id,key] of [['total','checkins'],['listeners','listeners'],['sessionCount','sessions']])$(id).textContent=Number(data.totals[key]||0).toLocaleString('en-GB');table('sessions',data.sessions,2,(body,row)=>appendRow(body,[date(row.session),Number(row.listeners).toLocaleString('en-GB')],[1]));table('supporters',data.supporters,2,(body,row)=>appendRow(body,[row.nickname,Number(row.sessions).toLocaleString('en-GB')],[1]));renderRecent();status.classList.remove('error');status.textContent='Updated '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London'})+' UK · Refreshes every 30 seconds.'}catch(e){clear();status.classList.add('error');status.textContent=e.message||'Unable to load attendance.'}finally{loading=false;$('refresh').disabled=false}}
 $('filter').addEventListener('change',renderRecent);$('refresh').addEventListener('click',load);load();setInterval(()=>{if(!document.hidden)load()},30000);
 })();
-</script></body></html>
+</script><script src="/live-reactions.js?v=1" defer></script></body></html>
