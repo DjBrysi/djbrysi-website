@@ -3,12 +3,12 @@ import {onRequestGet as twitch} from './twitch-status.js';
 const host='v2-2-live-experience.djbrysi-website.pages.dev';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const clean=(value,max)=>typeof value==='string'?value.normalize('NFKC').trim().replace(/\s+/g,' ').slice(0,max+1):'';
-async function sessionFor(env,test){
+export async function sessionFor(env,test){
  if(test)return 'TEST-'+new Date().toISOString().slice(0,10);
  const response=await twitch({env});if(!response.ok)throw new Error('Twitch status unavailable');
  const data=await response.json();return data.live&&typeof data.started_at==='string'&&data.started_at?data.started_at:null;
 }
-async function setup(db){
+export async function setup(db){
  await db.batch([
  db.prepare('CREATE TABLE IF NOT EXISTS live_checkins (session TEXT NOT NULL, nickname TEXT NOT NULL, nickname_key TEXT NOT NULL, checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(session,nickname_key))'),
  db.prepare('CREATE TABLE IF NOT EXISTS live_tracks (id TEXT PRIMARY KEY, session TEXT NOT NULL, artist TEXT NOT NULL, title TEXT NOT NULL, started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, closed INTEGER NOT NULL DEFAULT 0)'),
