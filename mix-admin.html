@@ -40,6 +40,7 @@
 <button type="button" data-cc-open="calendar"><strong>Mix calendar</strong><small>Upcoming private recordings and live sets</small></button>
 <button type="button" data-cc-open="polls"><strong>Club polls</strong><small>Ask your members and review voting results</small></button>
 <button type="button" data-cc-open="content"><strong>Club content</strong><small>Exclusive mixes, early releases and announcements</small></button>
+<button type="button" data-cc-open="club-music"><strong>Club Music Analytics</strong><small>Preview playback, favourites and genre popularity</small></button>
 <button type="button" data-cc-open="member-activity"><strong>Club Member Dashboard</strong><small>Member engagement, sign-ins and achievements</small></button>
 <button type="button" data-cc-open="members"><strong>Club Brysi</strong><small>Members, invitations and sign-in history</small></button>
 <button type="button" data-cc-open="audio"><strong>Audio Preview Manager</strong><small>Staged storage audit and approved previews</small></button>
@@ -55,7 +56,7 @@
 </div>
 <h3 class="cc-section-title">Upcoming featured events</h3><div id="cc-next"></div>
 <div class="cc-links"><a href="/" target="_blank" rel="noopener">Preview website ↗</a><a href="/members" target="_blank" rel="noopener">Club Brysi preview ↗</a><a href="/pier-archive.html" target="_blank" rel="noopener">Wigan Pier Archive preview ↗</a></div></section>
-<section id="cc-member-activity" hidden>
+<section id="cc-club-music" hidden><div class="club-editor-heading"><h2>Club Brysi Music Analytics</h2><button type="button" id="cm-refresh">Refresh analytics</button></div><p><small>Reported starts of member audio previews from the Listening Room and Mix Builder, not full listens. Only enabled member audio is counted. Favourites show current saves by active members.</small></p><div class="cc-grid" id="cm-summary"></div><div class="ma-filters"><label>Playback period<select id="cm-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label><label>Find track<input type="search" id="cm-search" placeholder="Artist or title"></label><label>Rank by<select id="cm-sort"><option value="starts">Preview starts</option><option value="listeners">Distinct listeners</option><option value="favourites">Current favourites</option></select></label></div><p id="cm-status" role="status">Loading Club music analytics…</p><div class="cm-grid"><div><h3>Popular genres by preview starts</h3><div id="cm-genres"></div></div><div><h3>Most saved genres</h3><div id="cm-favgenres"></div></div></div><p><small>Tracks can belong to several genres, so genre totals may overlap.</small></p><div class="ma-scroll"><table class="ma-table"><thead><tr><th>Track</th><th>Preview starts</th><th>Distinct listeners</th><th>Favourites</th><th>Last played</th></tr></thead><tbody id="cm-tracks"></tbody></table></div><p><small>Only new activity recorded after this feature was introduced is available. Playback events are browser-reported and may be missed; repeated starts within 10 seconds for the same member and track are ignored. Playback statistics retain approximately 90 days.</small></p></section><section id="cc-member-activity" hidden>
 <div class="ma-heading"><h2>Club Brysi Member Dashboard</h2><button type="button" data-cc-open="members">Manage members &amp; invites</button></div>
 <p><small>Registered Club accounts only. Sign-ins are based on retained session history, not listening time. Favourites, requests, poll participation and achievements are account-level counts.</small></p>
 <div class="cc-grid" id="ma-summary"></div>
@@ -322,7 +323,7 @@ function filterRows(){const q=el('ap-search').value.toLowerCase(),f=el('ap-filte
 </script><script>
 (()=>{
 const $=key=>document.getElementById('cc-'+key);
-const panels={home:'Overview',requests:'Mix requests',calendar:'Calendar',members:'Members & invites','member-activity':'Member dashboard',content:'Club content',polls:'Club polls',audio:'Audio previews',analytics:'Analytics',event:'Events',notice:'Homepage'};
+const panels={home:'Overview',requests:'Mix requests',calendar:'Calendar',members:'Members & invites','member-activity':'Member dashboard','club-music':'Club music',content:'Club content',polls:'Club polls',audio:'Audio previews',analytics:'Analytics',event:'Events',notice:'Homepage'};
 const node=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
 let tab='',posts=[],editing=null,dirty=false,loaded=false,seq=0;
 function edit(post){
@@ -350,7 +351,7 @@ function show(key){
  if(dirty&&!confirm('Discard unsaved edits?'))return;
  dirty=false;tab=key;
  window.history.replaceState(null,'',location.pathname+location.search+'#'+key);
- for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio','content','polls','member-activity']){
+ for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio','content','polls','member-activity','club-music']){
    $(k).hidden=!(key===k||k==='stats'&&key==='requests'||k==='edit'&&['event','notice'].includes(key));
  }
  for(const b of $('nav').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
@@ -359,6 +360,7 @@ function show(key){
  if(key==='content')document.dispatchEvent(new Event('brysi-club-content-open'));
  if(key==='polls')document.dispatchEvent(new Event('brysi-club-polls-open'));
  if(key==='member-activity')document.dispatchEvent(new Event('brysi-member-activity-open'));
+ if(key==='club-music')document.dispatchEvent(new Event('brysi-club-music-open'));
  if(!$('edit').hidden)drawEditor();
  if(key==='analytics'||key==='home'||!loaded)load();
 }
@@ -431,4 +433,4 @@ for(const g of d.genres){const p=document.createElement('p');p.textContent=g.gen
 }catch(e){$('stage-result').textContent=e.message;}finally{b.disabled=false;}};
 $('stage-export').onclick=()=>{if(!missing)return;const url=URL.createObjectURL(new Blob([JSON.stringify(missing,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='staged-missing-tracks.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 })();
-</script><script src="/club-content-admin.js?v=1" defer></script><link rel="stylesheet" href="/club-polls.css?v=1"><script src="/club-polls-admin.js?v=1" defer></script><script src="/stage-import.js?v=1" defer></script><link rel="stylesheet" href="/club-member-activity.css?v=1"><script src="/club-member-activity.js?v=1" defer></script></html>
+</script><script src="/club-content-admin.js?v=1" defer></script><link rel="stylesheet" href="/club-polls.css?v=1"><script src="/club-polls-admin.js?v=1" defer></script><script src="/stage-import.js?v=1" defer></script><link rel="stylesheet" href="/club-member-activity.css?v=1"><script src="/club-member-activity.js?v=1" defer></script><link rel="stylesheet" href="/club-music.css?v=1"><script src="/brysi-track-display.js?v=1"></script><script src="/club-music.js?v=1" defer></script></html>

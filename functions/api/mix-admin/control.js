@@ -137,6 +137,19 @@ export async function onRequest({request,env}){
    }));
    return reply(200,{members:[...byEmail.values()],status_counts:total.results,sources});
   }
+  if(request.method==='GET'&&new URL(request.url).searchParams.get('view')==='club-music'){
+   const period=new URL(request.url).searchParams.get('period')||'30';
+   const offsets={'7':'-6 days','30':'-29 days','90':'-89 days'};
+   if(!Object.hasOwn(offsets,period))return reply(400,{error:'Invalid period'});
+   await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS club_preview_activity(email TEXT NOT NULL,track_id TEXT NOT NULL,day TEXT NOT NULL,starts INTEGER NOT NULL DEFAULT 0,last_played INTEGER NOT NULL,last_event TEXT NOT NULL,PRIMARY KEY(email,track_id,day))"),db.prepare("CREATE INDEX IF NOT EXISTS club_preview_day ON club_preview_activity(day,track_id)")]);
+   const [summary,plays]=await db.batch([
+    db.prepare("SELECT COALESCE(SUM(starts),0) AS starts,COUNT(DISTINCT email) AS listeners,COUNT(DISTINCT track_id) AS tracks,MIN(day) AS first_day FROM club_preview_activity WHERE day>=date('now',?)").bind(offsets[period]),
+    db.prepare("SELECT track_id,SUM(starts) AS starts,COUNT(DISTINCT email) AS listeners,datetime(MAX(last_played),'unixepoch') AS last_played FROM club_preview_activity WHERE day>=date('now',?) GROUP BY track_id ORDER BY starts DESC,track_id").bind(offsets[period])
+   ]);
+   let favs=null,favSummary=null;
+   try{const [a,b]=await db.batch([db.prepare("SELECT f.track_id,COUNT(*) AS favourites FROM member_favourites f JOIN members m ON m.email=f.email WHERE m.status='Active' GROUP BY f.track_id ORDER BY favourites DESC,f.track_id"),db.prepare("SELECT COUNT(*) AS saves,COUNT(DISTINCT f.email) AS members FROM member_favourites f JOIN members m ON m.email=f.email WHERE m.status='Active'")]);favs=a.results;favSummary=b.results[0]}catch{}
+   return reply(200,{period,summary:summary.results[0],plays:plays.results,favourites:favs,favourite_summary:favSummary});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){
