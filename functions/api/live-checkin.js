@@ -28,8 +28,13 @@ export async function onRequest({request,env}){
  const db=env.DB;
  await db.prepare('CREATE TABLE IF NOT EXISTS live_checkins (session TEXT NOT NULL, nickname TEXT NOT NULL, nickname_key TEXT NOT NULL, checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(session,nickname_key))').run();
  if(request.method==='GET'){
- const {results}=await db.prepare("SELECT session,nickname,checked_at FROM live_checkins ORDER BY checked_at DESC LIMIT 500").all();
- return reply(200,{checkins:results});
+ const [recent,totals,sessions,supporters]=await db.batch([
+ db.prepare("SELECT session,nickname,checked_at FROM live_checkins ORDER BY checked_at DESC LIMIT 500"),
+ db.prepare("SELECT COUNT(*) AS checkins, COUNT(DISTINCT nickname_key) AS listeners, COUNT(DISTINCT session) AS sessions FROM live_checkins WHERE session NOT LIKE 'TEST-%'"),
+ db.prepare("SELECT session, COUNT(*) AS listeners, MAX(checked_at) AS last_checkin FROM live_checkins WHERE session NOT LIKE 'TEST-%' GROUP BY session ORDER BY session DESC LIMIT 10"),
+ db.prepare("SELECT MIN(nickname) AS nickname, COUNT(DISTINCT session) AS sessions, MAX(checked_at) AS last_checkin FROM live_checkins WHERE session NOT LIKE 'TEST-%' GROUP BY nickname_key ORDER BY sessions DESC, last_checkin DESC, nickname_key ASC LIMIT 20")
+ ]);
+ return reply(200,{checkins:recent.results,totals:totals.results[0],sessions:sessions.results,supporters:supporters.results});
  }
  if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host)return reply(403,{error:'Not allowed'});
  const raw=await request.text();if(raw.length>1024)return reply(413,{error:'Too large'});
