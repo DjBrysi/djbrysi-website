@@ -38,6 +38,18 @@ export async function onRequest({request,env}){
    }
    return reply(200,{totals:aggregate.results,leaders:leaders.results,reactionData});
   }
+  if(request.method==='GET'&&new URL(request.url).searchParams.get('view')==='tracks'){
+   const url=new URL(request.url),period=url.searchParams.get('period')||'all',sort=url.searchParams.get('sort')||'love';
+   const windows={all:null,'30':'-30 days','90':'-90 days'};
+   const orders={love:'love DESC,likes DESC,votes DESC',votes:'votes DESC,love DESC',positive:'CASE WHEN votes>0 THEN 1.0*(love+likes)/votes ELSE -1 END DESC,votes DESC',poo:'not_for_me DESC,votes DESC',plays:'plays DESC,votes DESC'};
+   if(!Object.hasOwn(windows,period)||!Object.hasOwn(orders,sort))return reply(400,{error:'Invalid reporting filter'});
+   const filter="t.session NOT LIKE 'TEST-%'"+(windows[period]?" AND datetime(t.started_at)>=datetime('now',?)":"");
+   const prepare=q=>{const s=db.prepare(q);return windows[period]?s.bind(windows[period]):s};
+   const summary=await prepare("SELECT COUNT(DISTINCT t.id) AS plays,COUNT(DISTINCT t.session) AS sets,COUNT(v.track_id) AS votes,COALESCE(SUM(v.reaction='love'),0) AS love,COALESCE(SUM(v.reaction='like'),0) AS likes,COALESCE(SUM(v.reaction='not_for_me'),0) AS not_for_me FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE "+filter).first();
+   const total=await prepare("SELECT COUNT(*) AS tracks FROM (SELECT 1 FROM live_tracks t WHERE "+filter+" GROUP BY lower(trim(t.artist)),lower(trim(t.title)))").first();
+   const rows=await prepare("SELECT MIN(t.artist) AS artist,MIN(t.title) AS title,COUNT(DISTINCT t.id) AS plays,COUNT(DISTINCT t.session) AS sets,COUNT(v.track_id) AS votes,COUNT(DISTINCT v.nickname_key) AS reacting_accounts,COALESCE(SUM(v.reaction='love'),0) AS love,COALESCE(SUM(v.reaction='like'),0) AS likes,COALESCE(SUM(v.reaction='not_for_me'),0) AS not_for_me,MAX(t.started_at) AS last_played FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE "+filter+" GROUP BY lower(trim(t.artist)),lower(trim(t.title)) ORDER BY "+orders[sort]+",lower(trim(t.artist)),lower(trim(t.title)) LIMIT 200").all();
+   return reply(200,{period,sort,summary,total:total.tracks,tracks:rows.results});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){
