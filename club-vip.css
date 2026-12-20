@@ -52,3 +52,8 @@ body:has(main.brysi-club #private[hidden]) main.brysi-club > .hero.club-welcome{
 .brysi-club #profile summary{color:#f0dbff;font-size:18px}
 @media(max-width:720px){.brysi-club #private .club-tiles{grid-template-columns:1fr}.brysi-club #private .club-tiles .tile{min-height:auto;padding-bottom:22px;padding-right:46px}.brysi-club .club-tiles .tile .tile-arrow{bottom:20px}.brysi-club #private .club-nav{position:static}.brysi-club #private .club-panel,.brysi-club #private #profile,.brysi-club #requests article{scroll-margin-top:15px}}
 @media(max-width:430px){.brysi-club #private .club-stats{gap:6px}.brysi-club #private .club-stats a{padding:10px 8px}.brysi-club .club-stats small{font-size:12px}.brysi-club .club-stats span{display:none}.brysi-club #private .club-nav a{padding:10px 8px;font-size:13px}.brysi-club #private .club-nav button{margin-left:0}.brysi-club .club-brand img{width:105px}}
+
+/* The shortcut is added only after an authenticated owner profile response. */
+.brysi-club .club-admin-shortcut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;margin-top:18px;background:#ff924a;color:#160d08;border:1px solid #ffbc86;border-radius:8px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 5px 18px #ff842333}
+.brysi-club .club-admin-shortcut:hover,.brysi-club .club-admin-shortcut:focus-visible{background:#ffae70;color:#160d08;outline:2px solid #fff;outline-offset:3px}
+@media(max-width:430px){.brysi-club .club-admin-shortcut{width:100%}}

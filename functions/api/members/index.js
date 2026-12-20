@@ -11,7 +11,10 @@ export async function onRequestGet({request,env,data:auth}){
  const {results}=await env.DB.prepare("SELECT id,mix_name,status,track_count,scheduled_at,mix_type,CASE WHEN status='Completed' THEN mix_url ELSE NULL END AS mix_url FROM mix_requests WHERE lower(email)=? ORDER BY created_at DESC LIMIT 100").bind(email).all();
  const profile=await env.DB.prepare("SELECT display_name,status,created_at FROM members WHERE email=? AND status='Active'").bind(email).first();
  if(!profile)return reply(403,{error:'Active membership required'});
- return reply(200,{email,profile,requests:results});
+ // This is only a navigation hint for the verified member, not admin authorization.
+ // Match the owner identity already enforced by Cloudflare Access JWT checks on admin APIs.
+ const admin_dashboard_available=email.toLowerCase()==="brysi84@gmail.com";
+ return reply(200,{email,profile,requests:results,admin_dashboard_available});
  }catch{return reply(503,{error:'Member service unavailable'});}
 }
 
