@@ -145,3 +145,15 @@ body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero{backgro
  #b3bar #navlinks > a[aria-current="location"]::before,
  #b3bar #b3more.is-active > summary::before{left:12px;top:50%;transform:translateY(-50%)}
 }
+
+/* V4 navigation: restrained orange and purple club lighting, original logo unchanged. */
+#b3bar{
+ background:radial-gradient(ellipse 360px 120px at 3% 80%,#ff75151f,transparent 72%),
+ radial-gradient(ellipse 420px 135px at 98% 80%,#a72af726,transparent 72%),#0b0b0e;
+ border-bottom:1px solid transparent;
+}
+#b3bar::after{
+ content:"";position:absolute;pointer-events:none;left:0;right:0;bottom:0;height:1px;
+ background:linear-gradient(90deg,#ff8428 0%,#a9441e 23%,#382339 49%,#7026aa 76%,#bd65ff 100%);
+ box-shadow:0 1px 10px #ad4fad30;
+}
