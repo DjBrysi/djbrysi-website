@@ -1,0 +1,12 @@
+/* Decorative paint only; original artwork and logo are untouched. */
+.b3copy,.section-heading,.brysi-painted-header{position:relative;isolation:isolate}
+.b3copy::before,.section-heading::before,.brysi-painted-header::before{content:"";position:absolute;pointer-events:none;z-index:-1;background:url('/brysi-spray.svg') center/contain no-repeat;opacity:.65}
+.b3copy::before{inset:-30px -10px -15px -45px;transform:rotate(-8deg)}
+.section-heading::before{width:min(95%,480px);height:145px;left:-18px;top:-35px;opacity:.32;transform:rotate(-7deg)}
+.brysi-painted-header{padding:18px 0 24px;border-bottom:1px solid #713c94;margin-bottom:20px}
+.brysi-painted-header::before{inset:-12px 0 0;opacity:.65;background-position:left center}
+.brysi-painted-header img{width:160px;height:auto;display:block;margin-bottom:12px}
+.brysi-painted-header h1{margin:8px 0;color:#fff}
+.brysi-painted-footer{margin-top:32px;padding:20px 0;border-top:1px solid #713c94;color:#cbb5df}
+.b3buttons a:hover,.btn.primary:hover{box-shadow:0 0 24px #d52cb966}
+@media(max-width:600px){.b3copy::before{inset:0;opacity:.45}.section-heading::before{left:0;opacity:.25}}
