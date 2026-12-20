@@ -28,6 +28,34 @@ if(request.method==='POST'){
 const raw=await request.text();if(raw.length>12000)return reply(413,{error:'Request too large'});const d=JSON.parse(raw);
 if(!d||typeof d.id!=='string'||!/^\d{1,20}$/.test(d.id))return reply(400,{error:'Invalid ID'});
 if(d.action==='disable'){await env.DB.prepare('UPDATE member_audio_catalogue SET enabled=0 WHERE track_id=?').bind(d.id).run();}
+else if(d.action==='promote'){
+if(d.confirm!==true||typeof d.sha256!=='string'||!/^[a-f0-9]{64}$/.test(d.sha256)||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return reply(400,{error:'Confirm permission and supply evidence for this preview'});
+const existing=await env.DB.prepare('SELECT track_id FROM member_audio_catalogue WHERE track_id=?').bind(d.id).first();
+if(existing)return reply(200,{skipped:true,reason:'Already registered; unchanged'});
+const catalogue=await env.ASSETS.fetch(new URL('/brysi-catalogue.json',request.url));if(!catalogue.ok)throw Error();
+const tracks=await catalogue.json();if(!tracks.some(t=>String(t.id)===d.id))return reply(400,{error:'Unknown track'});
+const prefix='staging/'+d.id+'/';
+const list=await env.AUDIO_PREVIEWS.list({prefix,limit:100,include:['customMetadata']});
+const valid=list.objects.filter(o=>/^[a-f0-9]{64}\.mp3$/.test(o.key.slice(prefix.length))&&o.size>0&&o.size<=1000000&&o.customMetadata?.sha256===o.key.slice(prefix.length,-4));
+if(list.truncated||valid.length!==1||valid[0].key!==prefix+d.sha256+'.mp3')return reply(409,{error:'Staged preview missing or ambiguous; reconcile storage again'});
+const obj=await env.AUDIO_PREVIEWS.get(valid[0].key);
+if(!obj||obj.size<1||obj.size>1000000)return reply(404,{error:'Staged preview unavailable'});
+const bytes=await obj.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+if(hash!==d.sha256)return reply(409,{error:'Staged audio integrity check failed'});
+const key='cleared/'+d.id+'/'+hash+'.mp3';
+// A content-addressed key can only be reused if the existing bytes have the same digest.
+const previous=await env.AUDIO_PREVIEWS.head(key);
+if(previous){
+ if(previous.size!==bytes.byteLength)return reply(409,{error:'Cleared preview conflict'});
+ const old=await env.AUDIO_PREVIEWS.get(key);if(!old||old.size!==bytes.byteLength)return reply(409,{error:'Cleared preview changed'});
+ const oldHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await old.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');
+ if(oldHash!==hash)return reply(409,{error:'Cleared preview integrity conflict'});
+}else{
+ await env.AUDIO_PREVIEWS.put(key,bytes,{httpMetadata:{contentType:'audio/mpeg'},customMetadata:{sha256:hash}});
+}
+const result=await env.DB.prepare('INSERT OR IGNORE INTO member_audio_catalogue(track_id,sha256,permission_evidence,enabled) VALUES(?,?,?,0)').bind(d.id,hash,d.evidence.trim()).run();
+return reply(200,result.meta.changes===1?{registered:true,enabled:false}:{skipped:true,reason:'Already registered; unchanged'});
+}
 else if(d.action==='register'){
 if(typeof d.sha256!=='string'||!/^[a-f0-9]{64}$/.test(d.sha256)||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return reply(400,{error:'Hash and permission evidence required'});
 const c=await env.ASSETS.fetch(new URL('/brysi-catalogue.json',request.url));if(!c.ok)throw Error();const tracks=await c.json();if(!tracks.some(t=>String(t.id)===d.id))return reply(400,{error:'Unknown track'});
