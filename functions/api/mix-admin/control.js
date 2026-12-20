@@ -50,6 +50,25 @@ export async function onRequest({request,env}){
    const rows=await prepare("SELECT MIN(t.artist) AS artist,MIN(t.title) AS title,COUNT(DISTINCT t.id) AS plays,COUNT(DISTINCT t.session) AS sets,COUNT(v.track_id) AS votes,COUNT(DISTINCT v.nickname_key) AS reacting_accounts,COALESCE(SUM(v.reaction='love'),0) AS love,COALESCE(SUM(v.reaction='like'),0) AS likes,COALESCE(SUM(v.reaction='not_for_me'),0) AS not_for_me,MAX(t.started_at) AS last_played FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE "+filter+" GROUP BY lower(trim(t.artist)),lower(trim(t.title)) ORDER BY "+orders[sort]+",lower(trim(t.artist)),lower(trim(t.title)) LIMIT 200").all();
    return reply(200,{period,sort,summary,total:total.tracks,tracks:rows.results});
   }
+  if(request.method==='GET'&&new URL(request.url).searchParams.get('view')==='sets'){
+   const url=new URL(request.url),session=url.searchParams.get('session');
+   if(session!==null){
+    if(!session||session.length>100||session.startsWith('TEST-'))return reply(400,{error:'Invalid live set'});
+    const dbQueries=[
+     db.prepare("SELECT COUNT(*) AS listeners,COALESCE(SUM(substr(nickname_key,1,8)=char(31)||'twitch:'),0) AS twitch,COALESCE(SUM(substr(nickname_key,1,8)<>char(31)||'twitch:'),0) AS website FROM live_checkins WHERE session=? AND session NOT LIKE 'TEST-%'").bind(session),
+     db.prepare("SELECT COUNT(DISTINCT t.id) AS plays,COUNT(v.track_id) AS votes,COALESCE(SUM(v.reaction='love'),0) AS love,COALESCE(SUM(v.reaction='like'),0) AS likes,COALESCE(SUM(v.reaction='not_for_me'),0) AS not_for_me FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE t.session=? AND t.session NOT LIKE 'TEST-%'").bind(session),
+     db.prepare("SELECT t.artist,t.title,t.started_at,COUNT(v.track_id) AS votes,COALESCE(SUM(v.reaction='love'),0) AS love,COALESCE(SUM(v.reaction='like'),0) AS likes,COALESCE(SUM(v.reaction='not_for_me'),0) AS not_for_me FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE t.session=? AND t.session NOT LIKE 'TEST-%' GROUP BY t.id ORDER BY t.started_at,t.rowid LIMIT 1000").bind(session),
+     db.prepare("SELECT nickname,CASE WHEN substr(nickname_key,1,8)=char(31)||'twitch:' THEN 'Twitch' ELSE 'Website' END AS platform,checked_at FROM live_checkins WHERE session=? AND session NOT LIKE 'TEST-%' ORDER BY checked_at,nickname_key LIMIT 500").bind(session)
+    ];
+    const [attendance,tracks,tracklist,attendees]=await db.batch(dbQueries);
+    if(!attendance.results[0].listeners&&!tracks.results[0].plays)return reply(404,{error:'No recorded activity for this set'});
+    return reply(200,{session,attendance:attendance.results[0],tracks:tracks.results[0],tracklist:tracklist.results,attendees:attendees.results});
+   }
+   const sessions="SELECT session FROM live_checkins WHERE session NOT LIKE 'TEST-%' UNION SELECT session FROM live_tracks WHERE session NOT LIKE 'TEST-%'";
+   const list=await db.prepare("WITH recent AS ("+sessions+" ORDER BY session DESC LIMIT 100), attendance AS (SELECT c.session,COUNT(*) AS listeners,COALESCE(SUM(substr(c.nickname_key,1,8)=char(31)||'twitch:'),0) AS twitch FROM live_checkins c JOIN recent r ON r.session=c.session GROUP BY c.session), reactions AS (SELECT t.session,COUNT(DISTINCT t.id) AS plays,COUNT(v.track_id) AS votes,COALESCE(SUM(v.reaction='love'),0) AS love,COALESCE(SUM(v.reaction='like'),0) AS likes,COALESCE(SUM(v.reaction='not_for_me'),0) AS not_for_me FROM live_tracks t JOIN recent r ON r.session=t.session LEFT JOIN live_track_votes v ON v.track_id=t.id GROUP BY t.session) SELECT r.session,COALESCE(a.listeners,0) AS listeners,COALESCE(a.twitch,0) AS twitch,COALESCE(a.listeners,0)-COALESCE(a.twitch,0) AS website,COALESCE(t.plays,0) AS plays,COALESCE(t.votes,0) AS votes,COALESCE(t.love,0) AS love,COALESCE(t.likes,0) AS likes,COALESCE(t.not_for_me,0) AS not_for_me FROM recent r LEFT JOIN attendance a ON a.session=r.session LEFT JOIN reactions t ON t.session=r.session ORDER BY r.session DESC").all();
+   const total=await db.prepare("SELECT COUNT(*) AS n FROM ("+sessions+")").first();
+   return reply(200,{sets:list.results,total:total.n});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){

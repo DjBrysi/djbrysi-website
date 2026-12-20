@@ -12,7 +12,7 @@
 <p class="muted" id="fd-status" role="status">Loading supporter data…</p>
 <div class="scroll"><table class="fan-ranking"><thead id="fd-head"></thead><tbody id="fd-body"></tbody></table></div>
 <p id="fd-note" class="muted"></p>
-<p><a href="#sc-insights">Import SoundCloud Insights</a> · <a href="#track-insights">Live track insights</a> · <a href="/live-listeners.html">Live listener controls</a></p>
+<p><a href="#sc-insights">Import SoundCloud Insights</a> · <a href="#track-insights">Live track insights</a> · <a href="#set-history">Set history</a> · <a href="/live-listeners.html">Live listener controls</a></p>
 </section>
 <section class="panel" id="track-insights" aria-labelledby="ti-title">
 <div class="fan-head"><h2 id="ti-title">Live Track Insights</h2><button type="button" id="ti-refresh">Refresh tracks</button></div>
@@ -23,6 +23,21 @@
 <div class="scroll"><table class="fan-ranking"><thead><tr><th>Rank</th><th>Track</th><th>Plays</th><th>Sets</th><th>🔥</th><th>👍</th><th>💩</th><th>Positive</th><th>Last played (UK)</th></tr></thead><tbody id="ti-rows"></tbody></table></div>
 <p class="muted">Positive rating = love + like, divided by recorded reactions. A track with no votes has no rating; small samples can be misleading. Repeated plays are counted separately. Tracks are grouped by artist and title (ignoring capitalisation and outer spaces).</p>
 <p><a href="/live-listeners.html">Open live listener controls</a></p>
+</section>
+<section class="panel" id="set-history" aria-labelledby="sh-title">
+<div class="fan-head"><h2 id="sh-title">Live Set History</h2><button type="button" id="sh-refresh">Refresh sets</button></div>
+<p class="muted">Broadcasts with recorded check-ins or tracks. Real sessions only; broadcasts without any recorded activity will not appear. Twitch and website check-ins are separate identities.</p>
+<div class="filters"><label>Rank sets by<select id="sh-sort"><option value="recent">Most recent</option><option value="listeners">Most check-ins</option><option value="votes">Most reactions</option><option value="plays">Most track plays</option></select></label></div>
+<p id="sh-status" role="status" class="status">Loading set history…</p>
+<div class="scroll"><table><thead><tr><th>Broadcast (UK)</th><th>Check-ins</th><th>Twitch</th><th>Website</th><th>Tracks</th><th>🔥</th><th>👍</th><th>💩</th></tr></thead><tbody id="sh-sets"></tbody></table></div>
+<div id="sh-detail" hidden>
+<hr style="border:0;border-top:1px solid #694080;margin:24px 0">
+<div class="fan-head"><h3 id="sh-name">Set details</h3><button type="button" id="sh-copy" disabled>Copy tracklist</button></div>
+<p class="status" id="sh-detail-status" role="status"></p>
+<div class="grid" id="sh-summary"></div>
+<h3>Tracklist</h3><div class="scroll"><table class="fan-ranking"><thead><tr><th>#</th><th>Track</th><th>Played (UK)</th><th>🔥</th><th>👍</th><th>💩</th></tr></thead><tbody id="sh-tracks"></tbody></table></div>
+<h3>Who checked in</h3><div class="scroll"><table><thead><tr><th>Listener</th><th>Platform</th><th>Checked in (UK)</th></tr></thead><tbody id="sh-attendees"></tbody></table></div>
+</div>
 </section>
 <section class="panel"><h2>SoundCloud performance</h2><p id="status" class="status" role="status">Loading…</p><div class="grid" id="cards"></div><p class="muted" id="coverage"></p></section>
 <section class="panel"><h2>Growth since saved snapshot</h2><div class="filters"><label>Compare with<select id="period"><option value="previous">Previous snapshot</option><option value="7">At least 7 days ago</option><option value="30">At least 30 days ago</option><option value="90">At least 90 days ago</option></select></label></div><div id="growth" class="history-summary"></div><p id="growth-note" class="muted" role="status"></p><details><summary>Saved daily history</summary><p class="muted">First complete catalogue retrieval per UTC day. Recorded when this dashboard is opened or refreshed; no automatic background collection. Counts reflect the visible catalogue at each snapshot.</p><div class="scroll"><table><thead><tr><th>Date (UTC)</th><th>Followers</th><th>Plays</th><th>Likes</th><th>Reposts</th><th>Comments</th><th>Downloads</th><th>Tracks</th></tr></thead><tbody id="history"></tbody></table></div></details></section>
@@ -65,4 +80,4 @@ async function loadWebsite(){const c=$('website'),status=$('website-status');try
 async function load(){if(busy)return;busy=true;$('refresh').disabled=true;$('status').textContent='Refreshing SoundCloud…';const website=Promise.all([loadWebsite(),loadFans()]);try{const r=await fetch('/api/soundcloud-analytics',{cache:'no-store'}),d=await r.json();if(!r.ok||!Array.isArray(d.tracks))throw Error(d.error||'SoundCloud analytics unavailable');data=d;render();$('status').textContent='Updated '+new Date(d.updated).toLocaleString('en-GB',{timeZone:'Europe/London'})+' UK.'}catch(e){$('status').textContent=e.message+(data?' · Showing previous results.':'')}finally{await website;busy=false;$('refresh').disabled=false}}
 $('refresh').onclick=load;$('search').oninput=renderTracks;$('sort').onchange=renderTracks;$('period').onchange=()=>{if(data){renderGrowth();renderTracks()}};load();
 })();
-</script><script src="/soundcloud-insights-import.js?v=2" defer></script><script src="/fan-dashboard.js?v=1" defer></script><script src="/track-insights.js?v=1" defer></script></body></html>
+</script><script src="/soundcloud-insights-import.js?v=2" defer></script><script src="/fan-dashboard.js?v=1" defer></script><script src="/track-insights.js?v=1" defer></script><script src="/set-history.js?v=1" defer></script></body></html>
