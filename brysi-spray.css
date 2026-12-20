@@ -110,3 +110,21 @@ body:has(main.brysi-join){background:linear-gradient(#09070c80,#09070ccc),var(--
   background-color:#100b17;
  }
 }
+
+/* V4 banner composition: keep BOTH painted edges in the frame, even on wide banners.
+   The dark legibility layer is separate, not baked into the artwork. */
+#b3bar ~ main > .section .section-heading,
+#b3bar ~ main #mixes .section-heading,#b3bar ~ main #tracks .section-heading,
+#b3bar ~ main #events .section-heading,#b3bar ~ main #bounce .section-heading,
+#b3bar ~ main #about>div:first-child,
+.brysi-utility .brysi-page-banner,.brysi-utility #cc-top,.brysi-utility .hero,.brysi-utility #private .spot{
+ background-image:linear-gradient(90deg,rgba(9,7,12,.05) 0%,rgba(9,7,12,.25) 12%,rgba(9,7,12,.65) 31%,rgba(9,7,12,.67) 58%,rgba(9,7,12,.10) 100%),var(--graffiti-v4);
+ background-size:100% 100%,100% 100%;
+ background-position:center,center;
+ background-repeat:no-repeat;
+}
+#b3bar ~ main > .section .section-heading h2,
+#b3bar ~ main > .section .section-heading p{
+ text-shadow:0 2px 5px #09070c,0 0 12px #09070c,0 0 22px #09070c;
+}
+body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero{background:none}
