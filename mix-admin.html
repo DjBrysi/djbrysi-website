@@ -20,15 +20,36 @@
 #cc-editor button{margin-left:0}
 #cc-home a,#cc-edit a{color:#e4b9ff}
 #cc-nav+section h2{margin-top:0}
+.cc-workspace{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 22px}
+.cc-workspace a,.cc-workspace button{display:flex;flex-direction:column;gap:5px;justify-content:center;text-align:left;min-height:88px;padding:16px;border:1px solid #694080;border-left:3px solid #ff963f;border-radius:9px;background:linear-gradient(130deg,#28183a,#16101f);text-decoration:none;margin:0;color:#fff}
+.cc-workspace a strong,.cc-workspace button strong{font-size:16px;color:#fff}
+.cc-workspace a small,.cc-workspace button small{color:#cabdd5;line-height:1.4}
+.cc-workspace a:hover,.cc-workspace button:hover{border-color:#ff963f;background:#30203e}
+.cc-workspace a:focus-visible,.cc-workspace button:focus-visible,#cc-nav button:focus-visible{outline:2px solid #ff963f;outline-offset:3px}
+.cc-section-title{margin:24px 0 8px}.cc-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}.cc-links a{color:#e4b9ff}
+@media(max-width:480px){.cc-workspace{grid-template-columns:1fr}.cc-workspace a,.cc-workspace button{min-height:68px}}
 @media(max-width:620px){main{padding:12px}section{padding:14px}.cc-grid{grid-template-columns:1fr 1fr}.cc-grid>*{padding:10px}#cc-nav button{padding:9px 12px;font-size:14px}}
 </style><link rel="stylesheet" href="/brysi-spray.css?v=4-balanced"><main class="brysi-utility brysi-control">
 <div id="cc-top"><img src="/join?asset=logo" alt="Brysi"><div><span class="cc-label">DJ BRYSI / PREVIEW</span><h1>Control Centre</h1></div><button id="cc-refresh">Refresh overview</button></div>
 <div id="cc-nav" role="navigation" aria-label="Control Centre"></div>
 <p id="cc-msg" role="status"></p>
 <section id="cc-home"><h2>Overview</h2><div class="cc-grid" id="cc-summary"></div>
-<h3>Upcoming events</h3><div id="cc-next"></div>
-<p><a href="/" target="_blank" rel="noopener">Preview website ↗</a> · <a href="/members" target="_blank" rel="noopener">Club Brysi ↗</a> · <a href="mix-admin-match.html">Track matching ↗</a></p></section>
-<section id="cc-analytics" hidden><h2>Website activity</h2><p>Last seven days</p><div class="cc-grid" id="cc-trends"></div><h3>Homepage views</h3><div id="cc-chart"></div><small>UTC dates. Counts page loads including refreshes from deployment onwards. No visitor identifiers or cookies are collected by this counter.</small></section>
+<h3 class="cc-section-title">Manage the website</h3>
+<div class="cc-workspace">
+<button type="button" data-cc-open="requests"><strong>Mix requests</strong><small>Review requests, update progress and send notifications</small></button>
+<button type="button" data-cc-open="calendar"><strong>Mix calendar</strong><small>Upcoming private recordings and live sets</small></button>
+<button type="button" data-cc-open="members"><strong>Club Brysi</strong><small>Members, invitations and sign-in history</small></button>
+<button type="button" data-cc-open="audio"><strong>Audio Preview Manager</strong><small>Staged storage audit and approved previews</small></button>
+<a href="/mix-admin-match.html"><strong>Track Matching Manager ↗</strong><small>Review archive catalogue matches</small></a>
+<button type="button" data-cc-open="event"><strong>Featured events</strong><small>Manage events displayed above the listings</small></button>
+<button type="button" data-cc-open="notice"><strong>Homepage announcement</strong><small>Edit the preview website announcement</small></button>
+<button type="button" data-cc-open="analytics"><strong>Website analytics</strong><small>Recent website and member activity</small></button>
+<a href="/soundcloud-analytics.html"><strong>SoundCloud analytics ↗</strong><small>Mix plays, likes, reposts and comments</small></a>
+<a href="/live-listeners.html"><strong>Live listeners ↗</strong><small>Attendance and track reactions</small></a>
+</div>
+<h3 class="cc-section-title">Upcoming featured events</h3><div id="cc-next"></div>
+<div class="cc-links"><a href="/" target="_blank" rel="noopener">Preview website ↗</a><a href="/members" target="_blank" rel="noopener">Club Brysi preview ↗</a><a href="/pier-archive.html" target="_blank" rel="noopener">Wigan Pier Archive preview ↗</a></div></section>
+<section id="cc-analytics" hidden><h2>Website activity</h2><p><a href="/soundcloud-analytics.html" style="color:#e4b9ff">Open SoundCloud analytics ↗</a></p><p>Last seven days</p><div class="cc-grid" id="cc-trends"></div><h3>Homepage views</h3><div id="cc-chart"></div><small>UTC dates. Counts page loads including refreshes from deployment onwards. No visitor identifiers or cookies are collected by this counter.</small></section>
 <section id="cc-edit" hidden><h2 id="cc-heading"></h2><div id="cc-posts"></div>
 <form id="cc-editor">
 <label>Title<input id="cc-title" maxlength="100" required></label>
@@ -304,6 +325,7 @@ function show(key){
  if(!Object.hasOwn(panels,key)||tab===key)return;
  if(dirty&&!confirm('Discard unsaved edits?'))return;
  dirty=false;tab=key;
+ window.history.replaceState(null,'',location.pathname+location.search+'#'+key);
  for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio']){
    $(k).hidden=!(key===k||k==='stats'&&key==='requests'||k==='edit'&&['event','notice'].includes(key));
  }
@@ -316,6 +338,7 @@ function show(key){
 for(const [key,label] of Object.entries(panels)){
  const b=node('button',label);b.dataset.key=key;b.onclick=()=>show(key);$('nav').append(b);
 }
+for(const b of document.querySelectorAll('[data-cc-open]'))b.onclick=()=>show(b.dataset.ccOpen);
 function metric(container,label,value,target){
  const el=node(target?'button':'div',label);el.append(node('b',value??'—'));
  if(target)el.onclick=()=>show(target);
@@ -336,7 +359,7 @@ async function load(){
    posts=data.posts;loaded=true;
    const s=data.stats;
    $('summary').replaceChildren();$('trends').replaceChildren();
-   for(const [label,key,target] of [['Pending mixes','pending','requests'],['Active members','members','members'],['Invited members','invited','members'],['Open invite links','links','members'],['Enabled previews','audio','audio']])metric('summary',label,s[key],target);
+   for(const [label,key,target] of [['Pending mixes','pending','requests'],['Scheduled mixes','scheduled','calendar'],['Active members','members','members'],['Invited members','invited','members'],['Open invite links','links','members'],['Registered previews','registered','audio'],['Enabled previews','audio','audio']])metric('summary',label,s[key],target);
    for(const [label,key] of [['Sign-ins','sessions'],['Members signing in','listeners'],['Memberships created','joined'],['Mix requests','mixes']])metric('trends',label,s[key]);
    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
    const upcoming=posts.filter(p=>p.kind==='event'&&p.published&&p.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
@@ -370,7 +393,7 @@ $('editor').onsubmit=async e=>{
  }catch(err){$('result').textContent=err.message;}
  finally{$('edit').inert=$('nav').inert=false;}
 };
-show('home');
+const initial=location.hash.slice(1);show(Object.hasOwn(panels,initial)?initial:'home');
 })();
 </script><script>
 (()=>{const $=id=>document.getElementById(id);let missing=null;

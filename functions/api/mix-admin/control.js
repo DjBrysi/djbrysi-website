@@ -32,6 +32,8 @@ export async function onRequest({request,env}){
     invited:"SELECT count(*) n FROM members WHERE status='Invited'",
     links:"SELECT count(*) n FROM member_invites WHERE accepted IS NULL AND revoked IS NULL AND expires>CURRENT_TIMESTAMP",
     audio:"SELECT count(*) n FROM member_audio_catalogue WHERE enabled=1",
+    registered:"SELECT count(*) n FROM member_audio_catalogue",
+    scheduled:"SELECT count(*) n FROM mix_requests WHERE status='Scheduled'",
     pending:"SELECT count(*) n FROM mix_requests WHERE status='Pending'",
     sessions:"SELECT count(*) n FROM club_sessions WHERE created>=unixepoch()-604800",
     listeners:"SELECT count(DISTINCT email) n FROM club_sessions WHERE created>=unixepoch()-604800",
