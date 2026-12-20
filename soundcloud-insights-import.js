@@ -44,7 +44,7 @@ async function send(payload){const r=await fetch('/api/soundcloud-insights-impor
 form.addEventListener('input',invalidate);$('preview').onclick=preview;$('period').onchange=render;
 form.onsubmit=async e=>{e.preventDefault();if(!prepared||busy)return;busy=true;form.inert=true;const payload=prepared;$('feedback').textContent='Saving…';try{
  let {r,d}=await send(payload);if(r.status===409){if(!confirm('Replace the existing Insights report for '+payload.start+' to '+payload.end+'?')){ $('feedback').textContent='Existing report kept.';return}({r,d}=await send({...payload,replace:true}))}
- if(!r.ok||!d.saved)throw Error(d.error||'Unable to save');await load(payload);invalidate();$('feedback').textContent='Saved '+d.count+' listener rows. The report is private.';
+ if(!r.ok||!d.saved)throw Error(d.error||'Unable to save');await load(payload);document.dispatchEvent(new Event('brysi-insights-saved'));invalidate();$('feedback').textContent='Saved '+d.count+' listener rows. The report is private.';
  }catch(e){$('feedback').textContent=e.message}finally{busy=false;form.inert=false}
 };
 setDefaults();load();

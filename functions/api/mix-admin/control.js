@@ -23,6 +23,21 @@ export async function onRequest({request,env}){
  try{if(!await authorized(request))return reply(403,{error:'Admin only'});}catch{return reply(403,{error:'Admin only'});}
  const db=env.DB;
  try{
+  if(request.method==='GET'&&new URL(request.url).searchParams.get('view')==='fans'){
+   // Private, read-only reporting. Twitch keys use a reserved control-character prefix.
+   const platform="CASE WHEN substr(nickname_key,1,8)=char(31)||'twitch:' THEN 'twitch' ELSE 'website' END";
+   const attendance="SELECT "+platform+" AS platform,nickname_key,MIN(nickname) AS nickname,COUNT(DISTINCT session) AS sessions,MAX(checked_at) AS last_checkin FROM live_checkins WHERE session NOT LIKE 'TEST-%' GROUP BY platform,nickname_key";
+   const votes="SELECT v.nickname_key,COUNT(*) AS reactions,SUM(v.reaction='love') AS love,SUM(v.reaction='like') AS likes,SUM(v.reaction='not_for_me') AS not_for_me FROM live_track_votes v JOIN live_tracks t ON t.id=v.track_id WHERE t.session NOT LIKE 'TEST-%' GROUP BY v.nickname_key";
+   const aggregate=await db.prepare("SELECT "+platform+" AS platform,COUNT(DISTINCT nickname_key) AS supporters,COUNT(*) AS checkins,COUNT(DISTINCT session) AS sets FROM live_checkins WHERE session NOT LIKE 'TEST-%' GROUP BY platform").all();
+   let reactionData=true,leaders;
+   try{
+    leaders=await db.prepare("WITH attendance AS ("+attendance+"), votes AS ("+votes+"), ranked AS (SELECT a.platform,a.nickname,a.sessions,a.last_checkin,COALESCE(v.reactions,0) AS reactions,COALESCE(v.love,0) AS love,COALESCE(v.likes,0) AS likes,COALESCE(v.not_for_me,0) AS not_for_me,ROW_NUMBER() OVER(PARTITION BY a.platform ORDER BY a.sessions DESC,COALESCE(v.reactions,0) DESC,a.last_checkin DESC,a.nickname_key) AS rank FROM attendance a LEFT JOIN votes v ON v.nickname_key=a.nickname_key) SELECT * FROM ranked WHERE rank<=50 ORDER BY platform,rank").all();
+   }catch{
+    reactionData=false;
+    leaders=await db.prepare("WITH attendance AS ("+attendance+"), ranked AS (SELECT platform,nickname,sessions,last_checkin,ROW_NUMBER() OVER(PARTITION BY platform ORDER BY sessions DESC,last_checkin DESC,nickname_key) AS rank FROM attendance) SELECT * FROM ranked WHERE rank<=50 ORDER BY platform,rank").all();
+   }
+   return reply(200,{totals:aggregate.results,leaders:leaders.results,reactionData});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){
