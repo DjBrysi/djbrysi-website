@@ -1,8 +1,8 @@
 (()=>{
 'use strict';
 const root=document.getElementById('rekordbox-sync');if(!root||location.hostname!=='v2-2-live-experience.djbrysi-website.pages.dev')return;
-const $=id=>document.getElementById(id),select=$('rb-folder'),start=$('rb-start'),stop=$('rb-stop'),status=$('rb-status'),detected=$('rb-track'),mode=$('reaction-mode');
-let dir=null,active=false,busy=false,last=null,generation=0,chosenMode=null;
+const $=id=>document.getElementById(id),select=$('rb-folder'),start=$('rb-start'),stop=$('rb-stop'),status=$('rb-status'),detected=$('rb-track'),mode=$('reaction-mode'),forget=$('rb-forget');
+let dir=null,granted=false,active=false,busy=false,last=null,generation=0,chosenMode=null;
 let cachedFile=null,cachedTrack=null,observed=null;
 function timestamp(value){
  if(typeof value==='number'||typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value.trim())){
@@ -40,7 +40,33 @@ async function read(){
  cachedFile=key;cachedTrack=track;return track;
 }
 function say(message){status.textContent=message}
-function controls(){select.disabled=active||busy;start.disabled=!dir||active||busy||!mode;stop.disabled=!active}
+function controls(){select.disabled=active||busy;select.textContent=dir?'Change folder':'Choose .nowplaying folder';start.disabled=!dir||active||busy||!mode;start.textContent=dir&&!granted?'Reconnect & start':'Start sync';stop.disabled=!active;forget.disabled=!dir||active||busy;forget.hidden=!dir}
+function storage(action,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('brysi-local-sync',1);
+  open.onupgradeneeded=()=>{if(!open.result.objectStoreNames.contains('settings'))open.result.createObjectStore('settings')};
+  open.onerror=()=>reject(open.error);open.onblocked=()=>reject(Error('Browser storage is busy'));
+  open.onsuccess=()=>{
+   const db=open.result,tx=db.transaction('settings',action==='get'?'readonly':'readwrite'),s=tx.objectStore('settings');
+   const request=action==='get'?s.get('now-playing-directory'):action==='put'?s.put(value,'now-playing-directory'):s.delete('now-playing-directory');
+   tx.oncomplete=()=>{db.close();resolve(request.result)};tx.onabort=()=>{db.close();reject(tx.error||Error('Browser storage unavailable'))};
+  };
+ });
+}
+async function preview(prefix){
+ try{const track=await read();detected.textContent=track.artist+' — '+track.title;say(prefix+' Choose Test or Real mode below, then start sync.')}
+ catch(e){detected.textContent='No readable track yet';say(prefix+' '+(e.name==='NotFoundError'?'Waiting for config.json.':e.message))}
+}
+async function restore(){
+ busy=true;controls();
+ try{
+  const saved=await storage('get');if(saved?.kind!=='directory')return;
+  dir=saved;granted=await dir.queryPermission({mode:'read'})==='granted';
+  if(granted)await preview('Saved Now Playing folder connected.');
+  else say('Saved folder found. Click Reconnect & start to restore browser permission.');
+ }catch{say('Choose your Now Playing folder. Browser storage may be unavailable.')}
+ finally{busy=false;controls()}
+}
 function halt(message){active=false;++generation;controls();if(message)say(message)}
 async function tick(){
  if(!dir||busy||!active)return;
@@ -56,19 +82,40 @@ async function tick(){
   if(!response.ok){if(response.status===409||response.status===400){last=track.played_at;say(data.error+' Waiting for the next track.');return}throw Error(data.error||'Unable to sync track')}
   last=track.played_at;say((chosenMode==='test'?'Test · ':'')+(data.saved?'Now playing synced: ':data.unchanged?'Already playing: ':'Already processed: ')+track.artist+' — '+track.title);
   document.dispatchEvent(new Event('brysi-now-playing-updated'));
- }catch(error){if(token===generation&&active)say(error.name==='NotFoundError'?'Waiting for config.json. Play a track in Rekordbox.':error.message||'Unable to read track file. Retrying…')}
+ }catch(error){if(token===generation&&active&&error.name==='NotAllowedError'){granted=false;halt('Folder access expired. Click Reconnect & start.')}else if(token===generation&&active)say(error.name==='NotFoundError'?'Waiting for config.json. Play a track in Rekordbox.':error.message||'Unable to read track file. Retrying…')}
  finally{busy=false;controls()}
 }
 select.addEventListener('click',async()=>{
- try{dir=await window.showDirectoryPicker({mode:'read'});last=null;cachedFile=cachedTrack=observed=null;try{const track=await read();detected.textContent=track.artist+' — '+track.title;say('Existing Now Playing config found. Choose Test or Real mode below, then start sync.')}catch(e){detected.textContent='No readable track yet';say('Folder selected. '+(e.name==='NotFoundError'?'Waiting for config.json.':e.message))}controls()}
- catch(e){if(e.name!=='AbortError')say('Unable to select folder: '+e.message)}
+ if(active||busy)return;busy=true;controls();
+ try{
+  const chosen=await window.showDirectoryPicker({mode:'read',id:'brysi-now-playing'});
+  await chosen.getFileHandle('config.json');
+  dir=chosen;granted=true;last=null;cachedFile=cachedTrack=observed=null;
+  let saved=true;try{await storage('put',dir)}catch{saved=false}
+  await preview(saved?'Folder saved on this browser.':'Folder selected, but this browser could not remember it.');
+ }catch(e){if(e.name!=='AbortError')say(e.name==='NotFoundError'?'That folder has no config.json. Choose your existing .nowplaying folder.':'Unable to select folder: '+e.message)}
+ finally{busy=false;controls()}
 });
-start.addEventListener('click',()=>{if(!dir||active||busy||!mode)return;chosenMode=mode.value;active=true;last=null;++generation;controls();say('Watching your existing Now Playing config ('+chosenMode+' mode)…');tick()});
+start.addEventListener('click',async()=>{
+ if(!dir||active||busy||!mode)return;busy=true;controls();
+ try{
+  // Permission requests must originate from this button click.
+  if(!granted){granted=await dir.requestPermission({mode:'read'})==='granted';if(!granted){say('Folder permission not granted. Reconnect or choose the folder again.');return}}
+  chosenMode=mode.value;active=true;last=null;++generation;say('Watching your existing Now Playing config ('+chosenMode+' mode)…');
+ }catch(e){granted=false;say('Unable to reconnect folder: '+e.message)}
+ finally{busy=false;controls();if(active)tick()}
+});
+forget.addEventListener('click',async()=>{
+ if(active||busy||!dir)return;busy=true;controls();
+ try{await storage('delete');dir=null;granted=false;last=null;cachedFile=cachedTrack=observed=null;detected.textContent='No track file selected';say('Saved folder forgotten. Choose the folder again when needed.')}
+ catch{say('Could not remove saved folder from browser storage.')}
+ finally{busy=false;controls()}
+});
 stop.addEventListener('click',()=>halt('Automatic sync stopped. Manual Now Playing is available.'));
 mode?.addEventListener('change',()=>{if(active)halt('Paused because the mode changed. Start sync again when ready.')});
 $('reaction-set')?.addEventListener('submit',()=>{if(active)halt('Automatic sync paused for manual track selection.')},true);
 $('reaction-close')?.addEventListener('click',()=>{if(active)halt('Automatic sync paused when voting was closed.')},true);
 window.addEventListener('pagehide',()=>halt());
 if(!window.showDirectoryPicker){select.disabled=true;say('Open this dashboard in desktop Chrome or Edge on your Rekordbox computer to select the local output folder.');return}
-controls();setInterval(tick,2500);
+restore();setInterval(tick,2500);
 })();
