@@ -38,6 +38,7 @@
 <div class="cc-workspace">
 <button type="button" data-cc-open="requests"><strong>Mix requests</strong><small>Review requests, update progress and send notifications</small></button>
 <button type="button" data-cc-open="calendar"><strong>Mix calendar</strong><small>Upcoming private recordings and live sets</small></button>
+<button type="button" data-cc-open="polls"><strong>Club polls</strong><small>Ask your members and review voting results</small></button>
 <button type="button" data-cc-open="content"><strong>Club content</strong><small>Exclusive mixes, early releases and announcements</small></button>
 <button type="button" data-cc-open="members"><strong>Club Brysi</strong><small>Members, invitations and sign-in history</small></button>
 <button type="button" data-cc-open="audio"><strong>Audio Preview Manager</strong><small>Staged storage audit and approved previews</small></button>
@@ -53,7 +54,7 @@
 </div>
 <h3 class="cc-section-title">Upcoming featured events</h3><div id="cc-next"></div>
 <div class="cc-links"><a href="/" target="_blank" rel="noopener">Preview website ↗</a><a href="/members" target="_blank" rel="noopener">Club Brysi preview ↗</a><a href="/pier-archive.html" target="_blank" rel="noopener">Wigan Pier Archive preview ↗</a></div></section>
-<section id="cc-content" hidden><div class="club-editor-heading"><h2>Club Brysi content</h2><a href="/members.html#club-content" target="_blank" rel="noopener">Open member preview ↗</a></div><p><small>Only active members can load published items. Linked audio is hosted externally: a recipient can share the link, so it is not DRM-protected. Drafts and future-dated releases are not sent to members.</small></p><button type="button" id="exclusive-refresh">Refresh content</button><button type="button" id="exclusive-new">New item</button><p id="exclusive-status" role="status"></p><div id="exclusive-list"></div><form id="exclusive-form"><h3 id="exclusive-heading">New Club item</h3><label>Type<select id="exclusive-kind"><option value="exclusive">Members-only mix</option><option value="early">Early access</option><option value="announcement">Announcement</option><option value="live">Upcoming live show</option></select></label><label>Title<input id="exclusive-title" maxlength="120" required></label><label>Description<textarea id="exclusive-description" maxlength="1500"></textarea></label><label>Listening or information link (HTTPS)<input id="exclusive-link" type="url" maxlength="1000"></label><label>Available from (UTC, optional)<input id="exclusive-date" type="date"></label><label style="display:flex;align-items:center;gap:8px"><input id="exclusive-published" type="checkbox" style="width:auto;margin:0"> Publish to active members</label><button type="submit" id="exclusive-save">Save item</button><p id="exclusive-feedback" role="status"></p></form></section><section id="cc-analytics" hidden><h2>Website activity</h2><p><a href="/soundcloud-analytics.html" style="color:#e4b9ff">Open SoundCloud analytics ↗</a></p><p>Last seven days</p><div class="cc-grid" id="cc-trends"></div><h3>Homepage views</h3><div id="cc-chart"></div><small>UTC dates. Counts page loads including refreshes from deployment onwards. No visitor identifiers or cookies are collected by this counter.</small></section>
+<section id="cc-polls" hidden><div class="club-editor-heading"><h2>Club Brysi polls</h2><a href="/members.html#club-polls" target="_blank" rel="noopener">Member preview ↗</a></div><p><small>Create a draft, publish it when ready, then close the vote. Poll questions and options cannot be edited after publication. Members can vote once and see totals after the poll closes; individual votes are not displayed.</small></p><button type="button" id="pa-refresh">Refresh polls</button><button type="button" id="pa-new">New poll</button><p id="pa-status" role="status"></p><div id="pa-list"></div><form id="pa-form"><h3 id="pa-heading">New poll</h3><label>Question<input id="pa-question" required maxlength="200"></label><label>Options (one per line, 2–6)<textarea id="pa-options" required rows="6" maxlength="730"></textarea></label><button type="submit">Save draft</button><p id="pa-feedback" role="status"></p></form></section><section id="cc-content" hidden><div class="club-editor-heading"><h2>Club Brysi content</h2><a href="/members.html#club-content" target="_blank" rel="noopener">Open member preview ↗</a></div><p><small>Only active members can load published items. Linked audio is hosted externally: a recipient can share the link, so it is not DRM-protected. Drafts and future-dated releases are not sent to members.</small></p><button type="button" id="exclusive-refresh">Refresh content</button><button type="button" id="exclusive-new">New item</button><p id="exclusive-status" role="status"></p><div id="exclusive-list"></div><form id="exclusive-form"><h3 id="exclusive-heading">New Club item</h3><label>Type<select id="exclusive-kind"><option value="exclusive">Members-only mix</option><option value="early">Early access</option><option value="announcement">Announcement</option><option value="live">Upcoming live show</option></select></label><label>Title<input id="exclusive-title" maxlength="120" required></label><label>Description<textarea id="exclusive-description" maxlength="1500"></textarea></label><label>Listening or information link (HTTPS)<input id="exclusive-link" type="url" maxlength="1000"></label><label>Available from (UTC, optional)<input id="exclusive-date" type="date"></label><label style="display:flex;align-items:center;gap:8px"><input id="exclusive-published" type="checkbox" style="width:auto;margin:0"> Publish to active members</label><button type="submit" id="exclusive-save">Save item</button><p id="exclusive-feedback" role="status"></p></form></section><section id="cc-analytics" hidden><h2>Website activity</h2><p><a href="/soundcloud-analytics.html" style="color:#e4b9ff">Open SoundCloud analytics ↗</a></p><p>Last seven days</p><div class="cc-grid" id="cc-trends"></div><h3>Homepage views</h3><div id="cc-chart"></div><small>UTC dates. Counts page loads including refreshes from deployment onwards. No visitor identifiers or cookies are collected by this counter.</small></section>
 <section id="cc-edit" hidden><h2 id="cc-heading"></h2><div id="cc-posts"></div>
 <form id="cc-editor">
 <label>Title<input id="cc-title" maxlength="100" required></label>
@@ -302,7 +303,7 @@ function filterRows(){const q=el('ap-search').value.toLowerCase(),f=el('ap-filte
 </script><script>
 (()=>{
 const $=key=>document.getElementById('cc-'+key);
-const panels={home:'Overview',requests:'Mix requests',calendar:'Calendar',members:'Members & invites',content:'Club content',audio:'Audio previews',analytics:'Analytics',event:'Events',notice:'Homepage'};
+const panels={home:'Overview',requests:'Mix requests',calendar:'Calendar',members:'Members & invites',content:'Club content',polls:'Club polls',audio:'Audio previews',analytics:'Analytics',event:'Events',notice:'Homepage'};
 const node=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
 let tab='',posts=[],editing=null,dirty=false,loaded=false,seq=0;
 function edit(post){
@@ -330,13 +331,14 @@ function show(key){
  if(dirty&&!confirm('Discard unsaved edits?'))return;
  dirty=false;tab=key;
  window.history.replaceState(null,'',location.pathname+location.search+'#'+key);
- for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio','content']){
+ for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio','content','polls']){
    $(k).hidden=!(key===k||k==='stats'&&key==='requests'||k==='edit'&&['event','notice'].includes(key));
  }
  for(const b of $('nav').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
  if(key==='members'||key==='audio')$(key).querySelector('details').open=true;
  if(key==='audio')document.getElementById('ap-refresh').click();
  if(key==='content')document.dispatchEvent(new Event('brysi-club-content-open'));
+ if(key==='polls')document.dispatchEvent(new Event('brysi-club-polls-open'));
  if(!$('edit').hidden)drawEditor();
  if(key==='analytics'||key==='home'||!loaded)load();
 }
@@ -409,4 +411,4 @@ for(const g of d.genres){const p=document.createElement('p');p.textContent=g.gen
 }catch(e){$('stage-result').textContent=e.message;}finally{b.disabled=false;}};
 $('stage-export').onclick=()=>{if(!missing)return;const url=URL.createObjectURL(new Blob([JSON.stringify(missing,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='staged-missing-tracks.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 })();
-</script><script src="/club-content-admin.js?v=1" defer></script></html>
+</script><script src="/club-content-admin.js?v=1" defer></script><link rel="stylesheet" href="/club-polls.css?v=1"><script src="/club-polls-admin.js?v=1" defer></script></html>

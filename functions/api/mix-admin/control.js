@@ -93,6 +93,29 @@ export async function onRequest({request,env}){
    }
    return result.meta.changes?reply(200,{id,saved:true}):reply(409,{error:'This content changed. Refresh before saving.'});
   }
+  if(new URL(request.url).searchParams.get('view')==='club-polls'){
+   await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS club_polls(id TEXT PRIMARY KEY,question TEXT NOT NULL,options_json TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('draft','open','closed')),revision INTEGER NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"),db.prepare("CREATE TABLE IF NOT EXISTS club_poll_votes(poll_id TEXT NOT NULL,email TEXT NOT NULL,choice INTEGER NOT NULL,voted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(poll_id,email))")]);
+   if(request.method==='GET'){
+    const [p,v]=await db.batch([db.prepare("SELECT * FROM club_polls ORDER BY updated_at DESC,id LIMIT 100"),db.prepare("SELECT poll_id,choice,COUNT(*) AS n FROM club_poll_votes WHERE poll_id IN (SELECT id FROM club_polls ORDER BY updated_at DESC,id LIMIT 100) GROUP BY poll_id,choice")]);
+    return reply(200,{polls:p.results.map(x=>{const options=JSON.parse(x.options_json),counts=options.map((_,i)=>v.results.find(r=>r.poll_id===x.id&&r.choice===i)?.n||0);return {id:x.id,question:x.question,options,status:x.status,revision:x.revision,updated_at:x.updated_at,counts,total:counts.reduce((a,b)=>a+b,0)}})});
+   }
+   if(request.method!=='POST'||request.headers.get('Origin')!=='https://'+host||request.headers.get('Content-Type')!=='application/json')return reply(403,{error:'Invalid request'});
+   const raw=await request.text();if(raw.length>10000)return reply(413,{error:'Poll too long'});
+   let b;try{b=JSON.parse(raw)}catch{return reply(400,{error:'Invalid poll'})}
+   if(!b||!['save','publish','close'].includes(b.action)||!Number.isSafeInteger(b.revision)||b.revision<0)return reply(400,{error:'Invalid poll action'});
+   let id=b.id,result;
+   if(b.action==='save'){
+    if(typeof b.question!=='string'||!b.question.trim()||b.question.length>200||!Array.isArray(b.options)||b.options.length<2||b.options.length>6||b.options.some(x=>typeof x!=='string'||!x.trim()||x.length>120))return reply(400,{error:'Enter a question and 2–6 non-empty options.'});
+    const options=b.options.map(x=>x.trim()), keys=options.map(x=>x.normalize('NFKC').toLowerCase());
+    if(new Set(keys).size!==options.length)return reply(400,{error:'Options must be different.'});
+    if(b.revision===0){id=crypto.randomUUID();result=await db.prepare("INSERT INTO club_polls(id,question,options_json,status,revision) VALUES(?,?,?,'draft',1)").bind(id,b.question.trim(),JSON.stringify(options)).run();}
+    else{if(typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))return reply(400,{error:'Invalid poll ID'});result=await db.prepare("UPDATE club_polls SET question=?,options_json=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND revision=? AND status='draft'").bind(b.question.trim(),JSON.stringify(options),id,b.revision).run();}
+   }else{
+    if(typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id)||b.revision===0)return reply(400,{error:'Invalid poll ID'});
+    result=await db.prepare("UPDATE club_polls SET status=?,revision=revision+1,updated_at=CURRENT_TIMESTAMP WHERE id=? AND revision=? AND status=?").bind(b.action==='publish'?'open':'closed',id,b.revision,b.action==='publish'?'draft':'open').run();
+   }
+   return result.meta.changes?reply(200,{id,saved:true}):reply(409,{error:'Poll changed or is no longer editable. Refresh the list.'});
+  }
   await db.prepare(`CREATE TABLE IF NOT EXISTS brysi_posts(
    id TEXT PRIMARY KEY,kind TEXT,title TEXT,details TEXT,day TEXT,link TEXT,published INTEGER,revision INTEGER)`).run();
   if(request.method==='GET'){
