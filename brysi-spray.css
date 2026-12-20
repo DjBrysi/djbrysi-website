@@ -128,3 +128,20 @@ body:has(main.brysi-join){background:linear-gradient(#09070c80,#09070ccc),var(--
  text-shadow:0 2px 5px #09070c,0 0 12px #09070c,0 0 22px #09070c;
 }
 body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero{background:none}
+
+/* Active navigation: a small DJ headphones indicator, separate from the original logo. */
+#b3bar #navlinks > a,#b3bar #b3more > summary{position:relative}
+#b3bar #navlinks > a[aria-current="location"]::before,
+#b3bar #b3more.is-active > summary::before{
+ content:"";position:absolute;pointer-events:none;box-sizing:border-box;
+ width:19px;height:14px;left:50%;top:-5px;transform:translateX(-50%);
+ color:#ff924a;border:2px solid currentColor;border-bottom:0;border-radius:11px 11px 2px 2px;
+ background:linear-gradient(currentColor,currentColor) left bottom/4px 7px no-repeat,linear-gradient(currentColor,currentColor) right bottom/4px 7px no-repeat;
+ filter:drop-shadow(0 0 4px #ff790077);
+}
+@media(max-width:950px){
+ #b3bar #navlinks > a[aria-current="location"],
+ #b3bar #b3more.is-active > summary{padding-left:39px}
+ #b3bar #navlinks > a[aria-current="location"]::before,
+ #b3bar #b3more.is-active > summary::before{left:12px;top:50%;transform:translateY(-50%)}
+}
