@@ -1,0 +1,14 @@
+.brysi-club #cn-count{display:inline-flex;align-items:center;justify-content:center;background:#ff963f;color:#1b0e09;border-radius:20px;min-width:19px;height:19px;padding:0 5px;font-size:11px;font-weight:850;margin-left:4px}
+.club-notification-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.club-notification{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:start;background:#18111f;border:1px solid #4e355e;border-radius:9px;padding:14px;margin:8px 0}
+.club-notification.is-unread{background:linear-gradient(130deg,#35204a,#21162d);border-left:3px solid #ff963f}
+.club-notification-icon{font-size:24px;text-align:center;line-height:1.4}
+.club-notification-body{min-width:0;overflow-wrap:anywhere}
+.club-notification-body strong{font-size:16px}
+.club-notification-body p{margin:5px 0;line-height:1.45;color:#e2cfee}
+.club-notification-body small{color:#bea5cf}
+.club-notification-row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.club-notification-tag{color:#ffc28a;font-size:11px;font-weight:700;letter-spacing:.04em}
+.club-notification-row-actions a{font-size:13px;font-weight:700;white-space:nowrap;color:#ffb16f}
+.brysi-club #private .club-notification-row-actions button{font-size:12px;padding:7px 9px}
+@media(max-width:590px){.club-notification{grid-template-columns:27px minmax(0,1fr);gap:9px;padding:11px}.club-notification-row-actions{grid-column:2;justify-content:flex-start}.club-notification-icon{font-size:20px}}

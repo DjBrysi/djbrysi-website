@@ -1,0 +1,59 @@
+/* Club Brysi VIP dashboard — scoped to the existing members page. */
+body:has(main.brysi-club){background:radial-gradient(ellipse at 0% 5%,#3f1a0c50,transparent 36%),radial-gradient(ellipse at 100% 10%,#4b145b65,transparent 45%),#0c0911}
+main.brysi-club{max-width:1160px;padding:clamp(16px,3.5vw,34px);color:#faf6ff}
+.brysi-club .club-header{min-height:64px;padding:0 4px 16px;border-bottom:1px solid #362538}
+.brysi-club .club-header .club-brand{display:inline-flex;align-items:center;flex-shrink:0}
+.brysi-club .club-brand img{width:128px;height:auto;display:block}
+.brysi-club .club-site-link{color:#e8d8f3;text-decoration:none;font-size:13px;font-weight:700}
+.brysi-club .club-site-link:hover{color:#ffae66}
+body:has(main.brysi-club #private[hidden]) main.brysi-club .club-header .club-brand{display:inline-flex}
+body:has(main.brysi-club #private[hidden]) main.brysi-club .club-header .club-site-link{display:none}
+body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero.club-welcome,
+main.brysi-club > .hero.club-welcome{
+ background:linear-gradient(90deg,#0b080bb3 0%,#0b080ce8 22%,#0b080cc4 55%,#0b080c52 100%),url('/brysi-graffiti-v4.png') center/100% 100% no-repeat,#120d19;
+ background-size:100% 100%;border:1px solid #653a80;border-bottom:3px solid #ff852d;border-radius:12px;box-shadow:0 14px 32px #0005;
+ padding:clamp(24px,5vw,52px);margin:20px 0 14px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+}
+body:has(main.brysi-club #private[hidden]) main.brysi-club > .hero.club-welcome{align-items:center;background-size:cover,cover;padding:clamp(20px,5vw,32px);min-height:0}
+.brysi-club #club-title{font-size:clamp(31px,5vw,54px);font-weight:900;line-height:1.08;margin:10px 0 12px;max-width:100%;letter-spacing:-.035em;text-shadow:0 2px 8px #000}
+.brysi-club .club-welcome .eyebrow{color:#ffae66;font-weight:800;letter-spacing:.18em;font-size:12px}
+.brysi-club .club-welcome #status{color:#e9d9ef;font-size:14px;margin:0;line-height:1.5;text-shadow:0 1px 4px #000}
+.brysi-club #private .club-nav{position:sticky;top:0;z-index:4;display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:8px;background:#100c16f5;border:1px solid #493153;border-radius:10px;box-shadow:0 6px 16px #0003}
+.brysi-club #private .club-nav a{display:block;padding:10px 12px;border-radius:6px;white-space:nowrap;color:#e9d8f2;font-size:14px;line-height:1.2}
+.brysi-club #private .club-nav a:hover,.brysi-club #private .club-nav a[aria-current=location]{background:#402052;color:#ffb16f}
+.brysi-club #private .club-nav button{margin-left:auto;border-color:#705184;background:transparent;font-size:13px}
+.brysi-club #private .club-feature{background:radial-gradient(ellipse at 100% 90%,#64238c70,transparent 60%),linear-gradient(120deg,#23162e,#141019);border:1px solid #70478a;border-left:3px solid #ff963f;border-radius:12px;box-shadow:0 8px 22px #0003;padding:clamp(20px,3vw,32px);margin:14px 0}
+.brysi-club #private .club-feature #headline{font-size:clamp(24px,3.4vw,37px);font-weight:850}
+.brysi-club #private .club-feature .cta{background:#833bc8;border:1px solid #b97bee;color:white;box-shadow:0 6px 20px #8b2bcd44;white-space:normal}
+.brysi-club #private .club-feature .cta:hover{background:#9d4bdf}
+.brysi-club #private .club-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.brysi-club #private .club-stats a{text-align:left;min-width:0;padding:clamp(12px,2vw,20px);border-radius:10px;background:linear-gradient(145deg,#241733,#15101e);border:1px solid #604076;border-top:2px solid #ad63df;display:flex;flex-direction:column;gap:8px}
+.brysi-club #private .club-stats a:first-child{border-top-color:#ff963f}
+.brysi-club .club-stats small{color:#e3cfee;font-size:13px;font-weight:600}
+.brysi-club .club-stats b{font-size:clamp(25px,4vw,40px);line-height:1.1;color:#ffb16f}
+.brysi-club .club-stats span{font-size:12px;color:#cbafe0}
+.brysi-club #private .club-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 24px}
+.brysi-club #private .club-tiles .tile{position:relative;padding:20px 20px 42px;background:linear-gradient(135deg,#271839,#15111d);border-color:#64427a;border-radius:10px;min-height:150px;min-width:0}
+.brysi-club #private .club-tiles .tile:first-child{background:linear-gradient(150deg,#42234f,#21152b);border-color:#ff963f}
+.brysi-club #private .club-tiles .tile .tile-kicker{color:#ffb16f;font-size:11px;letter-spacing:.08em;font-weight:800}
+.brysi-club .club-tiles .tile strong{font-size:clamp(18px,2vw,23px);line-height:1.2}
+.brysi-club .club-tiles .tile .tile-arrow{position:absolute;right:18px;bottom:14px;color:#ffb16f;font-size:22px;line-height:1;font-weight:800}
+.brysi-club #private .club-panel,.brysi-club #private #profile{padding:clamp(18px,3vw,26px);border:1px solid #513663;border-top:2px solid #9d5ed1;border-radius:12px;background:linear-gradient(130deg,#1c1327,#120e1b);scroll-margin-top:90px;box-shadow:0 8px 16px #0002}
+.brysi-club #private .club-panel h2{font-size:clamp(22px,3vw,28px);font-weight:850;margin:0 0 12px}
+.brysi-club .club-panel-head{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.brysi-club .club-panel-head a{font-size:14px;white-space:nowrap;color:#ffb16f;font-weight:700}
+.brysi-club #requests article{border-radius:9px;background:#100c17;padding:16px;border-color:#4b315f;scroll-margin-top:100px}
+.brysi-club #requests .club-request-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.brysi-club #requests .club-request-status span{flex:0 0 auto}
+.brysi-club .club-status-pill{display:inline-block;font-size:12px;padding:5px 9px;border-radius:20px;background:#352044;color:#ead9f7;border:1px solid #8053a3;font-weight:700}
+.brysi-club .club-status-pill[data-status=Completed]{background:#183e2b;color:#b8f3c9;border-color:#49a36c}
+.brysi-club .club-status-pill[data-status=Pending],.brysi-club .club-status-pill[data-status=Scheduled]{background:#432818;color:#ffc58f;border-color:#b77234}
+.brysi-club .club-status-pill[data-status=Declined]{background:#421f28;color:#ffc7c7;border-color:#b46a72}
+.brysi-club #profile summary{color:#f0dbff;font-size:18px}
+@media(max-width:720px){.brysi-club #private .club-tiles{grid-template-columns:1fr}.brysi-club #private .club-tiles .tile{min-height:auto;padding-bottom:22px;padding-right:46px}.brysi-club .club-tiles .tile .tile-arrow{bottom:20px}.brysi-club #private .club-nav{position:static}.brysi-club #private .club-panel,.brysi-club #private #profile,.brysi-club #requests article{scroll-margin-top:15px}}
+@media(max-width:430px){.brysi-club #private .club-stats{gap:6px}.brysi-club #private .club-stats a{padding:10px 8px}.brysi-club .club-stats small{font-size:12px}.brysi-club .club-stats span{display:none}.brysi-club #private .club-nav a{padding:10px 8px;font-size:13px}.brysi-club #private .club-nav button{margin-left:0}.brysi-club .club-brand img{width:105px}}
+
+/* The shortcut is added only after an authenticated owner profile response. */
+.brysi-club .club-admin-shortcut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;margin-top:18px;background:#ff924a;color:#160d08;border:1px solid #ffbc86;border-radius:8px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 5px 18px #ff842333}
+.brysi-club .club-admin-shortcut:hover,.brysi-club .club-admin-shortcut:focus-visible{background:#ffae70;color:#160d08;outline:2px solid #fff;outline-offset:3px}
+@media(max-width:430px){.brysi-club .club-admin-shortcut{width:100%}}
