@@ -3,8 +3,8 @@ This branch is based on main. It deliberately excludes Club Brysi, Mix Admin, Wi
 
 ## Preview
 - Cloudflare Pages must build branch release-live-experience. Expected hostname: https://release-live-experience.djbrysi-website.pages.dev.
-- Configure preview environment: BRYSI_LIVE_PREVIEW_ENABLED=1, DB pointing to an isolated preview D1 database, and BRYSI_LIVE_RATE_SECRET (random secret of at least 32 characters). Never commit the value.
-- Allow the exact release preview hostname in the owner-only preview Access application for /live-listeners (and .html), /api/live-checkin and /api/live-reactions. Public /api/live-viewer must not be behind Access. Verify the preview audience matches the existing server-side preview JWT verifier.
+- Configure preview environment: BRYSI_LIVE_PREVIEW_ENABLED=1, DB pointing to an isolated preview D1 database, BRYSI_LIVE_PREVIEW_AUDIENCE (the owner-only Access app AUD for this branch), and BRYSI_LIVE_RATE_SECRET (random secret of at least 32 characters). Never commit the value.
+- Allow the exact release preview hostname in the owner-only preview Access application for /live-listeners (and .html), /api/live-checkin and /api/live-reactions. Public /api/live-viewer must not be behind Access. The branch currently redirects to the project-wide Cloudflare Pages Access login. Keep existing preview protection in place until a scoped test-access configuration is agreed; configure BRYSI_LIVE_PREVIEW_AUDIENCE for the application covering the dashboard. The production public endpoint must stay outside Access.
 - Test mode is forced server-side on the public release preview. Use private dashboard Test mode to set a test track. Test two independent browsers, duplicate nickname rejection, each reaction, changing a reaction, closed tracks, owner-only data and mobile layout.
 - Test records never count toward the real attendance totals.
 

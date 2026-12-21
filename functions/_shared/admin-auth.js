@@ -1,4 +1,4 @@
-import {deployment} from './deployment.js';
+import {deployment,RELEASE_PREVIEW_ORIGIN} from './deployment.js';
 const issuer="https://djbrysi-website-pages.cloudflareaccess.com";
 const previewAudience="7d9980056836d29edc3a8ab9dcea9cc386e668567b3e9074befa96510f27ba06";
 export const OWNER_EMAIL="brysi84@gmail.com";
@@ -8,7 +8,7 @@ const json=s=>JSON.parse(new TextDecoder().decode(decode(s)));
 export async function authorized(request,env){
  try{
  const mode=deployment(request,env);if(!mode)return false;
- const audience=mode==='preview'?previewAudience:env?.BRYSI_ACCESS_AUDIENCE;
+ const audience=mode==='preview'?(new URL(request.url).origin===RELEASE_PREVIEW_ORIGIN?env?.BRYSI_LIVE_PREVIEW_AUDIENCE:previewAudience):env?.BRYSI_ACCESS_AUDIENCE;
  // Production must use a separately configured Access application, never the preview token audience.
  if(typeof audience!=='string'||!/^[a-f0-9]{64}$/.test(audience)||(mode==='production'&&audience===previewAudience))return false;
  const token=request.headers.get('Cf-Access-Jwt-Assertion');
