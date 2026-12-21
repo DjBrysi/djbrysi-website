@@ -19,12 +19,12 @@ async function throttle(db,env,req){
 }
 export async function onRequest({request,env}){
  const url=new URL(request.url),mode=deployment(request,env);
- if(!mode||(mode==='preview'&&url.origin!==RELEASE_PREVIEW_ORIGIN)||!env.DB||typeof env.BRYSI_LIVE_RATE_SECRET!=='string'||env.BRYSI_LIVE_RATE_SECRET.length<32)return reply(404,{error:'Not available'});
+ if(!mode||(mode==='preview'&&url.origin!==RELEASE_PREVIEW_ORIGIN)||!env.LIVE_DB||typeof env.BRYSI_LIVE_RATE_SECRET!=='string'||env.BRYSI_LIVE_RATE_SECRET.length<32)return reply(404,{error:'Not available'});
  const test=mode==='preview';
  try{
   if(request.method!=='GET'&&request.method!=='POST')return reply(405,{error:'Method not allowed'});
   if(request.method==='POST'&&(request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0]!=='application/json'))return reply(403,{error:'Not allowed'});
-  const db=env.DB;await setup(db);
+  const db=env.LIVE_DB;await setup(db);
   await db.batch([
    db.prepare('CREATE TABLE IF NOT EXISTS live_viewer_sessions(session TEXT NOT NULL, token_hash TEXT NOT NULL, nickname_key TEXT NOT NULL, PRIMARY KEY(session,token_hash), UNIQUE(session,nickname_key))'),
    db.prepare('CREATE TABLE IF NOT EXISTS live_viewer_rate(bucket TEXT PRIMARY KEY,minute INTEGER NOT NULL,hits INTEGER NOT NULL)'),

@@ -18,10 +18,10 @@ export async function setup(db){
 }
 const historySQL="SELECT t.id,t.artist,t.title,t.started_at,t.closed,SUM(CASE WHEN v.reaction='love' THEN 1 ELSE 0 END) AS love,SUM(CASE WHEN v.reaction='like' THEN 1 ELSE 0 END) AS likes,SUM(CASE WHEN v.reaction='not_for_me' THEN 1 ELSE 0 END) AS not_for_me FROM live_tracks t LEFT JOIN live_track_votes v ON v.track_id=t.id WHERE t.session=? GROUP BY t.id ORDER BY t.started_at DESC,t.rowid DESC LIMIT 20";
 export async function onRequest({request,env}){
- const url=new URL(request.url);if(!allowedOrigin(request,env))return reply(404,{error:'Not found'});
+ const url=new URL(request.url);if(!allowedOrigin(request,env)||!env.LIVE_DB)return reply(404,{error:'Not found'});
  if(!await authorized(request,env).catch(()=>false))return reply(403,{error:'Preview authentication required'});
  try{
- const db=env.DB;await setup(db);
+ const db=env.LIVE_DB;await setup(db);
  if(request.method==='GET'){
   const test=url.searchParams.get('test')==='1';
   const session=await sessionFor(env,test);

@@ -6,11 +6,11 @@ export {authorized};
 import {onRequestGet as twitch} from './twitch-status.js';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function onRequest({request,env}){
- if(!allowedOrigin(request,env))return reply(404,{error:'Not found'});
+ if(!allowedOrigin(request,env)||!env.LIVE_DB)return reply(404,{error:'Not found'});
  try{
  const admin=await authorized(request,env).catch(()=>false);
  if(!admin)return reply(403,{error:'Preview authentication required'});
- const db=env.DB;
+ const db=env.LIVE_DB;
  await db.prepare('CREATE TABLE IF NOT EXISTS live_checkins (session TEXT NOT NULL, nickname TEXT NOT NULL, nickname_key TEXT NOT NULL, checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(session,nickname_key))').run();
  if(request.method==='GET'){
  const [recent,totals,sessions,supporters]=await db.batch([
