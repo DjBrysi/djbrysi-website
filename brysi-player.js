@@ -14,7 +14,7 @@ $('bp-art-open').onclick=()=>{if(index<0)return;if(typeof coverDialog.showModal=
 $('bp-cover-close').onclick=()=>coverDialog.close();coverDialog.addEventListener('click',e=>{if(e.target===coverDialog){const b=coverDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)coverDialog.close();}});
 function mini(){const open=active&&!visible;if(open&&!panel.classList.contains('bp-mini'))shell.style.minHeight=panel.offsetHeight+'px';panel.classList.toggle('bp-mini',open);document.body.classList.toggle('bp-mini-active',open);$('bp-close').hidden=!open;if(!open)shell.style.minHeight='';}
 if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;mini()},{rootMargin:'-100px 0px 0px 0px',threshold:0}).observe(shell);
-function select(i,playNow=false,start=0){if(i<0||i>=rows.length)return;pendingSeek=null;index=i;const row=rows[i];$('bp-select').value=String(i);backShowing=false;displayCover();$('bp-prev').disabled=i===0;$('bp-next').disabled=i===rows.length-1;audio.src=api+'?id='+encodeURIComponent(row.id);renderTracks(row.tracks);if(start>0)seekTo(start);$('bp-status').textContent=row.title+' · '+row.genre;if(playNow)audio.play().catch(()=>{$('bp-status').textContent='Press play to listen.';});}
+function select(i,playNow=false,start=0){if(i<0||i>=rows.length)return;pendingSeek=null;index=i;const row=rows[i];$('bp-select').value=String(i);backShowing=false;displayCover();$('bp-prev').disabled=i===0;$('bp-next').disabled=i===rows.length-1;audio.src=api+'?id='+encodeURIComponent(row.id);renderTracks(row.tracks);loadOverview(row);if(start>0)seekTo(start);$('bp-status').textContent=row.title+' · '+row.genre;if(playNow)audio.play().catch(()=>{$('bp-status').textContent='Press play to listen.';});}
 function seekTo(start){
  if(!Number.isFinite(start)||start<0)return false;
  if(audio.readyState>=1&&Number.isFinite(audio.duration)){pendingSeek=null;if(start>=audio.duration){$('bp-status').textContent='Track timestamp is outside this recording.';return false;}audio.currentTime=start;return true;}
@@ -42,16 +42,43 @@ function syncTrack(){
  if(i>=0){$('bp-now-title').textContent=trackRows[i].title;$('bp-now-artist').textContent=trackRows[i].artist;}
 }
 $('bp-prev-track').onclick=()=>goTrack(trackIndex-1);$('bp-next-track').onclick=()=>goTrack(trackIndex+1);
-function sync(){syncTrack();const valid=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!valid;seek.max=valid?audio.duration:100;seek.value=valid?audio.currentTime:0;$('bp-elapsed').textContent=time(audio.currentTime);$('bp-duration').textContent=time(audio.duration);playButton.textContent=audio.paused?'▶ PLAY':'Ⅱ PAUSE';playButton.setAttribute('aria-label',audio.paused?'Play recording':'Pause recording');}
+function sync(){syncTrack();paintOverview();const valid=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!valid;seek.max=valid?audio.duration:100;seek.value=valid?audio.currentTime:0;$('bp-elapsed').textContent=time(audio.currentTime);$('bp-duration').textContent=time(audio.duration);playButton.textContent=audio.paused?'▶ PLAY':'Ⅱ PAUSE';playButton.setAttribute('aria-label',audio.paused?'Play recording':'Pause recording');}
 for(const event of ['loadedmetadata','durationchange','timeupdate','seeked','play','pause','ended','emptied'])audio.addEventListener(event,sync);
 window.addEventListener('brysi:play-track',e=>{const {id,trackIndex:requested}=e.detail||{};const i=rows.findIndex(r=>r.id===id);if(i>=0&&rows[i].kind==='track'){select(i,true);shell.scrollIntoView({block:'start'});window.history.replaceState(null,'','#brysi-player');return;}if(i<0||!Number.isInteger(requested)||requested<0||!Array.isArray(rows[i].tracks)||requested>=rows[i].tracks.length)return;const start=rows[i].tracks[requested].start;const target=Number.isFinite(start)&&start>=0?start:0;if(i!==index)select(i,true,target);else if(seekTo(target))audio.play().catch(()=>{$('bp-status').textContent='Press play to listen.';});shell.scrollIntoView({block:'start'});window.history.replaceState(null,'','#brysi-player');});
 playButton.onclick=()=>{if(audio.paused)audio.play().catch(()=>{$('bp-status').textContent='Unable to start playback. Please try again.';});else audio.pause();};
 seek.oninput=()=>{if(!seek.disabled)audio.currentTime=Number(seek.value);};
 function jump(delta){if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,audio.currentTime+delta));}
 $('bp-back').onclick=()=>jump(-15);$('bp-forward').onclick=()=>jump(15);volume.oninput=()=>{audio.volume=Number(volume.value);};
-function waveform(){const canvas=$('bp-wave'),g=canvas.getContext('2d');if(!g||!analyser||audio.paused||reduced)return;analyser.getByteTimeDomainData(buffer);g.clearRect(0,0,canvas.width,canvas.height);let gradient=g.createLinearGradient(0,0,canvas.width,0);gradient.addColorStop(0,'#ff8a35');gradient.addColorStop(1,'#c84aff');g.strokeStyle=gradient;g.lineWidth=3;g.beginPath();for(let i=0;i<buffer.length;i++){const x=i*canvas.width/(buffer.length-1),y=buffer[i]/255*canvas.height;if(i===0)g.moveTo(x,y);else g.lineTo(x,y);}g.stroke();frame=requestAnimationFrame(waveform);}
+// Compact full-mix waveform generated by the upload centre. No listener-side MP3 download.
+let overview=null,waveRequest=0;
+const waveCanvas=$('bp-wave');
+function clearOverview(){overview=null;waveCanvas.classList.remove('bp-overview-ready');waveCanvas.setAttribute('aria-label','Live audio waveform');waveCanvas.removeAttribute('title');waveCanvas.getContext('2d')?.clearRect(0,0,waveCanvas.width,waveCanvas.height);}
+function decodeWave(w){
+ if(w?.version!==1||!Number.isInteger(w.bins)||w.bins<1||w.bins>4096||!Number.isFinite(w.duration)||w.duration<=0)return null;
+ const arrays=['peak','low','high'].map(k=>Uint8Array.from(atob(w[k]),c=>c.charCodeAt(0)));if(arrays.some(a=>a.length!==w.bins))return null;
+ return {duration:w.duration,bins:w.bins,peak:arrays[0],low:arrays[1],high:arrays[2]};
+}
+async function loadOverview(row){
+ const token=++waveRequest;clearOverview();try{const r=await fetch(api+'?id='+encodeURIComponent(row.id)+'&waveform=1',{cache:'no-store'});if(!r.ok)return;const d=decodeWave(await r.json());if(!d||token!==waveRequest||rows[index]?.id!==row.id)return;overview=d;stopWave();waveCanvas.classList.add('bp-overview-ready');waveCanvas.setAttribute('aria-label','Full recording waveform. Select a point to seek, or use the seek slider.');waveCanvas.title='Click or tap to seek';paintOverview();}catch{}
+}
+function paintOverview(){
+ if(!overview||!waveCanvas.clientWidth)return;const g=waveCanvas.getContext('2d');if(!g)return;
+ const ratio=Math.min(devicePixelRatio||1,2),w=Math.round(waveCanvas.clientWidth*ratio),h=Math.round(waveCanvas.clientHeight*ratio);if(w<1||h<1)return;
+ if(waveCanvas.width!==w||waveCanvas.height!==h){waveCanvas.width=w;waveCanvas.height=h;}
+ const length=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:overview.duration,fraction=Math.max(0,Math.min(1,audio.currentTime/length||0)),played=fraction*w;
+ g.clearRect(0,0,w,h);g.fillStyle='#100919';g.fillRect(0,0,w,h);
+ const step=Math.max(1,Math.round(ratio*2));
+ for(let x=0;x<w;x+=step){const from=Math.floor(x/w*overview.bins),to=Math.min(overview.bins,Math.max(from+1,Math.ceil((x+step)/w*overview.bins)));let peak=0,low=0,high=0;
+ for(let i=from;i<to;i++){peak=Math.max(peak,overview.peak[i]);low=Math.max(low,overview.low[i]);high=Math.max(high,overview.high[i]);}
+ const height=Math.max(1,peak/255*(h-8*ratio));g.globalAlpha=x<=played?1:.48;g.fillStyle=low>high*1.15?'#ff912f':high>low*1.15?'#c354ff':'#d686ed';g.fillRect(x,(h-height)/2,Math.max(1,step-.5*ratio),height);}
+ g.globalAlpha=1;g.fillStyle='#e8f8f4';for(const t of trackRows){if(Number.isFinite(t.start)&&t.start>=0&&t.start<length){const x=t.start/length*w;g.fillRect(x,0,ratio,Math.min(h,5*ratio));}}
+ g.fillStyle='#fff';g.fillRect(Math.min(w-2*ratio,played),0,2*ratio,h);
+}
+waveCanvas.addEventListener('click',e=>{if(!overview)return;const rect=waveCanvas.getBoundingClientRect(),duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:overview.duration;if(rect.width&&duration>0){seekTo(Math.min(Math.max(0,duration-.05),Math.max(0,(e.clientX-rect.left)/rect.width*duration)));paintOverview();}});
+if('ResizeObserver' in window)new ResizeObserver(paintOverview).observe(waveCanvas);
+function waveform(){const canvas=$('bp-wave'),g=canvas.getContext('2d');if(!g||!analyser||audio.paused||reduced||overview)return;analyser.getByteTimeDomainData(buffer);g.clearRect(0,0,canvas.width,canvas.height);let gradient=g.createLinearGradient(0,0,canvas.width,0);gradient.addColorStop(0,'#ff8a35');gradient.addColorStop(1,'#c84aff');g.strokeStyle=gradient;g.lineWidth=3;g.beginPath();for(let i=0;i<buffer.length;i++){const x=i*canvas.width/(buffer.length-1),y=buffer[i]/255*canvas.height;if(i===0)g.moveTo(x,y);else g.lineTo(x,y);}g.stroke();frame=requestAnimationFrame(waveform);}
 function stopWave(){cancelAnimationFrame(frame);}
-audio.addEventListener('play',()=>{active=true;mini();if(reduced)return;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;ctx=new C();}ctx.resume().then(()=>{if(!analyser){analyser=ctx.createAnalyser();analyser.fftSize=1024;buffer=new Uint8Array(analyser.fftSize);const src=ctx.createMediaElementSource(audio);src.connect(analyser);analyser.connect(ctx.destination);}stopWave();waveform();}).catch(()=>{});}catch{}});
+audio.addEventListener('play',()=>{active=true;mini();if(overview){if(ctx)ctx.resume().catch(()=>{});paintOverview();return;}if(reduced)return;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;ctx=new C();}ctx.resume().then(()=>{if(!analyser){analyser=ctx.createAnalyser();analyser.fftSize=1024;buffer=new Uint8Array(analyser.fftSize);const src=ctx.createMediaElementSource(audio);src.connect(analyser);analyser.connect(ctx.destination);}stopWave();waveform();}).catch(()=>{});}catch{}});
 audio.addEventListener('pause',stopWave);audio.addEventListener('ended',()=>{if(index+1<rows.length)select(index+1,true);else{active=false;mini();}});audio.addEventListener('error',()=>{$('bp-status').textContent='Recording unavailable. Please try another mix or SoundCloud.';});
 $('bp-select').onchange=()=>select(Number($('bp-select').value),active);$('bp-prev').onclick=()=>select(index-1,true);$('bp-next').onclick=()=>select(index+1,true);$('bp-close').onclick=()=>{audio.pause();active=false;mini();};
 const hostedLinks={'pier-mixes-1-free-download':'65fbe2db-65d4-46a8-9d12-3f7b79afcde8','put-me-in-a-trance-favourites':'17ddd2ce-5ade-4a79-a547-c39b4f6b8fd8'};
