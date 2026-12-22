@@ -2,11 +2,30 @@
 const art={logo:'/brysi-logo.png','pier-1':'/brysi-pier-mixes-1-front.jpg',favourites:'/favourites.png'},api='/api/brysi-player';let rows=[],index=-1,active=false,visible=true,ctx,analyser,frame,buffer;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mini(){const open=active&&!visible;if(open&&!panel.classList.contains('bp-mini'))shell.style.minHeight=panel.offsetHeight+'px';panel.classList.toggle('bp-mini',open);document.body.classList.toggle('bp-mini-active',open);$('bp-close').hidden=!open;if(!open)shell.style.minHeight='';}
 if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;mini()},{rootMargin:'-100px 0px 0px 0px',threshold:0}).observe(shell);
-function select(i,playNow=false){if(i<0||i>=rows.length)return;index=i;const row=rows[i];$('bp-select').value=String(i);$('bp-art').src=art[row.artwork]||art.logo;$('bp-prev').disabled=i===0;$('bp-next').disabled=i===rows.length-1;audio.src=api+'?id='+encodeURIComponent(row.id);$('bp-status').textContent=row.title+' · '+row.genre;if(playNow)audio.play().catch(()=>{$('bp-status').textContent='Press play to listen.';});}
+function select(i,playNow=false){if(i<0||i>=rows.length)return;index=i;const row=rows[i];$('bp-select').value=String(i);$('bp-art').src=art[row.artwork]||art.logo;$('bp-prev').disabled=i===0;$('bp-next').disabled=i===rows.length-1;audio.src=api+'?id='+encodeURIComponent(row.id);renderTracks(row.tracks);$('bp-status').textContent=row.title+' · '+row.genre;if(playNow)audio.play().catch(()=>{$('bp-status').textContent='Press play to listen.';});}
 const seek=$('bp-seek'),playButton=$('bp-play'),volume=$('bp-volume');
 const time=t=>{if(!Number.isFinite(t)||t<0)return '0:00';const s=Math.floor(t),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+String(m).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0');};
-function sync(){const valid=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!valid;seek.max=valid?audio.duration:100;seek.value=valid?audio.currentTime:0;$('bp-elapsed').textContent=time(audio.currentTime);$('bp-duration').textContent=time(audio.duration);playButton.textContent=audio.paused?'▶ PLAY':'Ⅱ PAUSE';playButton.setAttribute('aria-label',audio.paused?'Play mix':'Pause mix');}
-for(const event of ['loadedmetadata','durationchange','timeupdate','play','pause','ended','emptied'])audio.addEventListener(event,sync);
+let trackRows=[],trackButtons=[],trackIndex=-2;
+const completeTimes=tracks=>tracks.length>0&&tracks.every((t,i)=>Number.isFinite(t.start)&&t.start>=0&&(i===0||t.start>tracks[i-1].start));
+function renderTracks(tracks){
+ trackRows=Array.isArray(tracks)?tracks:[];trackIndex=-2;trackButtons=[];const timed=completeTimes(trackRows);
+ $('bp-tracklist').hidden=!trackRows.length;$('bp-track-count').textContent=trackRows.length+' tracks';
+ $('bp-track-note').textContent=timed?'Select any track to jump to its start.':'Track names from the sleeve. Start times have not been confirmed yet.';
+ $('bp-track-rows').replaceChildren();$('bp-now').hidden=true;$('bp-prev-track').hidden=$('bp-next-track').hidden=!timed;
+ trackRows.forEach((t,i)=>{const li=document.createElement('li'),button=document.createElement('button'),num=document.createElement('span'),name=document.createElement('span'),artist=document.createElement('small'),stamp=document.createElement('span');num.className='bp-track-num';num.textContent=String(i+1).padStart(2,'0');name.className='bp-track-title';name.textContent=t.title;artist.textContent=t.artist;name.append(artist);stamp.className='bp-track-time';stamp.textContent=Number.isFinite(t.start)?time(t.start):'—';button.type='button';button.disabled=!timed;button.append(num,name,stamp);button.onclick=()=>goTrack(i);li.append(button);$('bp-track-rows').append(li);trackButtons.push(button);});syncTrack();
+}
+function goTrack(i){if(!completeTimes(trackRows)||!Number.isFinite(audio.duration)||!trackRows[i]||trackRows[i].start>=audio.duration)return;audio.currentTime=trackRows[i].start;syncTrack();}
+function syncTrack(){
+ const timed=completeTimes(trackRows)&&Number.isFinite(audio.duration)&&trackRows.every(t=>t.start<audio.duration);
+ const i=timed?trackRows.findLastIndex(t=>t.start<=audio.currentTime):-1;
+ $('bp-prev-track').disabled=!timed||i<=0;$('bp-next-track').disabled=!timed||i>=trackRows.length-1;
+ trackButtons.forEach((b,n)=>{b.disabled=!timed;if(n===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+ if(i===trackIndex)return;trackIndex=i;$('bp-now').hidden=i<0;
+ if(i>=0){$('bp-now-title').textContent=trackRows[i].title;$('bp-now-artist').textContent=trackRows[i].artist;}
+}
+$('bp-prev-track').onclick=()=>goTrack(trackIndex-1);$('bp-next-track').onclick=()=>goTrack(trackIndex+1);
+function sync(){syncTrack();const valid=Number.isFinite(audio.duration)&&audio.duration>0;seek.disabled=!valid;seek.max=valid?audio.duration:100;seek.value=valid?audio.currentTime:0;$('bp-elapsed').textContent=time(audio.currentTime);$('bp-duration').textContent=time(audio.duration);playButton.textContent=audio.paused?'▶ PLAY':'Ⅱ PAUSE';playButton.setAttribute('aria-label',audio.paused?'Play mix':'Pause mix');}
+for(const event of ['loadedmetadata','durationchange','timeupdate','seeked','play','pause','ended','emptied'])audio.addEventListener(event,sync);
 playButton.onclick=()=>{if(audio.paused)audio.play().catch(()=>{$('bp-status').textContent='Unable to start playback. Please try again.';});else audio.pause();};
 seek.oninput=()=>{if(!seek.disabled)audio.currentTime=Number(seek.value);};
 function jump(delta){if(Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,audio.currentTime+delta));}
