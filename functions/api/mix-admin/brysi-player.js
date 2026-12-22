@@ -47,7 +47,8 @@ export async function onRequest({request,env}){
   try{await env.CLUB_DB.prepare('INSERT INTO brysi_mixes(id,title,genre,artwork,bytes) VALUES(?,?,?,?,?)').bind(newId,m.title,m.genre,m.artwork,size).run();}catch(e){await env.PIER_CD_AUDIO.delete(k);throw e;}
   return json({id:newId,approved:false},201);
  }
- const raw=await request.text();if(raw.length>80000)return json({error:'Request too large'},413);let d;try{d=JSON.parse(raw);}catch{return json({error:'Invalid JSON'},400);}
+ const raw=await request.text();if(raw.length>450000)return json({error:'Request too large'},413);let d;try{d=JSON.parse(raw);}catch{return json({error:'Invalid JSON'},400);}
+ if(raw.length>80000&&d?.action!=='waveform')return json({error:'Request too large'},413);
  if(raw.length>8000&&!['tracklist','waveform'].includes(d?.action))return json({error:'Request too large'},413);
  if(!validId(d?.id))return json({error:'Invalid ID'},400);
  if(d.action==='complete'||d.action==='abort'){
