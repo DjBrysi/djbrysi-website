@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,artworkKey,imageType,getArtwork,artworks} from '../../_shared/brysi-player.js';
+import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,artworkKey,imageType,getArtwork,artworks,genres} from '../../_shared/brysi-player.js';
 import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
@@ -70,8 +70,12 @@ export async function onRequest({request,env}){
  if(d.action==='details'){
   if(!['mix','track'].includes(d.kind))return json({error:'Invalid recording type'},400);
   if(d.artwork!=null&&!artworks.includes(d.artwork))return json({error:'Invalid artwork'},400);
+  if(d.title!==undefined&&(typeof d.title!=='string'||!d.title.trim()||d.title.trim().length>140))return json({error:'Enter a title up to 140 characters'},400);
+  if(d.genre!==undefined&&!genres.includes(d.genre))return json({error:'Invalid genre'},400);
   const statements=[env.CLUB_DB.prepare('INSERT INTO brysi_recording_types(id,kind) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind').bind(row.id,d.kind)];
   if(d.artwork!=null)statements.push(env.CLUB_DB.prepare('UPDATE brysi_mixes SET artwork=? WHERE id=?').bind(d.artwork,row.id));
+  if(d.title!==undefined)statements.push(env.CLUB_DB.prepare('UPDATE brysi_mixes SET title=? WHERE id=?').bind(d.title.trim(),row.id));
+  if(d.genre!==undefined)statements.push(env.CLUB_DB.prepare('UPDATE brysi_mixes SET genre=? WHERE id=?').bind(d.genre,row.id));
   await env.CLUB_DB.batch(statements);return json({saved:true});
  }
  if(d.action==='tracklist'){const tracks=validateTracks(d.tracks);if(!tracks)return json({error:'Check names and ensure start times increase in track order'},400);await setupTracklists(env);await env.CLUB_DB.prepare('INSERT INTO brysi_mix_tracklists(id,tracks) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET tracks=excluded.tracks').bind(row.id,JSON.stringify(tracks)).run();return json({saved:true,tracks});}
