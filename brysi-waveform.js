@@ -18,7 +18,7 @@ function analyse(id,input,notify){
 const element=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e;};
 const format=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60;return (h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(t%60).padStart(2,'0');};
 // Learn a bounded timing correction from confirmed timestamps, not from suggestions.
-const lessonsKey='brysi-waveform-lessons-v1',syncedKey='brysi-public-waveform-v1:';
+const lessonsKey='brysi-waveform-lessons-v1',syncedKey='brysi-public-waveform-v2:';
 function lessons(){try{const data=JSON.parse(localStorage.getItem(lessonsKey)||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{};}catch{return {};}}
 function median(xs){if(!xs.length)return 0;const v=[...xs].sort((a,b)=>a-b),m=Math.floor(v.length/2);return v.length%2?v[m]:(v[m-1]+v[m])/2;}
 function learn(row,result,tracks,scale){
@@ -36,10 +36,11 @@ function calibration(row){
  return {count:xs.length,offset:consistent?Math.max(-12,Math.min(12,Math.round(m))):0,consistent};
 }
 function publicWaveform(result){
- const n=Math.min(4096,result.peaks.length),p=new Uint8Array(n),l=new Uint8Array(n),h=new Uint8Array(n);
- for(let i=0;i<n;i++){const from=Math.floor(i*result.peaks.length/n),to=Math.max(from+1,Math.floor((i+1)*result.peaks.length/n));for(let j=from;j<to;j++){p[i]=Math.max(p[i],result.peaks[j]);l[i]=Math.max(l[i],result.low[j]);h[i]=Math.max(h[i],result.high[j]);}}
- const encode=a=>btoa(String.fromCharCode(...a));
- return {version:1,duration:result.duration,bins:n,peak:encode(p),low:encode(l),high:encode(h)};
+ // 5 samples/second, capped to keep long recordings lightweight. Averaging preserves variation.
+ const n=Math.max(1,Math.min(100000,Math.ceil(result.duration*5),result.peaks.length)),p=new Uint8Array(n),l=new Uint8Array(n),h=new Uint8Array(n);
+ for(let i=0;i<n;i++){const from=Math.floor(i*result.peaks.length/n),to=Math.max(from+1,Math.floor((i+1)*result.peaks.length/n));let ps=0,ls=0,hs=0;for(let j=from;j<to;j++){ps+=result.peaks[j];ls+=result.low[j];hs+=result.high[j];}const count=to-from;p[i]=Math.round(ps/count);l[i]=Math.round(ls/count);h[i]=Math.round(hs/count);}
+ const encode=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s);};
+ return {version:2,duration:result.duration,bins:n,peak:encode(p),low:encode(l),high:encode(h)};
 }
 async function syncPublic(row,result,force=false){
  if(!force){try{if(localStorage.getItem(syncedKey+row.id)==='yes')return;}catch{}}
