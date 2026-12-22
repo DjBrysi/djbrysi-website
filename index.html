@@ -111,12 +111,29 @@ img[width][height]{height:auto}
 @media(min-width:951px){#b3bar{grid-template-columns:1fr auto auto;min-height:132px;gap:6px 16px;padding-top:12px}#b3bar #navlinks{background:#100b19dc;border-radius:6px;padding:6px 8px}#b3bar .b3socials{margin-left:0}html{scroll-padding-top:155px}}
 @media(max-width:950px){#b3bar{height:auto;min-height:100px;display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;padding:6px 4%}#b3bar .brand{grid-column:1;grid-row:1}#b3bar .b3socials{grid-column:2;grid-row:1}#b3bar .menu{grid-column:3;grid-row:1}#b3bar .b3club-top{grid-column:1/-1;grid-row:2;justify-self:end;padding:6px 12px}#b3bar #navlinks.open{top:100%;max-height:calc(100dvh - 110px)}html{scroll-padding-top:115px}}
 </style><style id="header-central-paint">
-#b3bar{background-image:linear-gradient(90deg,#09070c22,#09070c33 45%,#09070c22),var(--graffiti-v4);background-size:100% 100%,100% auto}
+/* Independent paint crops, so the opaque black centre of one image cannot hide the other. */
+#b3bar{position:sticky;isolation:isolate;background-image:linear-gradient(95deg,#ff60001c 0%,#ff6b0033 38%,#a200e530 64%,#a200e515 100%),var(--graffiti-v4);background-size:100% 100%,100% auto}
+#b3bar::before,#b3bar::after{content:"";position:absolute;z-index:-1;pointer-events:none;background-image:var(--graffiti-v4);background-repeat:no-repeat;top:0;bottom:0}
+#b3bar::before{left:10%;right:44%;background-size:300% auto;background-position:left 83%;mask-image:linear-gradient(90deg,transparent,#000 21%,#000 74%,transparent)}
+#b3bar::after{left:44%;right:10%;background-size:300% auto;background-position:right 35%;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 80%,transparent)}
+#b3bar .brand,#b3bar .b3club-top,#b3bar .b3socials,#b3bar .menu{position:relative;z-index:1}
+#b3bar #navlinks{z-index:2}
 @media(min-width:951px){
-#b3bar{position:sticky;isolation:isolate}
-#b3bar::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:48px;left:13%;right:13%;background-image:var(--graffiti-v4),var(--graffiti-v4);background-size:190% auto,190% auto;background-position:left 60%,right 40%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);opacity:.88}
-#b3bar .brand,#b3bar .b3club-top,#b3bar .b3socials,#b3bar #navlinks{position:relative;z-index:1}
+ #b3bar{grid-template-rows:64px auto;padding:8px 3vw;min-height:132px}
+ #b3bar #navlinks{position:relative;margin:0 auto;justify-content:center;column-gap:clamp(7px,1vw,16px);row-gap:0;max-width:100%;background:#100b19ed}
+ #b3bar #navlinks a{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.015em}
+ #b3bar::before,#b3bar::after{bottom:34px}
 }
+@media(max-width:950px){
+ #b3bar .b3socials{gap:5px}
+ #b3bar .b3socials a{width:32px;height:32px}
+ #b3bar .b3club-top{justify-self:end}
+ #b3bar #navlinks.open{position:absolute;top:100%}
+}
+/* Fixed three-line heading geometry from the first paint; no font-load measuring. */
+.b3copy{container-type:inline-size}
+.b3intro h1{font-size:clamp(32px,7vw,124px);font-size:clamp(32px,14cqi,124px);line-height:.94;white-space:nowrap}
+#b3art{height:auto;aspect-ratio:1/1;object-fit:contain}
 </style></head>
 <body>
 <header class="nav" id="b3bar">
@@ -126,7 +143,7 @@ img[width][height]{height:auto}
 <a href="#home">Home</a><a href="#live">Live</a><a href="#mixes">Mixes</a><a href="#events">Events</a>
 <a href="#tracks">My tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a><a data-club-release hidden href="/pier-archive">Wigan Pier Archive</a><a data-club-release hidden href="/build-your-mix">Build Your Own Mix</a>
 </nav>
-
+<script>/* The visual-only preview uses the public production routes, never preview membership APIs. */if(location.hostname==="preview-painted-header.djbrysi-website.pages.dev"){document.querySelectorAll("#b3bar a[href^=\"/\"]").forEach(a=>{a.href=new URL(a.getAttribute("href"),"https://www.djbrysi.co.uk").href;a.hidden=false;});}</script>
 </header>
 <main>
 <section id="home" class="b3intro" aria-label="DJ Brysi">
@@ -140,7 +157,7 @@ img[width][height]{height:auto}
 <div class="b3caption"><span>Featured mixes</span><span id="b3index">01 / 02</span></div>
 <a id="b3sleeve" href="https://soundcloud.com/brysi1/pier-mixes-1-free-download" target="_blank" rel="noopener noreferrer" aria-label="Play Pier Mixes #1 on SoundCloud">
 <div class="b3record" aria-hidden="true"></div>
-<img id="b3art" fetchpriority="high" src="brysi-pier-mixes-1-front.jpg?v=20261212" alt="Brysi Pier Mixes #1 cover">
+<img id="b3art" width="1000" height="1000" fetchpriority="high" src="brysi-pier-mixes-1-front.jpg?v=20261212" alt="Brysi Pier Mixes #1 cover">
 </a>
 <div class="b3controls"><a id="b3track" aria-live="polite" href="https://soundcloud.com/brysi1/pier-mixes-1-free-download" target="_blank" rel="noopener noreferrer"><strong id="b3name">Pier Mixes #1</strong><small>Play on SoundCloud ↗</small></a>
 <button type="button" aria-label="Previous mix" id="b3prev">←</button><button type="button" aria-label="Next mix" id="b3next">→</button></div>
@@ -395,12 +412,7 @@ img[width][height]{height:auto}
  }
  new MutationObserver(schedule).observe(document.querySelector('#live .live-side'),{subtree:true,characterData:true,childList:true});
  schedule();
- const heading=document.querySelector('.b3intro h1');
- function fit(){
-   heading.style.fontSize='';
-   if(heading.scrollWidth>heading.clientWidth)heading.style.fontSize=(parseFloat(getComputedStyle(heading).fontSize)*heading.clientWidth/heading.scrollWidth*.98)+'px';
- }
- fit();document.fonts.ready.then(fit);window.addEventListener('resize',fit);
+
 })();
 </script><script src="/live-viewer.js?v=1" defer></script><style>[data-club-release][hidden]{display:none!important}</style><script>fetch("/api/club-release-status",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d?.enabled===true)document.querySelectorAll("[data-club-release]").forEach(e=>e.hidden=false)}).catch(()=>{});</script>
 </body>
