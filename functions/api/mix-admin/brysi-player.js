@@ -1,5 +1,6 @@
 import {authorized} from '../../_shared/admin-auth.js';
 import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts} from '../../_shared/brysi-player.js';
+import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
  if(!['GET','HEAD','POST','PUT'].includes(request.method))return json({error:'Method not allowed'},405);
@@ -9,7 +10,7 @@ export async function onRequest({request,env}){
  try{await setup(env);
  if(['GET','HEAD'].includes(request.method)){
   if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();return row?play(request,env,row):json({error:'Not found'},404);}
-  if(request.method==='HEAD')return json({error:'Not found'},404);const {results}=await env.CLUB_DB.prepare('SELECT id,title,genre,artwork,bytes,approved FROM brysi_mixes ORDER BY created_at DESC,id').all();return json({rows:results});
+  if(request.method==='HEAD')return json({error:'Not found'},404);await setupTracklists(env);const {results}=await env.CLUB_DB.prepare('SELECT m.id,m.title,m.genre,m.artwork,m.bytes,m.approved,t.tracks AS track_json FROM brysi_mixes m LEFT JOIN brysi_mix_tracklists t ON t.id=m.id ORDER BY m.created_at DESC,m.id').all();return json({rows:results.map(withTracks)});
  }
  const action=url.searchParams.get('action');
  if(request.method==='POST'&&action==='start'){
@@ -36,7 +37,8 @@ export async function onRequest({request,env}){
   try{await env.CLUB_DB.prepare('INSERT INTO brysi_mixes(id,title,genre,artwork,bytes) VALUES(?,?,?,?,?)').bind(newId,m.title,m.genre,m.artwork,size).run();}catch(e){await env.PIER_CD_AUDIO.delete(k);throw e;}
   return json({id:newId,approved:false},201);
  }
- const raw=await request.text();if(raw.length>8000)return json({error:'Request too large'},413);let d;try{d=JSON.parse(raw);}catch{return json({error:'Invalid JSON'},400);}
+ const raw=await request.text();if(raw.length>80000)return json({error:'Request too large'},413);let d;try{d=JSON.parse(raw);}catch{return json({error:'Invalid JSON'},400);}
+ if(raw.length>8000&&d?.action!=='tracklist')return json({error:'Request too large'},413);
  if(!validId(d?.id))return json({error:'Invalid ID'},400);
  if(d.action==='complete'||d.action==='abort'){
   await setupUploads(env);const pending=await env.CLUB_DB.prepare('SELECT * FROM brysi_mix_uploads WHERE id=?').bind(d.id).first();
@@ -57,6 +59,7 @@ export async function onRequest({request,env}){
   return json({id:d.id,approved:false},201);
  }
  const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(d.id).first();if(!row)return json({error:'Not found'},404);
+ if(d.action==='tracklist'){const tracks=validateTracks(d.tracks);if(!tracks)return json({error:'Check names and ensure start times increase in track order'},400);await setupTracklists(env);await env.CLUB_DB.prepare('INSERT INTO brysi_mix_tracklists(id,tracks) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET tracks=excluded.tracks').bind(row.id,JSON.stringify(tracks)).run();return json({saved:true,tracks});}
  if(d.action==='disable'){await env.CLUB_DB.prepare('UPDATE brysi_mixes SET approved=0 WHERE id=?').bind(row.id).run();return json({approved:false});}
  if(d.action==='publish'){
   if(d.confirm!==true||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return json({error:'Confirm public streaming rights and record evidence'},400);
