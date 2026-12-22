@@ -2,6 +2,29 @@
 async function call(url,opts){const r=await fetch(url,{cache:'no-store',...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed '+r.status);return d;}
 const fmt=t=>{if(!Number.isFinite(t))return '';const s=Math.floor(t),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+String(m).padStart(2,'0'):String(Math.floor(s/60)))+':'+String(s%60).padStart(2,'0');};
 function parseStart(value){const s=value.trim();if(!s)return null;if(!/^\d{1,4}:\d{2}(?::\d{2})?$/.test(s))throw Error('Use M:SS or H:MM:SS for start times.');const p=s.split(':').map(Number);if(p.slice(1).some(n=>n>=60))throw Error('Minutes and seconds must be under 60.');return p.reduce((a,n)=>a*60+n,0);}
+function parseTracklistText(text){
+ const tracks=[],errors=[],timestamp='\\d{1,4}:\\d{2}(?::\\d{2})?',leadingTime=new RegExp('^(?:\\[('+timestamp+')\\]|\\(('+timestamp+')\\)|('+timestamp+'))(?:\\s*[-–—|]\\s*|\\s+|$)'),trailingTime=new RegExp('(?:\\s+\\[('+timestamp+')\\]|\\s+\\(('+timestamp+')\\)|\\s+[-–—|]\\s+('+timestamp+')|\\t('+timestamp+'))$');
+ const lines=text.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/);
+ for(let i=0;i<lines.length;i++){
+  let line=lines[i].trim(),start=null;if(!line||/^#\s/.test(line))continue;
+  if(/^(?:tracklist|track list)\s*:?$/i.test(line))continue;
+  if(/^(?:#|no\.?|track(?:\s+no\.?)?)?\s*\t?(?:time(?:stamp)?|start)\tartist\t(?:title|track(?:\s+title)?)$/i.test(line)||/^artist\t(?:title|track(?:\s+title)?)(?:\t(?:time(?:stamp)?|start))?$/i.test(line))continue;
+  try{
+   line=line.replace(/^\d{1,3}(?:[.)]\s*|\s+[-–—]\s+|\t+)/,'').trim();
+   const first=leadingTime.exec(line);if(first){start=parseStart(first[1]||first[2]||first[3]);line=line.slice(first[0].length).trim();}
+   const last=trailingTime.exec(line);if(last){if(start!==null)throw Error('Two timestamps found');start=parseStart(last[1]||last[2]||last[3]||last[4]);line=line.slice(0,last.index).trim();}
+   const tabbed=line.includes('\t'),separator=tabbed?'\t':line.match(/\s+[-–—|]\s+/)?.[0];
+   if(!separator)throw Error('Expected Artist - Track title');const split=line.indexOf(separator),artist=line.slice(0,split).trim(),title=line.slice(split+separator.length).trim();
+   if(!artist||!title)throw Error('Expected Artist - Track title');
+   if(artist.length>200||title.length>250)throw Error('Artist or title is too long');
+   if(start!==null&&start>86400)throw Error('Timestamp is more than 24 hours');
+   tracks.push({artist,title,start});
+  }catch(e){errors.push('Line '+(i+1)+': '+e.message);}
+ }
+ if(tracks.length>150)errors.push('Maximum 150 tracks per recording.');
+ if(!tracks.length&&!errors.length)errors.push('No tracks found.');
+ return {tracks,errors};
+}
 function trackEditor(row){
  const details=document.createElement('details'),summary=node('summary','Edit tracklist & timestamps'),form=document.createElement('form'),guide=node('p','Play the recording, pause at each transition, and use Mark time to capture the actual start. Or type M:SS / H:MM:SS. Blank times are allowed; automatic Now Playing activates only once all starts are confirmed.'),preview=document.createElement('audio'),list=node('div',''),add=node('button','+ Add track'),save=node('button','Save tracklist'),status=node('p','');
  details.className='bp-track-editor';form.className='bp-track-form';preview.controls=true;preview.preload='none';preview.setAttribute('aria-label','Tracklist timing preview');details.ontoggle=()=>{if(details.open){if(!preview.src)preview.src=api+'?id='+encodeURIComponent(row.id);$('stored-preview').pause();for(const other of document.querySelectorAll('.bp-track-editor audio'))if(other!==preview)other.pause();}};
@@ -15,7 +38,11 @@ function trackEditor(row){
  }
  function renumber(){editors.forEach((x,i)=>x.number.textContent=String(i+1).padStart(2,'0'));}
  (row.tracks||[]).forEach(addRow);add.onclick=()=>{if(editors.length<150)addRow();};form.onsubmit=async e=>{e.preventDefault();try{const tracks=editors.map(x=>({artist:x.artist.value.trim(),title:x.title.value.trim(),start:parseStart(x.start.value)}));if(Number.isFinite(preview.duration)&&tracks.some(t=>t.start!==null&&t.start>=preview.duration))throw Error('A start time is outside this recording.');save.disabled=true;const result=await call(api,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:row.id,action:'tracklist',tracks})});if(!result.saved)throw Error('Save was not confirmed');status.textContent=tracks.length&&tracks.every(t=>t.start!==null)?'Saved — Now Playing will activate on the public player if the times fit the recording.':'Tracklist saved. Add all start times to enable automatic Now Playing.';}catch(e){status.textContent=e.message;}finally{save.disabled=false;}};
- form.append(guide,preview,list,add,save,status);details.append(summary,form);return details;
+ const importer=document.createElement('div'),file=document.createElement('input'),importButton=node('button','Import TXT into editor'),importStatus=node('p',''),importLabel=node('label','Import TXT tracklist');
+ file.type='file';file.accept='.txt,text/plain';importLabel.append(file);importButton.type='button';importButton.disabled=true;importStatus.setAttribute('role','status');file.onchange=()=>{importButton.disabled=!file.files[0];importStatus.textContent='';};
+ importer.className='bp-text-import';importer.append(importLabel,node('p','One track per line: 01. 00:00 Artist - Track title, or Artist - Track title. Tab-separated columns also work. Import replaces the rows in this editor only; click Save tracklist after reviewing. Missing timestamps stay blank.'),importButton,importStatus);
+ importButton.onclick=async()=>{const selected=file.files[0];if(!selected)return;if(selected.size>262144){importStatus.textContent='Choose a TXT file up to 256 KB.';return;}importButton.disabled=true;try{const {tracks,errors}=parseTracklistText(await selected.text());if(errors.length){importStatus.textContent=errors.slice(0,8).join(' · ')+(errors.length>8?' · '+(errors.length-8)+' more errors':'')+'. Existing rows unchanged.';return;}if(editors.length&&!confirm('Replace the tracklist rows in this editor with '+tracks.length+' imported tracks? Nothing is saved until you click Save tracklist.'))return;list.replaceChildren();editors.length=0;tracks.forEach(addRow);const timed=tracks.filter(t=>t.start!==null).length;importStatus.textContent='Imported '+tracks.length+' tracks ('+timed+' timestamps). Review the rows and click Save tracklist when ready.';file.value='';}catch(e){importStatus.textContent='Could not read the file: '+e.message;}finally{importButton.disabled=!file.files[0];}};
+ form.append(guide,preview,importer,list,add,save,status);details.append(summary,form);return details;
 }
 const artworkSources={logo:'/brysi-logo.png','pier-1':'/brysi-pier-mixes-1-front.jpg',favourites:'/favourites.png'};
 function validateImage(file){if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5000000||file.size<12))throw Error('Choose JPG, PNG or WebP artwork up to 5 MB.');}
