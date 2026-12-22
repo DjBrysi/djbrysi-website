@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres} from '../../_shared/brysi-player.js';
+import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres,storeWaveform} from '../../_shared/brysi-player.js';
 import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
@@ -48,7 +48,7 @@ export async function onRequest({request,env}){
   return json({id:newId,approved:false},201);
  }
  const raw=await request.text();if(raw.length>80000)return json({error:'Request too large'},413);let d;try{d=JSON.parse(raw);}catch{return json({error:'Invalid JSON'},400);}
- if(raw.length>8000&&d?.action!=='tracklist')return json({error:'Request too large'},413);
+ if(raw.length>8000&&!['tracklist','waveform'].includes(d?.action))return json({error:'Request too large'},413);
  if(!validId(d?.id))return json({error:'Invalid ID'},400);
  if(d.action==='complete'||d.action==='abort'){
   await setupUploads(env);const pending=await env.CLUB_DB.prepare('SELECT * FROM brysi_mix_uploads WHERE id=?').bind(d.id).first();
@@ -69,6 +69,7 @@ export async function onRequest({request,env}){
   return json({id:d.id,approved:false},201);
  }
  const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(d.id).first();if(!row)return json({error:'Not found'},404);
+ if(d.action==='waveform'){if(!await storeWaveform(env,row.id,d.waveform))return json({error:'Invalid waveform'},400);return json({saved:true});}
  if(d.action==='details'){
   if(!['mix','track'].includes(d.kind))return json({error:'Invalid recording type'},400);
   if(d.artwork!=null&&!artworks.includes(d.artwork))return json({error:'Invalid artwork'},400);
