@@ -1,5 +1,5 @@
 import {deployment} from '../_shared/deployment.js';
-import {setup,json,validId,play,setupRecordingTypes,setupBackCovers,getArtwork} from '../_shared/brysi-player.js';
+import {setup,json,validId,play,setupRecordingTypes,setupBackCovers,getArtwork,getWaveform} from '../_shared/brysi-player.js';
 import {setupTracklists,withTracks} from '../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(deployment(request,env)!=='production')return json({rows:[]},404);
@@ -11,6 +11,7 @@ export async function onRequest({request,env}){
  if(!validId(id))return json({error:'Not found'},404);
  const row=await env.CLUB_DB.prepare("SELECT id,bytes,artwork FROM brysi_mixes WHERE id=? AND approved=1 AND evidence<>''").bind(id).first();
  if(!row)return json({error:'Not found'},404);
+ if(new URL(request.url).searchParams.get('waveform')==='1')return getWaveform(request,env,id);
  const side=new URL(request.url).searchParams.get('artwork');
  if(side==='back'){const back=await env.CLUB_DB.prepare('SELECT id FROM brysi_back_covers WHERE id=?').bind(id).first();return back?await getArtwork(request,env,id,'back'):json({error:'Not found'},404);}
  return side==='1'?(row.artwork==='custom'?await getArtwork(request,env,id):json({error:'Not found'},404)):await play(request,env,row);
