@@ -1,9 +1,10 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
 const read=async p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const strip=s=>s.replace(/^import .*;\n/gm,'').replace(/^export \{.*\};\n/gm,'').replace(/export (const|async function|function)/g,'$1');
-const internals=new Function('stream','MAX_BYTES','json','validId',strip(await read('functions/_shared/brysi-player.js'))+';return {metadata,key,setup,play}')(()=>{},90000000,()=>{},()=>true);
+const awaitSource=await read('functions/_shared/brysi-player.js');
+const internals=new Function('stream','SINGLE_MAX_BYTES','json','validId',strip(await read('functions/_shared/brysi-player.js'))+';return {metadata,key,setup,play,setupUploads,expectedPart,validParts,MAX_BYTES,CHUNK_BYTES,SINGLE_MAX_BYTES}')(()=>{},90000000,()=>{},()=>true);
 const json=(data,status=200)=>Response.json(data,{status});
-const shared={...internals,MAX_BYTES:90000000,json,validId:id=>/^[a-f0-9-]{36}$/.test(id)};
+const shared={...internals,json,validId:id=>/^[a-f0-9-]{36}$/.test(id)};
 function handler(source,extras){const parameters={...shared,...extras};return new Function(...Object.keys(parameters),strip(source)+'; return onRequest')(...Object.values(parameters));}
 const pub=await read('functions/api/brysi-player.js'),adm=await read('functions/api/mix-admin/brysi-player.js');
 const request=new Request('https://www.djbrysi.co.uk/api/brysi-player?id=12345678-1234-1234-1234-123456789012');
@@ -13,3 +14,6 @@ test('public streaming restricted to production and approved row',async()=>{cons
 test('admin fails closed without authentication or storage',async()=>{assert.equal((await handler(adm,{authorized:async()=>false})({request,env:{}})).status,403);assert.equal((await handler(adm,{authorized:async()=>true})({request,env:{}})).status,503);});
 test('cross-origin upload denied',async()=>{const post=new Request(request.url,{method:'POST',headers:{Origin:'https://evil.example'}});assert.equal((await handler(adm,{authorized:async()=>true})({request:post,env:{CLUB_DB:{},PIER_CD_AUDIO:{}}})).status,403);});
 test('publish requires explicit confirmation and evidence',async()=>{const put=new Request(request.url,{method:'PUT',headers:{Origin:'https://www.djbrysi.co.uk'},body:JSON.stringify({id:'12345678-1234-1234-1234-123456789012',action:'publish'})});const env={CLUB_DB:{prepare(sql){if(sql.startsWith('CREATE'))return{run:async()=>{}};return{bind:()=>({first:async()=>({id:'12345678-1234-1234-1234-123456789012',bytes:10})})}}},PIER_CD_AUDIO:{}};assert.equal((await handler(adm,{authorized:async()=>true})({request:put,env})).status,400);});
+
+test('large file chunk length and manifest validation',()=>{const n=200000005,k=internals.CHUNK_BYTES,count=Math.ceil(n/k);assert.equal(internals.MAX_BYTES,500000000);assert.equal(internals.expectedPart(n,1),k);assert.equal(internals.expectedPart(n,count),n-(count-1)*k);assert.equal(internals.expectedPart(n,count+1),0);const parts=Array.from({length:count},(_,i)=>({partNumber:i+1,etag:'etag-'+i}));assert.equal(internals.validParts(parts,n),true);assert.equal(internals.validParts(parts.slice(0,-1),n),false);assert.equal(internals.validParts([...parts].reverse(),n),false);});
+test('large mix stream passes separate limit without altering Pier limit',()=>{let received;const helpers=new Function('stream','SINGLE_MAX_BYTES','json','validId',strip(awaitSource)+';return {play}')((req,env,row,limit)=>{received={row,limit}},90000000,()=>{},()=>true);helpers.play({}, {}, {id:'abc',bytes:200000000});assert.equal(received.limit,500000000);assert.equal(received.row.bytes,200000000);});
