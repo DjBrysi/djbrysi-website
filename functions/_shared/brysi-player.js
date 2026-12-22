@@ -32,7 +32,7 @@ export async function getArtwork(request,env,id,side='front'){
 const waveKey=id=>'brysi-waveforms/'+id+'.json';
 // Small, non-audio visualisation only. The public route checks recording approval first.
 export function validWaveform(w){
- if(!w||w.version!==1||!Number.isFinite(w.duration)||w.duration<=0||w.duration>86400||!Number.isInteger(w.bins)||w.bins<1||w.bins>4096)return false;
+ if(!w||![1,2].includes(w.version)||!Number.isFinite(w.duration)||w.duration<=0||w.duration>86400||!Number.isInteger(w.bins)||w.bins<1||w.bins>(w.version===1?4096:100000))return false;
  const len=Math.ceil(w.bins/3)*4;
  for(const key of ['peak','low','high']){
   const value=w[key];if(typeof value!=='string'||value.length!==len||!/^[A-Za-z0-9+/]+={0,2}$/.test(value))return false;
