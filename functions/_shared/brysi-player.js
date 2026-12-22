@@ -28,3 +28,24 @@ export async function getArtwork(request,env,id,side='front'){
  const type=obj.httpMetadata?.contentType;if(!['image/jpeg','image/png','image/webp'].includes(type))return json({error:'Artwork not found'},404);
  return new Response(request.method==='HEAD'?null:obj.body,{headers:{'Content-Type':type,'Content-Length':String(obj.size),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});
 }
+
+const waveKey=id=>'brysi-waveforms/'+id+'.json';
+// Small, non-audio visualisation only. The public route checks recording approval first.
+export function validWaveform(w){
+ if(!w||w.version!==1||!Number.isFinite(w.duration)||w.duration<=0||w.duration>86400||!Number.isInteger(w.bins)||w.bins<1||w.bins>4096)return false;
+ const len=Math.ceil(w.bins/3)*4;
+ for(const key of ['peak','low','high']){
+  const value=w[key];if(typeof value!=='string'||value.length!==len||!/^[A-Za-z0-9+/]+={0,2}$/.test(value))return false;
+  try{if(atob(value).length!==w.bins)return false;}catch{return false;}
+ }
+ return true;
+}
+export async function storeWaveform(env,id,w){
+ if(!validWaveform(w))return false;
+ const {version,duration,bins,peak,low,high}=w;
+ await env.PIER_CD_AUDIO.put(waveKey(id),JSON.stringify({version,duration,bins,peak,low,high}),{httpMetadata:{contentType:'application/json'}});return true;
+}
+export async function getWaveform(request,env,id){
+ const obj=await env.PIER_CD_AUDIO.get(waveKey(id));if(!obj)return json({error:'Waveform not available'},404);
+ return new Response(request.method==='HEAD'?null:obj.body,{headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+}

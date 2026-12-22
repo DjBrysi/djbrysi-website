@@ -35,7 +35,7 @@ function timingPlayer(preview,row,file){
  back.onclick=()=>seek(-15);forward.onclick=()=>seek(15);
  for(const event of ['loadedmetadata','durationchange','emptied','error'])preview.addEventListener(event,sync);sync();
  preview.addEventListener('play',()=>{for(const other of document.querySelectorAll('.bp-track-editor audio,#stored-preview,#local-preview'))if(other!==preview)other.pause();});
- const deck=window.createBrysiWaveform?.(preview,row);
+ const deck=window.createBrysiWaveform?.(preview,row);wrap.confirmTracks=tracks=>deck?.train(tracks);
  timingDisposers.set(preview,()=>{preview.pause();deck?.dispose();});
  controls.append(back,forward);wrap.append(heading,...(deck?[deck.box]:[node('p','Waveform unavailable. Playback and timing controls still work.')]),preview,controls);
  if(file&&deck)setTimeout(()=>deck.begin(file),0);
@@ -98,7 +98,7 @@ function trackEditor(row,fileToAnalyse){
    if(Number.isFinite(preview.duration)&&tracks.some(t=>t.start!==null&&t.start>=preview.duration))throw Error('A start time is outside this recording.');
    saving=true;save.disabled=stickySave.disabled=true;discard.disabled=true;const result=await call(api,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:row.id,action:'tracklist',tracks})});
    if(!result.saved)throw Error('Save was not confirmed');
-   baseline=rawTracks(result.tracks||tracks);
+   baseline=rawTracks(result.tracks||tracks);timing.confirmTracks?.(result.tracks||tracks);
    if(equalRaw(snapshot(),submitted)){editors.forEach((x,i)=>{x.artist.value=baseline[i].artist;x.title.value=baseline[i].title;x.start.value=baseline[i].start;});}
    remember();status.textContent=trackDrafts.has(row.id)?'Saved earlier version. Newer changes are still in your draft.':tracks.length&&tracks.every(t=>t.start!==null)?'Saved — Now Playing will activate on the public player if the times fit the recording.':'Tracklist saved. Add all start times to enable automatic Now Playing.';
   }catch(e){status.textContent=e.message+' — your draft has been kept.';}finally{saving=false;save.disabled=stickySave.disabled=false;discard.disabled=false;}
