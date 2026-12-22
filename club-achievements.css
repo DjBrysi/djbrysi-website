@@ -1,0 +1,19 @@
+#achievements .club-achievement-group{margin:20px 0}
+#achievements .club-achievement-group h3{margin:0 0 10px;color:#e8cefc;font-size:17px}
+#ba-progress{margin:12px 0 18px}
+#ba-meter{display:block;width:100%;height:13px;accent-color:#ff963f}
+.club-achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.club-achievement-card{background:#17111e;border:1px solid #4a3657;border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.club-achievement-card.is-earned{background:radial-gradient(ellipse at 100% 0%,#6b3e205c,transparent 60%),linear-gradient(135deg,#30203d,#201527);border-color:#d5934d;box-shadow:0 5px 14px #0003}
+.club-achievement-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.club-achievement-icon{font-size:29px;line-height:1.2}
+.club-achievement-card:not(.is-earned) .club-achievement-icon{filter:grayscale(1);opacity:.65}
+.club-achievement-tag{font-size:11px;padding:4px 7px;border-radius:16px;border:1px solid #594268;color:#d0b8dc}
+.club-achievement-card.is-earned .club-achievement-tag{color:#ffca91;background:#513218;border-color:#a67546;font-weight:700}
+.club-achievement-card strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere}
+.club-achievement-card p{margin:0;font-size:13px;color:#dcc8e6;line-height:1.4}
+.club-achievement-card small{margin-top:auto;font-size:12px;color:#c9addc}
+.club-achievement-card progress{margin-top:auto;height:9px;accent-color:#b975ed}
+.club-achievement-card.is-earned small{color:#ffbd7f}
+.club-badge-note{font-size:13px;color:#c9addc}
+@media(max-width:450px){.club-achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.club-achievement-card{padding:10px}.club-achievement-card strong{font-size:15px}.club-achievement-icon{font-size:24px}}

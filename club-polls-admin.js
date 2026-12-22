@@ -1,0 +1,19 @@
+(()=>{
+'use strict';
+const $=id=>document.getElementById('pa-'+id);if(!$('form'))return;const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text??'';return n};
+let polls=[],editing=null,dirty=false,busy=false,loaded=false;
+const canDiscard=()=>!dirty||confirm('Discard unsaved poll edits?');
+function edit(p){editing=p;dirty=false;$('heading').textContent=p?'Edit draft':'New poll';$('question').value=p?.question||'';$('options').value=p?.options.join('\n')||'';$('feedback').textContent=''}
+function render(){const l=$('list');l.replaceChildren();for(const p of polls){const card=el('div');card.className='club-poll-card';card.append(el('small',p.status.toUpperCase()+' · '+p.total+' votes'),el('h3',p.question));for(const [i,text] of p.options.entries()){const row=el('div');row.className='club-poll-result';const n=p.counts[i]||0,pct=p.total?Math.round(n*100/p.total):0;const bar=el('progress');bar.max=100;bar.value=pct;bar.setAttribute('aria-label',text+' '+pct+' per cent');row.append(el('span',text),el('strong',n+' · '+pct+'%'),bar);card.append(row)}
+ if(p.status==='draft'){const b=el('button','Edit draft');b.type='button';b.onclick=()=>{if(!busy&&canDiscard())edit(p)};const pub=el('button','Publish poll');pub.type='button';pub.onclick=()=>{if(!busy&&canDiscard()&&confirm('Publish this poll? Options will be locked.'))transition(p,'publish')};card.append(b,pub)}
+ if(p.status==='open'){const b=el('button','Close poll');b.type='button';b.onclick=()=>{if(!busy&&canDiscard()&&confirm('Close voting and reveal results to members? This cannot be undone.'))transition(p,'close')};card.append(b)}
+ l.append(card)}if(!polls.length)l.append(el('p','No polls created yet. Create your first draft below.'))}
+async function api(body){const r=await fetch('/api/mix-admin/control?view=club-polls',{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});const d=await r.json().catch(()=>null);if(!r.ok||!d)throw Error(d?.error||'Poll service unavailable.');return d}
+function lock(value){busy=value;$('form').inert=value;$('new').disabled=$('refresh').disabled=value;for(const b of $('list').querySelectorAll('button'))b.disabled=value}
+async function update(){const d=await api();if(!Array.isArray(d.polls))throw Error('Unexpected poll response.');polls=d.polls;loaded=true;render();$('status').textContent=polls.length+' polls · '+polls.filter(x=>x.status==='open').length+' open'}
+async function load(){if(busy)return;lock(true);$('status').textContent='Loading polls…';try{await update()}catch(e){$('status').textContent=e.message}finally{lock(false)}}
+async function transition(p,action){lock(true);$('status').textContent='Saving…';try{await api({action,id:p.id,revision:p.revision});edit(null);await update();$('status').textContent=action==='publish'?'Poll published to active members.':'Poll closed; results are now visible to members.'}catch(e){$('status').textContent=e.message}finally{lock(false)}}
+$('form').oninput=()=>dirty=true;$('new').onclick=()=>{if(canDiscard())edit(null)};$('refresh').onclick=()=>{if(canDiscard()){edit(null);load()}};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const options=$('options').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(options.length<2||options.length>6){$('feedback').textContent='Enter 2–6 options.';return}lock(true);$('feedback').textContent='Saving…';try{const d=await api({action:'save',id:editing?.id,revision:editing?.revision||0,question:$('question').value,options});await update();edit(polls.find(p=>p.id===d.id&&p.status==='draft')||null);$('feedback').textContent='Draft saved. Publish from the list when ready.'}catch(e){$('feedback').textContent=e.message}finally{lock(false)}};
+document.addEventListener('brysi-club-polls-open',()=>{if(!loaded&&!dirty)load()});if(!document.getElementById('cc-polls').hidden)load();
+})();

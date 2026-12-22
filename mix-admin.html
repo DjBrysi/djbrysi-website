@@ -1,0 +1,437 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Brysi Control Centre</title><link rel="stylesheet" href="/style.css"><style>body{background:#090710;color:white;font-family:system-ui}main{max-width:1100px;margin:auto;padding:24px}img{width:150px}h1{color:#d36aff}section{background:#170e23;border:1px solid #70418c;border-radius:12px;padding:20px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.stats div{padding:15px;background:#241534;border-radius:8px}small{color:#cbbdd7}input,select,textarea,button{font:inherit;color:white;background:#100b19;border:1px solid #79528c;border-radius:6px;padding:10px;box-sizing:border-box}input,textarea,select{width:100%;margin:6px 0 12px}button{cursor:pointer;margin:4px}label{display:block}.tag{font-weight:bold}textarea{min-height:80px} .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-day{min-height:60px;background:#241534;padding:5px;border-radius:5px;overflow-wrap:anywhere}.calendar-day button{width:100%;margin:3px 0;padding:4px;font-size:.75rem}.calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.calendar-today{outline:1px solid #d36aff}.calendar-event{display:block;text-align:left;width:100%;margin:6px 0}.calendar-clash{color:#ffcc66}@media(max-width:550px){.calendar-day{min-height:42px;padding:3px}.calendar-day button{font-size:.65rem;padding:2px}.calendar-grid{gap:2px}}
+[hidden]{display:none!important}
+#cc-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#cc-top img{width:115px}
+.cc-top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cc-top-actions .cc-club-return{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid #ff963f;border-radius:8px;background:#28192e;color:#ffb16f;font-weight:750;text-decoration:none}.cc-top-actions .cc-club-return:hover{background:#ff963f;color:#160d08}.cc-top-actions .cc-club-return:focus-visible{outline:2px solid #ff963f;outline-offset:3px}
+#cc-top h1{font:800 clamp(24px,4vw,40px)/1.1 system-ui;letter-spacing:-1px;margin:5px 0;color:white}
+.cc-label{color:#ffab67;font:bold 12px system-ui;letter-spacing:2px}
+#cc-nav{display:flex;flex-wrap:wrap;margin:24px 0;gap:6px}
+#cc-nav button{margin:0;border:1px solid #483550;border-radius:22px;background:#1c1426;padding:10px 16px}
+#cc-nav button[aria-pressed=true],#cc-editor button[type=submit]{background:#8535c2;border-color:#b075ed}
+.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.cc-grid>*{background:linear-gradient(125deg,#2c1a40,#1e1428);text-align:left;border:1px solid #503361;border-radius:14px;padding:16px;margin:0;color:#e8d8fb}
+.cc-grid b{display:block;font-size:30px;line-height:1.4;color:white}
+#cc-nav button:hover,.cc-grid button:hover{border-color:#ffab67}
+#cc-chart{display:flex;gap:6px;align-items:end;min-height:152px}
+#cc-chart div{flex:1;min-width:0;text-align:center;font-size:12px}
+#cc-chart i{display:block;background:linear-gradient(#ff9c55,#863ad6);border-radius:5px;margin:5px auto;max-width:58px}
+#cc-posts p{overflow-wrap:anywhere;border-bottom:1px solid #49345e;padding-bottom:10px}
+#cc-editor input[type=checkbox]{width:auto;accent-color:#be76ff}
+#cc-editor{max-width:700px}
+#cc-editor button{margin-left:0}
+#cc-home a,#cc-edit a{color:#e4b9ff}
+#cc-nav+section h2{margin-top:0}
+.cc-workspace{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 22px}
+.cc-workspace a,.cc-workspace button{display:flex;flex-direction:column;gap:5px;justify-content:center;text-align:left;min-height:88px;padding:16px;border:1px solid #694080;border-left:3px solid #ff963f;border-radius:9px;background:linear-gradient(130deg,#28183a,#16101f);text-decoration:none;margin:0;color:#fff}
+.cc-workspace a strong,.cc-workspace button strong{font-size:16px;color:#fff}
+.cc-workspace a small,.cc-workspace button small{color:#cabdd5;line-height:1.4}
+.cc-workspace a:hover,.cc-workspace button:hover{border-color:#ff963f;background:#30203e}
+.cc-workspace a:focus-visible,.cc-workspace button:focus-visible,#cc-nav button:focus-visible{outline:2px solid #ff963f;outline-offset:3px}
+.cc-section-title{margin:24px 0 8px}.cc-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}.cc-links a{color:#e4b9ff}
+@media(max-width:480px){.cc-workspace{grid-template-columns:1fr}.cc-workspace a,.cc-workspace button{min-height:68px}}
+@media(max-width:620px){main{padding:12px}section{padding:14px}.cc-grid{grid-template-columns:1fr 1fr}.cc-grid>*{padding:10px}#cc-nav button{padding:9px 12px;font-size:14px}}
+</style><link rel="stylesheet" href="/club-content.css?v=1"><link rel="stylesheet" href="/brysi-spray.css?v=4-balanced"><main class="brysi-utility brysi-control">
+<div id="cc-top"><img src="/join?asset=logo" alt="Brysi"><div><span class="cc-label">DJ BRYSI / PREVIEW</span><h1>Control Centre</h1></div><div class="cc-top-actions"><a class="cc-club-return" href="/members">← Club Brysi</a><button id="cc-refresh">Refresh overview</button></div></div>
+<div id="cc-nav" role="navigation" aria-label="Control Centre"></div>
+<p id="cc-msg" role="status"></p>
+<section id="cc-home"><h2>Overview</h2><div class="cc-grid" id="cc-summary"></div>
+<h3 class="cc-section-title">Manage the website</h3>
+<div class="cc-workspace">
+<button type="button" data-cc-open="requests"><strong>Mix requests</strong><small>Review requests, update progress and send notifications</small></button>
+<button type="button" data-cc-open="calendar"><strong>Mix calendar</strong><small>Upcoming private recordings and live sets</small></button>
+<button type="button" data-cc-open="polls"><strong>Club polls</strong><small>Ask your members and review voting results</small></button>
+<button type="button" data-cc-open="content"><strong>Club content</strong><small>Exclusive mixes, early releases and announcements</small></button>
+<button type="button" data-cc-open="club-music"><strong>Club Music Analytics</strong><small>Preview playback, favourites and genre popularity</small></button>
+<button type="button" data-cc-open="member-activity"><strong>Club Member Dashboard</strong><small>Member engagement, sign-ins and achievements</small></button>
+<button type="button" data-cc-open="members"><strong>Club Brysi</strong><small>Members, invitations and sign-in history</small></button>
+<button type="button" data-cc-open="audio"><strong>Audio Preview Manager</strong><small>Staged storage audit and approved previews</small></button>
+<a href="/mix-admin-match.html"><strong>Track Matching Manager ↗</strong><small>Review archive catalogue matches</small></a>
+<button type="button" data-cc-open="event"><strong>Featured events</strong><small>Manage events displayed above the listings</small></button>
+<button type="button" data-cc-open="notice"><strong>Homepage announcement</strong><small>Edit the preview website announcement</small></button>
+<button type="button" data-cc-open="analytics"><strong>Website analytics</strong><small>Recent website and member activity</small></button>
+<a href="/soundcloud-analytics.html#fan-dashboard"><strong>Fan Dashboard ↗</strong><small>SoundCloud, Twitch and website supporter rankings</small></a>
+<a href="/soundcloud-analytics.html#performance-dashboard"><strong>DJ Performance Dashboard ↗</strong><small>One overview of all your music and audience statistics</small></a>
+<a href="/soundcloud-analytics.html"><strong>SoundCloud analytics ↗</strong><small>Mix plays, likes, reposts and comments</small></a>
+<a href="/soundcloud-analytics.html#set-history"><strong>Live Set History ↗</strong><small>Past broadcasts, tracklists and audience reactions</small></a>
+<a href="/live-listeners.html"><strong>Live listeners ↗</strong><small>Attendance and track reactions</small></a>
+</div>
+<h3 class="cc-section-title">Upcoming featured events</h3><div id="cc-next"></div>
+<div class="cc-links"><a href="/" target="_blank" rel="noopener">Preview website ↗</a><a href="/members" target="_blank" rel="noopener">Club Brysi preview ↗</a><a href="/pier-archive.html" target="_blank" rel="noopener">Wigan Pier Archive preview ↗</a></div></section>
+<section id="cc-club-music" hidden><div class="club-editor-heading"><h2>Club Brysi Music Analytics</h2><button type="button" id="cm-refresh">Refresh analytics</button></div><p><small>Reported starts of member audio previews from the Listening Room and Mix Builder, not full listens. Only enabled member audio is counted. Favourites show current saves by active members.</small></p><div class="cc-grid" id="cm-summary"></div><div class="ma-filters"><label>Playback period<select id="cm-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label><label>Find track<input type="search" id="cm-search" placeholder="Artist or title"></label><label>Rank by<select id="cm-sort"><option value="starts">Preview starts</option><option value="listeners">Distinct listeners</option><option value="favourites">Current favourites</option></select></label></div><p id="cm-status" role="status">Loading Club music analytics…</p><div class="cm-grid"><div><h3>Popular genres by preview starts</h3><div id="cm-genres"></div></div><div><h3>Most saved genres</h3><div id="cm-favgenres"></div></div></div><p><small>Tracks can belong to several genres, so genre totals may overlap.</small></p><div class="ma-scroll"><table class="ma-table"><thead><tr><th>Track</th><th>Preview starts</th><th>Distinct listeners</th><th>Favourites</th><th>Last played</th></tr></thead><tbody id="cm-tracks"></tbody></table></div><p><small>Only new activity recorded after this feature was introduced is available. Playback events are browser-reported and may be missed; repeated starts within 10 seconds for the same member and track are ignored. Playback statistics retain approximately 90 days.</small></p></section><section id="cc-member-activity" hidden>
+<div class="ma-heading"><h2>Club Brysi Member Dashboard</h2><button type="button" data-cc-open="members">Manage members &amp; invites</button></div>
+<p><small>Registered Club accounts only. Sign-ins are based on retained session history, not listening time. Favourites, requests, poll participation and achievements are account-level counts.</small></p>
+<div class="cc-grid" id="ma-summary"></div>
+<div class="ma-filters"><label>Find member<input type="search" id="ma-search" placeholder="Name or email"></label><label>Membership<select id="ma-status"><option value="">All statuses</option><option value="Active">Active</option><option value="Invited">Invited</option><option value="Suspended">Suspended</option></select></label><label>Sort by<select id="ma-sort"><option value="recent">Last sign-in</option><option value="joined">Recently joined</option><option value="signins_30">Sign-ins (30 days)</option><option value="favourites">Favourites</option><option value="completed">Completed mixes</option><option value="polls">Poll votes</option><option value="achievements">Achievements</option></select></label><button type="button" id="ma-refresh">Refresh activity</button></div>
+<p id="ma-message" role="status">Loading member activity…</p>
+<div class="ma-scroll"><table class="ma-table"><thead><tr><th>Member</th><th>Status</th><th>Joined</th><th>Last sign-in</th><th>30d sign-ins</th><th>Favourites</th><th>Mix requests</th><th>Completed</th><th>Polls</th><th>Badges</th></tr></thead><tbody id="ma-rows"></tbody></table></div>
+<p><small>— means unavailable or no retained sign-in. The session history is retained for up to about 90 days. No activity is attributed to members based on matching Twitch or SoundCloud usernames.</small></p>
+</section><section id="cc-polls" hidden><div class="club-editor-heading"><h2>Club Brysi polls</h2><a href="/members.html#club-polls" target="_blank" rel="noopener">Member preview ↗</a></div><p><small>Create a draft, publish it when ready, then close the vote. Poll questions and options cannot be edited after publication. Members can vote once and see totals after the poll closes; individual votes are not displayed.</small></p><button type="button" id="pa-refresh">Refresh polls</button><button type="button" id="pa-new">New poll</button><p id="pa-status" role="status"></p><div id="pa-list"></div><form id="pa-form"><h3 id="pa-heading">New poll</h3><label>Question<input id="pa-question" required maxlength="200"></label><label>Options (one per line, 2–6)<textarea id="pa-options" required rows="6" maxlength="730"></textarea></label><button type="submit">Save draft</button><p id="pa-feedback" role="status"></p></form></section><section id="cc-content" hidden><div class="club-editor-heading"><h2>Club Brysi content</h2><a href="/members.html#club-content" target="_blank" rel="noopener">Open member preview ↗</a></div><p><small>Only active members can load published items. Linked audio is hosted externally: a recipient can share the link, so it is not DRM-protected. Drafts and future-dated releases are not sent to members.</small></p><button type="button" id="exclusive-refresh">Refresh content</button><button type="button" id="exclusive-new">New item</button><p id="exclusive-status" role="status"></p><div id="exclusive-list"></div><form id="exclusive-form"><h3 id="exclusive-heading">New Club item</h3><label>Type<select id="exclusive-kind"><option value="exclusive">Members-only mix</option><option value="early">Early access</option><option value="announcement">Announcement</option><option value="live">Upcoming live show</option></select></label><label>Title<input id="exclusive-title" maxlength="120" required></label><label>Description<textarea id="exclusive-description" maxlength="1500"></textarea></label><label>Listening or information link (HTTPS)<input id="exclusive-link" type="url" maxlength="1000"></label><label>Available from (UTC, optional)<input id="exclusive-date" type="date"></label><label style="display:flex;align-items:center;gap:8px"><input id="exclusive-published" type="checkbox" style="width:auto;margin:0"> Publish to active members</label><button type="submit" id="exclusive-save">Save item</button><p id="exclusive-feedback" role="status"></p></form></section><section id="cc-analytics" hidden><h2>Website activity</h2><p><a href="/soundcloud-analytics.html" style="color:#e4b9ff">Open SoundCloud analytics ↗</a></p><p>Last seven days</p><div class="cc-grid" id="cc-trends"></div><h3>Homepage views</h3><div id="cc-chart"></div><small>UTC dates. Counts page loads including refreshes from deployment onwards. No visitor identifiers or cookies are collected by this counter.</small></section>
+<section id="cc-edit" hidden><h2 id="cc-heading"></h2><div id="cc-posts"></div>
+<form id="cc-editor">
+<label>Title<input id="cc-title" maxlength="100" required></label>
+<label id="cc-date">Event date (UK)<input id="cc-day" type="date"></label>
+<label>Details<textarea maxlength="400" id="cc-details"></textarea></label>
+<label>Optional HTTPS link<input id="cc-link" type="url" placeholder="https://"></label>
+<label><input id="cc-published" type="checkbox"> Show on preview website</label>
+<button type="submit">Save changes</button><button type="button" id="cc-reset">New event</button>
+<p id="cc-result" role="status"></p></form></section>
+<section id="cc-stats" class="stats"><div>Pending<br>—</div><div>Accepted<br>—</div><div>Scheduled<br>—</div><div>Mixing<br>—</div><div>Completed<br>—</div><div>Declined<br>—</div></section><section id="cc-audio"><details><summary>Audio Preview Manager</summary><div style="padding:16px;border:1px solid #7953a0;border-radius:12px;margin:12px 0"><h3>Staged Audio Manager</h3><p>Private storage inventory. Read-only; does not publish or enable audio.</p><button type="button" id="stage-audit">Reconcile R2 catalogue</button><button type="button" id="stage-export" disabled>Export missing tracks JSON</button><pre id="stage-result" style="white-space:pre-wrap" aria-live="polite"></pre><div id="stage-genres"></div><div id="stage-importer" hidden style="border-top:1px solid #694080;margin-top:14px;padding-top:14px">
+<h3>Register prepared previews</h3><p>Unique staged clips not yet registered. Select only recordings you have permission to stream. This copies verified clips to the cleared area and registers them disabled; it does not enable playback.</p>
+<label>Search prepared tracks<input id="stage-search" type="search" placeholder="Artist, track or genre"></label>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" id="stage-select">Select all matching</button><button type="button" id="stage-clear">Clear selection</button><button type="button" id="stage-prev">Previous</button><button type="button" id="stage-next">Next</button></div>
+<p id="stage-selection" role="status"></p><div id="stage-candidates" style="max-height:420px;overflow:auto"></div>
+<audio id="stage-player" controls hidden preload="none" style="width:100%"></audio>
+<label>Permission evidence covering every selected recording<textarea id="stage-evidence" maxlength="2000" placeholder="Rights holder / licence / permission reference"></textarea></label>
+<label style="display:flex;gap:8px;align-items:center"><input id="stage-confirm" type="checkbox" style="width:auto;margin:0"> I confirm I have permission to stream all selected clips to Club Brysi members.</label>
+<button type="button" id="stage-register" disabled>Register selected previews (disabled)</button><button type="button" id="stage-cancel" hidden>Stop after current clip</button>
+<p id="stage-progress" role="status"></p><div id="stage-failures"></div>
+</div></div><p>Register an uploaded, authorised recording. Registration does not enable playback.</p><label>Track ID<input id="ap-id" inputmode="numeric"></label><label>SHA-256<input id="ap-hash" maxlength="64"></label><label>Permission evidence<textarea id="ap-evidence" maxlength="2000"></textarea></label><button id="ap-register">Register disabled preview</button><button id="ap-refresh">Refresh audio list</button><label>Import cleared preview manifest (JSON)<input id="ap-file" type="file" accept=".json,application/json"></label><button id="ap-import">Import as disabled previews</button><label>Search registered tracks<input id="ap-search" type="search"></label><label>Playback status<select id="ap-filter"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></label><button type="button" id="ap-bulk" disabled>Enable matching disabled previews</button><button type="button" id="ap-stop" hidden>Stop after this track</button><p id="ap-status" role="status"></p><div id="ap-list"></div></details></section><section id="cc-members"><details><summary>Member Management</summary><p>New members start as Invited. No email is sent. Sign-in also requires Cloudflare Access permission.</p>
+<details id="mi"><summary>Invite via WhatsApp</summary>
+<p>One person per link. Expires after 48 hours. Anyone with the link and access to member sign-in can claim it. Share privately.</p>
+<label><input style="width:auto" type="checkbox" id="mi-approval" checked> Require my approval before activation</label>
+<button id="mi-create" type="button">Generate invite link</button>
+<div id="mi-share" hidden><label id="mi-label" for="mi-link"></label><input readonly id="mi-link">
+<button id="mi-copy" type="button">Copy link</button> <a style="color:#f4abff" id="mi-wa" target="_blank" rel="noopener noreferrer">Share via WhatsApp</a></div>
+<p id="mi-msg" role="status"></p><button type="button" id="mi-refresh">Refresh invitations</button><div id="mi-list"></div></details>
+<form id="mm-form">
+<label>Email<input id="mm-email" required type="email" maxlength="254"></label>
+<label>Display name (optional)<input id="mm-name" maxlength="100"></label>
+<button>Add member</button></form>
+<p role="status" id="mm-message"></p><button type="button" id="mm-refresh">Refresh members</button><label>Search members<input id="mm-search" type="search"></label><p id="mm-status" role="status"></p><div id="mm-list"></div><div id="mm-history"></div></details></section><section id="cc-calendar"><h2>Mix calendar</h2><div class="calendar-nav"><button id="prevMonth" aria-label="Previous month">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Next month">›</button></div><div id="calendarGrid" class="calendar-grid"></div><h3>Upcoming mixes</h3><div id="upcomingMixes"></div><small>UK dates and times. Same-day bookings are flagged for review; durations are not yet tracked. Based on the 100 most recent requests.</small></section><section id="cc-requests"><h2>Incoming requests</h2><p id="request-notification-mode" role="status"></p><label>Preview notification template<select id="emailTemplate"><option>Pending</option><option>Accepted</option><option>Scheduled</option><option>Mixing</option><option>Completed</option><option>Declined</option></select></label><button id="testEmail">Send template test to Brysi</button><p id="emailFeedback" role="status"></p><p id='message'>Loading requests…</p><label>Search requests<input id="search" type="search" placeholder="Name, mix or reference"></label><label>Filter status<select id="filter"><option value="">All statuses</option></select></label><small>Showing up to 100 recent requests. Save changes on each request before filtering.</small><div id="requests"></div></section></main><script>
+const testEmail=document.getElementById("testEmail"),emailFeedback=document.getElementById("emailFeedback");testEmail.onclick=async()=>{testEmail.disabled=true;emailFeedback.textContent="Sending…";try{const r=await fetch("/api/mix-admin",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"test_email",status:document.getElementById("emailTemplate").value})});const d=await r.json();if(!r.ok||!d.sent)throw Error(d.error||"Test failed");emailFeedback.textContent="Accepted by Resend. Check your Gmail inbox."}catch(e){emailFeedback.textContent=e.message}finally{testEmail.disabled=false}};
+
+const msg=document.getElementById('message'),list=document.getElementById('requests'),search=document.getElementById('search'),filter=document.getElementById('filter');const statuses=['Pending','Accepted','Scheduled','Mixing','Completed','Declined'];const colors=['#ffcc66','#83c9ff','#c7a4ff','#ff9b50','#86e6a1','#ff9999'];let requests=[],notifications=[],dirty=new Set(),notificationMode='paused';
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function options(select,values){for(const v of values){const o=el('option',v);o.value=v;select.append(o)}}
+options(filter,statuses);
+function field(card,title,control){const l=el('label',title);l.append(control);card.append(l);return control}
+function counts(){renderCalendar();document.querySelectorAll('.stats div').forEach((d,i)=>{const status=statuses[i];d.replaceChildren(document.createTextNode(status),document.createElement('br'),document.createTextNode(String(requests.filter(r=>r.status===status).length)));d.style.color=colors[i]})}
+function applyFilter(){for(const card of list.children){const r=requests.find(r=>r.id===card.dataset.id);card.hidden=!!((filter.value&&r.status!==filter.value)||!([r.mix_name,r.listener_name,r.email,r.id].join(' ').toLowerCase().includes(search.value.toLowerCase())))}}
+search.oninput=filter.onchange=applyFilter;
+function render(){counts();list.replaceChildren();for(const r of requests){const card=document.createElement('section');card.dataset.id=r.id;const tag=el('p',r.status+' · '+r.track_count+' tracks');tag.className='tag';tag.style.color=colors[statuses.indexOf(r.status)];card.append(el('h3',r.mix_name),tag,el('p',r.listener_name+' · '+r.email),el('p','Reference: '+r.id),el('p','Dedication: '+(r.dedication||'—')),el('p','Mixing order: '+r.mixing_order),el('p','Additional tracks: '+(r.additional_tracks||'—')));const details=document.createElement('details');details.append(el('summary','View tracklist'));const ol=document.createElement('ol');let tracks=[];try{tracks=JSON.parse(r.tracks)}catch{}for(const t of tracks)ol.append(el('li',[t.artist,t.title].filter(Boolean).join(' — ')));details.append(ol);card.append(details);
+const status=field(card,'Request status',document.createElement('select'));options(status,statuses);status.value=r.status;const notes=field(card,'Private DJ notes',document.createElement('textarea'));notes.maxLength=4000;notes.value=r.admin_notes||'';const url=field(card,'Completed SoundCloud link',document.createElement('input'));url.type='url';url.maxLength=1000;url.value=r.mix_url||'';const date=field(card,'Scheduled date and time (UK)',document.createElement('input'));date.type='datetime-local';date.value=r.scheduled_at||'';const mode=field(card,'Mix type',document.createElement('select'));for(const [v,t] of [['live','Live on Twitch'],['private','Private recording']]){const o=el('option',t);o.value=v;mode.append(o)}mode.value=r.mix_type||'live';const feedback=el('p','');feedback.setAttribute('role','status');for(const c of [status,notes,url,date,mode])c.oninput=()=>{dirty.add(r.id);feedback.textContent='Unsaved changes'};
+const save=el('button','Save changes');save.onclick=async()=>{save.disabled=true;for(const c of [status,notes,url,date,mode])c.disabled=true;feedback.textContent='Saving…';const payload={id:r.id,status:status.value,admin_notes:notes.value,mix_url:url.value.trim(),scheduled_at:date.value,mix_type:mode.value};try{const response=await fetch('/api/mix-admin',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.saved)throw Error(data.error||'Save failed');Object.assign(r,payload);dirty.delete(r.id);tag.textContent=r.status+' · '+r.track_count+' tracks';tag.style.color=colors[statuses.indexOf(r.status)];counts();feedback.textContent='Saved successfully. '+(data.notification||'');try{const h=await fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'});if(!h.ok)throw Error();notifications=(await h.json()).notifications||[];showHistory();history.open=true;}catch{feedback.textContent+=' History refresh failed; reload to check.';}}catch(e){feedback.textContent=e.message}finally{save.disabled=false;for(const c of [status,notes,url,date,mode])c.disabled=false}};
+const exp=el('button','Download tracklist');exp.onclick=()=>{const data=[r.mix_name,...tracks.map((t,i)=>(i+1)+'. '+[t.artist,t.title].filter(Boolean).join(' — '))].join('\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));link.download='brysi-'+r.id+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};const rb=el('button','Build Rekordbox playlist XML');rb.onclick=()=>{const picker=document.createElement('input');picker.type='file';picker.accept='.xml,text/xml';picker.onchange=async()=>{try{const file=picker.files[0];if(!file)return;const doc=new DOMParser().parseFromString(await file.text(),'application/xml');if(doc.querySelector('parsererror')||doc.documentElement.tagName!=='DJ_PLAYLISTS')throw Error('Choose a valid Rekordbox collection XML export');const collection=doc.querySelector('DJ_PLAYLISTS > COLLECTION'),root=doc.querySelector('DJ_PLAYLISTS > PLAYLISTS > NODE');if(!collection||!root||root.getAttribute('Type')!=='0')throw Error('Collection or playlist root missing');const byId=new Map(Array.from(collection.children).filter(t=>t.tagName==='TRACK').map(t=>[t.getAttribute('TrackID'),t]));const missing=tracks.filter(t=>!byId.has(String(t.id)));if(missing.length)throw Error('Missing '+missing.length+' tracks: '+missing.map(t=>t.title).join('; '));const name='Brysi Request - '+r.mix_name+' - '+r.id.slice(0,8);if(Array.from(root.children).some(n=>n.getAttribute('Name')===name))throw Error('Playlist already exists in this XML');const node=doc.createElement('NODE');for(const [k,v] of Object.entries({Name:name,Type:'1',KeyType:'0',Entries:String(tracks.length)}))node.setAttribute(k,v);for(const t of tracks){const item=doc.createElement('TRACK');item.setAttribute('Key',String(t.id));node.append(item)}root.append(node);root.setAttribute('Count',String(Array.from(root.children).filter(n=>n.tagName==='NODE').length));const output=new XMLSerializer().serializeToString(doc);const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([output],{type:'application/xml'}));link.download='brysi-request-'+r.id+'.xml';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);feedback.textContent='Playlist XML copy created. Original file unchanged. Import only the new playlist in Rekordbox.'}catch(e){feedback.textContent=e.message}};picker.click()};const history=document.createElement('details');history.append(el('summary','Notification history'));const historyList=document.createElement('div');history.append(historyList);function showHistory(){historyList.replaceChildren();const entries=notifications.filter(n=>n.request_id===r.id);if(!entries.length)historyList.append(el('p','No recorded notifications yet.'));for(const n of entries){historyList.append(el('p',n.created_at+' UTC · '+n.notification_type+' · '+n.delivery_status));if(n.delivery_status==='Rejected'&&(notificationMode==='live'?['AUTO '+r.status,'AUTO '+r.status+' (rescheduled)'].includes(n.notification_type):notificationMode==='test'&&['AUTO TEST '+r.status,'TEST '+r.status,'SIMULATED TEST '+r.status].includes(n.notification_type))){const retry=el('button',notificationMode==='live'?'Resend current status to member':'Resend current status (test)');retry.onclick=async()=>{if(dirty.has(r.id)){feedback.textContent='Save changes first';return}if(!confirm(notificationMode==='live'?'Resend the current status email to the verified member?':'Resend the current status email to Brysi?'))return;retry.disabled=true;try{const response=await fetch('/api/mix-admin',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'retry_email',notification_id:n.id})});const data=await response.json();feedback.textContent=data.sent?'Resend accepted by provider':(data.error||'Resend failed');}catch{feedback.textContent='Outcome unknown; check Resend before retrying.'}finally{try{const h=await fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'});if(!h.ok)throw Error();notifications=(await h.json()).notifications||[];showHistory();}catch{feedback.textContent+=' Reload to check history.';}}};historyList.append(retry);}else if(['Unknown','Sending'].includes(n.delivery_status))historyList.append(el('small','Check Resend before attempting another email.'));}}showHistory();const preview=el('button','Send saved request email preview to Brysi');preview.onclick=async()=>{if(dirty.has(r.id)){feedback.textContent='Save changes first';return}preview.disabled=true;try{const response=await fetch('/api/mix-admin',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'test_email',id:r.id,status:r.status})});const data=await response.json();if(!response.ok||!data.sent)throw Error(data.error||'Preview failed');feedback.textContent='Preview accepted by Resend. Check Gmail.'}catch(e){feedback.textContent=e.message}finally{try{const response=await fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error();const data=await response.json();notifications=data.notifications||[];showHistory();history.open=true;}catch{historyList.append(el('p','History refresh failed. Reload to check the recorded outcome.'));}preview.disabled=false}};const simulate=el('button','Simulate rejected email (test only)');simulate.onclick=async()=>{if(dirty.has(r.id)){feedback.textContent='Save changes first';return}simulate.disabled=true;try{const response=await fetch('/api/mix-admin',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'simulate_rejection',id:r.id})});const data=await response.json();if(!response.ok||!data.simulated)throw Error(data.error||'Simulation failed');const h=await fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'});if(!h.ok)throw Error('History refresh failed');notifications=(await h.json()).notifications||[];showHistory();history.open=true;feedback.textContent='Simulated rejection recorded. No email sent.';}catch(e){feedback.textContent=e.message}finally{simulate.disabled=false}};card.append(save,exp,rb);if(notificationMode==='test')card.append(preview,simulate);if(notificationMode==='paused')save.disabled=true;card.append(feedback,history);list.append(card)}applyFilter()}
+
+const ukToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+let monthCursor=new Date(ukToday().slice(0,7)+'-01T12:00:00Z');
+function jumpRequest(id){filter.value='';search.value='';applyFilter();const card=Array.from(list.children).find(c=>c.dataset.id===id);if(card)card.scrollIntoView({behavior:'smooth',block:'start'});}
+function renderCalendar(){
+ const grid=document.getElementById('calendarGrid'),up=document.getElementById('upcomingMixes');
+ const y=monthCursor.getUTCFullYear(),m=monthCursor.getUTCMonth(),prefix=y+'-'+String(m+1).padStart(2,'0');
+ document.getElementById('monthTitle').textContent=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(monthCursor);
+ const events=requests.filter(r=>['Scheduled','Mixing'].includes(r.status)&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(r.scheduled_at||'')).sort((a,b)=>a.scheduled_at.localeCompare(b.scheduled_at));
+ const dayCount=d=>events.filter(r=>r.scheduled_at.slice(0,10)===d).length;
+ function eventButton(r,compact){const b=el('button',compact?r.scheduled_at.slice(11)+' '+r.mix_name:r.scheduled_at.replace('T',' · ')+' UK — '+r.mix_name+' — '+r.listener_name+' — '+(r.mix_type==='private'?'Private recording':'Live on Twitch')+' — '+r.status);b.style.color=colors[statuses.indexOf(r.status)];b.title=r.listener_name+' · '+r.status;b.onclick=()=>jumpRequest(r.id);if(!compact)b.className='calendar-event';return b;}
+ grid.replaceChildren();for(const d of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])grid.append(el('small',d));
+ const offset=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+ for(let i=0;i<offset;i++)grid.append(document.createElement('div'));
+ for(let d=1;d<=new Date(Date.UTC(y,m+1,0)).getUTCDate();d++){const key=prefix+'-'+String(d).padStart(2,'0'),cell=el('div',String(d));cell.className='calendar-day'+(key===ukToday()?' calendar-today':'');if(dayCount(key)>1){const warning=el('small',' •');warning.className='calendar-clash';warning.title='Multiple bookings';cell.append(warning);}for(const r of events.filter(r=>r.scheduled_at.startsWith(key)))cell.append(eventButton(r,true));grid.append(cell);}
+ up.replaceChildren();const upcoming=events.filter(r=>r.scheduled_at.slice(0,10)>=ukToday());if(!upcoming.length)up.append(el('p','No upcoming scheduled mixes.'));for(const r of upcoming){up.append(eventButton(r,false));if(dayCount(r.scheduled_at.slice(0,10))>1){const warning=el('small','Multiple bookings on this date — review timings.');warning.className='calendar-clash';up.append(warning);}}
+}
+document.getElementById('prevMonth').onclick=()=>{monthCursor.setUTCMonth(monthCursor.getUTCMonth()-1);renderCalendar()};
+document.getElementById('nextMonth').onclick=()=>{monthCursor.setUTCMonth(monthCursor.getUTCMonth()+1);renderCalendar()};
+
+window.addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=''}});
+fetch('/api/mix-admin',{credentials:'same-origin',cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('Access or database check failed ('+r.status+').');return r.json()}).then(data=>{requests=data.requests;notifications=data.notifications||[];notificationMode=data.notification_mode||'paused';document.getElementById('request-notification-mode').textContent=notificationMode==='live'?'Live notifications: verified member emails only. Template tests still go to Brysi.':notificationMode==='test'?'Development mode: all request emails go to Brysi only.':notificationMode==='in-app'?'Member updates appear in the Club Notifications Centre. Request emails are off.':'Notifications and request changes are paused.';const emailHidden=!['live','test'].includes(notificationMode);testEmail.disabled=emailHidden;testEmail.hidden=emailHidden;document.getElementById('emailTemplate').closest('label').hidden=emailHidden;document.getElementById('emailFeedback').hidden=emailHidden;msg.textContent=requests.length+' recent requests';render()}).catch(e=>{msg.textContent=e.message});
+</script><script>
+(()=>{const el=id=>document.getElementById(id),status=el('ap-status');let busy=false,tracks=new Map();fetch('/brysi-catalogue.json').then(r=>r.json()).then(d=>{tracks=new Map(d.map(t=>[String(t.id),t]));}).catch(()=>{});const bulk=el('ap-bulk'),stop=el('ap-stop'),records=new WeakMap();
+const matching=()=>Array.from(el('ap-list').children).filter(p=>!p.hidden&&p.dataset.enabled==='0').map(p=>records.get(p));
+let stopping=false;
+stop.onclick=()=>{stopping=true;stop.disabled=true};
+bulk.onclick=async()=>{
+ if(busy)return;
+ const batch=matching();
+ if(!batch.length||!confirm('Enable all '+batch.length+' matching disabled previews for Club Brysi members? Confirm you have permission to stream every recording in this selection.'))return;
+ busy=true;stopping=false;stop.hidden=false;stop.disabled=false;bulk.disabled=true;
+ let ok=0,failed=0;const errors=[];
+ try{
+ for(const row of batch){
+ if(stopping)break;
+ try{
+ const r=await fetch('/api/mix-admin/audio-catalogue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'enable',id:String(row.track_id),sha256:row.sha256,evidence:row.permission_evidence,confirm:true,compact:true})});
+ const result=await r.json();
+ if(!r.ok||result.enabled!==true){if(![400,409].includes(r.status))stopping=true;throw Error(result.error||'Refresh and check registration');}
+ ok++;
+ }catch(e){failed++;if(errors.length<5)errors.push(row.track_id+' '+e.message);if(e instanceof TypeError||e instanceof SyntaxError)stopping=true}
+ status.textContent='Checked '+(ok+failed)+' of '+batch.length;
+ }
+ }finally{
+ stop.hidden=true;busy=false;await run();
+ status.textContent+=' · Enabled '+ok+' · Failed '+failed+' · Unprocessed '+(batch.length-ok-failed)+' '+errors.join(' / ');
+ }
+};
+function filterRows(){const q=el('ap-search').value.toLowerCase(),f=el('ap-filter').value;for(const p of el('ap-list').children)p.hidden=!p.textContent.toLowerCase().includes(q)||(f!==''&&p.dataset.enabled!==f);const n=matching().length;bulk.disabled=!n;bulk.textContent='Enable matching disabled previews ('+n+')'}el('ap-search').oninput=el('ap-filter').onchange=filterRows;async function run(payload){if(busy)return;busy=true;status.textContent='Loading…';try{const r=await fetch('/api/mix-admin/audio-catalogue',payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');const list=el('ap-list');list.replaceChildren();status.textContent=d.rows.length+' registered · '+d.rows.filter(x=>x.enabled).length+' enabled';for(const row of d.rows){const p=document.createElement('p'),b=document.createElement('button');const t=tracks.get(String(row.track_id));records.set(p,row);p.dataset.enabled=String(Number(row.enabled));p.textContent=(t?t.artist+' – '+t.title+' · ':'')+row.track_id+' · '+(row.enabled?'Enabled':'Disabled')+' · '+row.permission_evidence+' ';b.textContent=row.enabled?'Disable':'Enable';b.onclick=()=>{if(!row.enabled&&!confirm('Confirm you hold permission to stream this recording to members.'))return;run({id:row.track_id,sha256:row.sha256,action:row.enabled?'disable':'enable',confirm:true})};p.append(b);list.append(p)}filterRows()}catch(e){status.textContent=e.message||'Audio manager unavailable'}finally{busy=false}}el('ap-import').onclick=async()=>{if(busy)return;const file=el('ap-file').files[0];if(!file||file.size>5000000){status.textContent='Choose a JSON manifest under 5 MB.';return}let rows;try{const d=JSON.parse(await file.text());rows=Array.isArray(d)?d:Array.isArray(d?.tracks)?d.tracks:d&&typeof d==='object'?Object.entries(d).map(([id,t])=>({...t,id})):null;if(!Array.isArray(rows)||!rows.length||rows.length>5000||rows.some(t=>!t||!/^\d+$/.test(String(t.id??''))||!/^[a-f0-9]{64}$/i.test(String(t.sha256??''))||typeof t.permission_evidence!=='string'||!t.permission_evidence.trim()))throw Error();}catch{status.textContent='Invalid publication manifest: track ID, SHA-256 and permission evidence are required.';return}if(!confirm('Register '+rows.length+' manifest entries as disabled previews? Existing registrations will be left unchanged.'))return;busy=true;let ok=0,failed=0,skipped=0;const errors=[];try{const initial=await fetch('/api/mix-admin/audio-catalogue',{cache:'no-store'});if(!initial.ok)throw Error('Cannot read existing registrations');const existing=new Set((await initial.json()).rows.map(x=>String(x.track_id)));for(const t of rows){const id=String(t.id??'');if(existing.has(id)){skipped++;continue}try{const r=await fetch('/api/mix-admin/audio-catalogue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'register',compact:true,id,sha256:t.sha256.toLowerCase(),evidence:t.permission_evidence})});if(!r.ok)throw Error((await r.json()).error||'Failed');ok++;existing.add(id);}catch(e){failed++;if(errors.length<10)errors.push(id+': '+e.message)}status.textContent='Import: '+(ok+failed+skipped)+' / '+rows.length;} }catch(e){errors.push(e.message)}finally{busy=false;await run();status.textContent+=' · Imported '+ok+' · Skipped '+skipped+' · Failed '+failed+(errors.length?' · '+errors.join('; '):'');}};el('ap-refresh').onclick=()=>run();el('ap-register').onclick=()=>run({action:'register',id:el('ap-id').value.trim(),sha256:el('ap-hash').value.trim(),evidence:el('ap-evidence').value.trim()});})();
+</script><script>
+(()=>{
+  const el=id=>document.getElementById('mm-'+id);
+  const list=el('list'), message=el('message'), history=el('history');
+  let rows=[], busy=false, sequence=0;
+  function node(tag,label){
+    const item=document.createElement(tag);
+    item.textContent=label;
+    return item;
+  }
+  async function api(query='',data){
+    const response=await fetch('/api/mix-admin/members'+query,{
+      cache:'no-store',
+      ...(data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+    });
+    const result=await response.json().catch(()=>null);
+    if(!response.ok||!result)throw Error(result?.error||'Check your admin login and refresh.');
+    return result;
+  }
+  async function details(email){
+    const id=++sequence;
+    history.textContent='Loading…';
+    try{
+      const {requests,audit=[],logins=[]}=await api('?email='+encodeURIComponent(email));
+      if(id!==sequence)return;
+      history.replaceChildren(node('h3',email),node('h4','Recent membership changes (UTC)'));
+      if(!audit.length)history.append('No changes recorded');
+      for(const a of audit){
+        const change=a.action==='edit'?[a.old_name||'(blank)',a.new_name||'(blank)']:
+          [a.old_status||'Unregistered',a.new_status];
+        history.append(node('p',[a.created_at,a.actor,a.action,change.join(' → ')].join(' · ')));
+      }
+      history.append(node('h4','Recent requests'));
+      if(!requests.length)history.append('No requests');
+      for(const x of requests)history.append(node('p',[x.mix_name,x.status,x.track_count+' tracks',x.created_at].join(' · ')));
+      history.append(node('h4','Sign-in history (UTC, up to 90 days)'));
+      if(!logins.length)history.append('No sign-ins recorded');
+      for(const login of logins)history.append(node('p',[login.signed_in,login.remember?'Remembered':'Standard',login.state].join(' · ')));
+      history.scrollIntoView({block:'nearest'});
+    }catch(e){if(id===sequence)history.textContent=e.message;}
+  }
+  function render(){
+    list.replaceChildren();
+    const q=el('search').value.trim().toLowerCase();
+    for(const m of rows){
+      if(![m.email,m.display_name,m.status].join(' ').toLowerCase().includes(q))continue;
+      const p=node('p',[m.email,m.display_name,m.status,m.joined_at&&'Joined '+m.joined_at,m.request_count+' requests',m.last_login?'Last sign-in '+m.last_login+' UTC':null].filter(Boolean).join(' · '));
+      p.style.overflowWrap='anywhere';
+      p.append(document.createElement('br'));
+      function button(label,fn){
+        const b=node('button',label);
+        b.type='button';
+        b.onclick=()=>{if(!busy)fn();};
+        p.append(b);
+      }
+      button('View requests & history',()=>details(m.email));
+      if(m.status==='Active')button('Sign out all devices',()=>{
+        if(confirm('Sign '+m.email+' out of Club Brysi on every device?'))run({action:'logout',email:m.email});
+      });
+      if(m.email.toLowerCase()==='brysi84@gmail.com')p.append(' Protected administrator');
+      else if(m.status==='Unregistered')button('Add member',()=>{
+        el('email').value=m.email;
+        el('name').value='';
+        el('name').focus();
+      });
+      else{
+        button('Edit name',()=>{
+          const name=prompt('Display name for '+m.email,m.display_name||'');
+          if(name!==null)run({action:'edit',email:m.email,display_name:name,previous_name:m.display_name});
+        });
+        const label={Invited:'Activate',Active:'Suspend',Suspended:'Reinstate'}[m.status];
+        if(label)button(label,()=>{
+          if(confirm(label+' '+m.email+'?'))run({action:label.toLowerCase(),email:m.email});
+        });
+      }
+      list.append(p);
+    }
+    if(!list.childElementCount)list.textContent='No matching contacts';
+  }
+  async function run(data){
+    if(busy)return;
+    busy=true;
+    ++sequence;
+    history.replaceChildren();
+    message.textContent=data?'Saving…':'';
+    el('refresh').disabled=true;
+    el('form').inert=true;
+    list.inert=true;
+    try{
+      if(data){
+        const saved=await api('',data);
+        message.textContent='Saved '+saved.email+' · '+saved.status;
+        if(data.action==='add'){el('form').reset();el('search').value=saved.email;}
+      }
+      el('status').textContent='Loading…';
+      rows=[];
+      rows=(await api()).members;
+      el('status').textContent=[rows.length+' contacts',...['Active','Invited','Suspended','Unregistered'].map(s=>rows.filter(m=>m.status===s).length+' '+s.toLowerCase())].join(' · ');
+      render();
+    }catch(e){
+      if(!rows.length){list.replaceChildren();el('status').textContent='Refresh members to reload.';}
+      message.textContent=(message.textContent.startsWith('Saved ')?message.textContent+' · ':'')+e.message;
+    }finally{
+      busy=false;
+      list.inert=el('form').inert=el('refresh').disabled=false;
+    }
+  }
+  const inv=id=>document.getElementById('mi-'+id);
+  let current,working=false;
+  async function invitations(data){
+    if(working)return;
+    working=true;
+    inv('msg').textContent='Loading…';
+    try{
+      if(data){
+        const result=await api('?invites',data);
+        if(result.link){
+          current=result.id;
+          inv('link').value=result.link;
+          inv('label').textContent='Invite #'+current+' · Copy now. The link cannot be recovered after leaving this page.';
+          inv('wa').href='https://wa.me/?text='+encodeURIComponent('*You’re invited to Club Brysi*\n\nMusic Brings People Together.\n\nYour personal link works once and expires 48 hours after creation. Please keep it private.\n\n'+result.link);
+          inv('share').hidden=false;
+        }
+      }
+      const {invites}=await api('?invites');
+      inv('msg').textContent=invites.length?'':'No invitations yet';
+      inv('list').replaceChildren();
+      if(!invites.some(i=>i.id===current&&i.state==='Open'))inv('share').hidden=true;
+      for(const i of invites){
+        const p=node('p',['#'+i.id,i.state,i.approval?'Manual approval':'Auto activation',i.recipient,i.accepted||'Expires '+i.expires].filter(Boolean).join(' · ')+' UTC');
+        if(i.state==='Open'){
+          const b=node('button','Revoke');
+          b.type='button';
+          b.onclick=()=>{if(confirm('Revoke invite #'+i.id+'?'))invitations({action:'revoke',id:i.id});};
+          p.append(b);
+        }
+        inv('list').append(p);
+      }
+    }catch(e){inv('msg').textContent=e.message;}
+    finally{working=false;}
+  }
+  inv('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(inv('link').value);inv('msg').textContent='Copied';}
+    catch{inv('link').select();inv('msg').textContent='Copy the selected link manually';}
+  };
+  inv('create').onclick=()=>{
+    const approval=inv('approval').checked;
+    if(approval||confirm('Automatically activate whoever claims this link?'))invitations({action:'generate',approval});
+  };
+  inv('refresh').onclick=()=>invitations();
+  document.getElementById('mi').ontoggle=e=>{if(e.target.open)invitations();};
+  el('form').onsubmit=e=>{
+    e.preventDefault();
+    run({action:'add',email:el('email').value,display_name:el('name').value});
+  };
+  el('search').oninput=render;
+  el('refresh').onclick=()=>run();
+  el('refresh').closest('details').addEventListener('toggle',e=>{if(e.target.open)run();});
+})();
+</script><script>
+(()=>{
+const $=key=>document.getElementById('cc-'+key);
+const panels={home:'Overview',requests:'Mix requests',calendar:'Calendar',members:'Members & invites','member-activity':'Member dashboard','club-music':'Club music',content:'Club content',polls:'Club polls',audio:'Audio previews',analytics:'Analytics',event:'Events',notice:'Homepage'};
+const node=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
+let tab='',posts=[],editing=null,dirty=false,loaded=false,seq=0;
+function edit(post){
+ editing=post;dirty=false;
+ for(const k of ['title','day','details','link'])$(k).value=post?.[k]||'';
+ $('published').checked=!!post?.published;
+ $('result').textContent='';
+}
+function drawEditor(){
+ const event=tab==='event';
+ $('heading').textContent=event?'Featured events':'Homepage announcement';
+ $('date').hidden=$('reset').hidden=!event;
+ $('day').required=event;
+ $('posts').replaceChildren(node('p',event?'Featured events appear above the Skiddle listings until the end of their UK date.':'One announcement appears below the homepage introduction.'));
+ if(event)for(const p of posts.filter(p=>p.kind==='event')){
+   const row=node('p',p.day+' · '+p.title+' · '+(p.published?'Published':'Draft'));
+   const b=node('button','Edit');
+   b.onclick=()=>{if(!dirty||confirm('Discard unsaved edits?'))edit(p);};
+   row.append(b);$('posts').append(row);
+ }
+ if(!dirty)edit(event?null:posts.find(p=>p.kind==='notice'));
+}
+function show(key){
+ if(!Object.hasOwn(panels,key)||tab===key)return;
+ if(dirty&&!confirm('Discard unsaved edits?'))return;
+ dirty=false;tab=key;
+ window.history.replaceState(null,'',location.pathname+location.search+'#'+key);
+ for(const k of ['home','analytics','edit','stats','requests','calendar','members','audio','content','polls','member-activity','club-music']){
+   $(k).hidden=!(key===k||k==='stats'&&key==='requests'||k==='edit'&&['event','notice'].includes(key));
+ }
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
+ if(key==='members'||key==='audio')$(key).querySelector('details').open=true;
+ if(key==='audio')document.getElementById('ap-refresh').click();
+ if(key==='content')document.dispatchEvent(new Event('brysi-club-content-open'));
+ if(key==='polls')document.dispatchEvent(new Event('brysi-club-polls-open'));
+ if(key==='member-activity')document.dispatchEvent(new Event('brysi-member-activity-open'));
+ if(key==='club-music')document.dispatchEvent(new Event('brysi-club-music-open'));
+ if(!$('edit').hidden)drawEditor();
+ if(key==='analytics'||key==='home'||!loaded)load();
+}
+for(const [key,label] of Object.entries(panels)){
+ const b=node('button',label);b.dataset.key=key;b.onclick=()=>show(key);$('nav').append(b);
+}
+for(const b of document.querySelectorAll('[data-cc-open]'))b.onclick=()=>show(b.dataset.ccOpen);
+function metric(container,label,value,target){
+ const el=node(target?'button':'div',label);el.append(node('b',value??'—'));
+ if(target)el.onclick=()=>show(target);
+ $(container).append(el);
+}
+async function api(body){
+ const r=await fetch('/api/mix-admin/control',{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
+ const data=await r.json().catch(()=>null);
+ if(!r.ok||!data)throw Error(data?.error||'Refresh your admin sign-in.');
+ return data;
+}
+async function load(){
+ const id=++seq;
+ $('msg').textContent='Refreshing overview…';
+ try{
+   const data=await api();
+   if(id!==seq)return;
+   posts=data.posts;loaded=true;
+   const s=data.stats;
+   $('summary').replaceChildren();$('trends').replaceChildren();
+   for(const [label,key,target] of [['Pending mixes','pending','requests'],['Scheduled mixes','scheduled','calendar'],['Active members','members','members'],['Invited members','invited','members'],['Open invite links','links','members'],['Registered previews','registered','audio'],['Enabled previews','audio','audio']])metric('summary',label,s[key],target);
+   for(const [label,key] of [['Sign-ins','sessions'],['Members signing in','listeners'],['Memberships created','joined'],['Mix requests','mixes']])metric('trends',label,s[key]);
+   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const upcoming=posts.filter(p=>p.kind==='event'&&p.published&&p.day>=today).sort((a,b)=>a.day.localeCompare(b.day));
+   $('next').textContent=upcoming.length?'':'No upcoming featured events.';
+   for(const p of upcoming.slice(0,5))$('next').append(node('p',p.day+' · '+p.title));
+   $('chart').replaceChildren();
+   if(!s.daily?.length)$('chart').textContent='No homepage counts available yet.';
+   else for(let i=6;i>=0;i--){
+     const date=new Date(Date.now()-i*86400000).toISOString().slice(0,10);
+     const n=s.daily.find(d=>d.day===date)?.n??0;
+     const bar=node('div',n),fill=node('i','');
+     fill.style.height=(100*n/Math.max(1,...s.daily.map(d=>d.n)))+'px';
+     bar.append(fill,date.slice(8)+'/'+date.slice(5,7));$('chart').append(bar);
+   }
+   $('msg').textContent='Overview updated '+new Date().toLocaleTimeString('en-GB')+' · A dash means data is unavailable.';
+   if(!$('edit').hidden&&!dirty)drawEditor();
+ }catch(e){if(seq===id)$('msg').textContent=e.message;}
+}
+$('editor').oninput=()=>dirty=true;
+$('refresh').onclick=load;
+$('reset').onclick=()=>{if(!dirty||confirm('Discard unsaved edits?'))edit(null);};
+$('editor').onsubmit=async e=>{
+ e.preventDefault();
+ if(!loaded){$('result').textContent='Refresh the overview first.';return;}
+ const body={kind:tab,id:editing?.id,revision:editing?.revision||0,published:$('published').checked};
+ for(const k of ['title','day','details','link'])body[k]=$(k).value;
+ $('edit').inert=$('nav').inert=true;
+ try{
+   await api(body);dirty=false;await load();
+   $('result').textContent=body.published?'Saved to the preview website.':'Saved and hidden from the preview website.';
+ }catch(err){$('result').textContent=err.message;}
+ finally{$('edit').inert=$('nav').inert=false;}
+};
+const initial=location.hash.slice(1);show(Object.hasOwn(panels,initial)?initial:'home');
+})();
+</script><script>
+(()=>{const $=id=>document.getElementById(id);let missing=null;
+$('stage-audit').onclick=async()=>{const b=$('stage-audit');b.disabled=true;$('stage-export').disabled=true;missing=null;$('stage-result').textContent='Scanning private R2 storage…';$('stage-genres').replaceChildren();
+try{const r=await fetch('/api/mix-admin/staged-audio',{cache:'no-store'});if(!r.ok)throw Error('Audit unavailable ('+r.status+')');const d=await r.json();missing=d.missing;window.dispatchEvent(new CustomEvent('brysi-stage-audit',{detail:d.ready||[]}));
+$('stage-result').textContent=['Stored objects: '+d.objects,'Matched tracks: '+d.matched+' / '+d.total,'Missing tracks: '+missing.length,'Extra versions: '+d.duplicates,'Invalid metadata or size: '+d.invalid,'Unknown IDs: '+d.unknown,'Storage: '+(d.bytes/1000000).toFixed(2)+' MB','Matching registered versions: '+d.registeredMatches,'Matching enabled registrations: '+d.enabledMatches,'Ready to register: '+(d.ready||[]).length,'Metadata checks only; audio bytes not independently hashed.'].join('\n');
+for(const g of d.genres){const p=document.createElement('p');p.textContent=g.genre+': '+g.matched+' / '+g.total+' ('+(100*g.matched/g.total).toFixed(1)+'%)';$('stage-genres').append(p);}$('stage-export').disabled=false;
+}catch(e){$('stage-result').textContent=e.message;}finally{b.disabled=false;}};
+$('stage-export').onclick=()=>{if(!missing)return;const url=URL.createObjectURL(new Blob([JSON.stringify(missing,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='staged-missing-tracks.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+})();
+</script><script src="/club-content-admin.js?v=1" defer></script><link rel="stylesheet" href="/club-polls.css?v=1"><script src="/club-polls-admin.js?v=1" defer></script><script src="/stage-import.js?v=1" defer></script><link rel="stylesheet" href="/club-member-activity.css?v=1"><script src="/club-member-activity.js?v=1" defer></script><link rel="stylesheet" href="/club-music.css?v=1"><script src="/brysi-track-display.js?v=1"></script><script src="/club-music.js?v=1" defer></script></html>

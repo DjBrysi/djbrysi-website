@@ -1,0 +1,40 @@
+/* Club Brysi listening room. Preview source and member access are unchanged. */
+.brysi-club .club-player{background:radial-gradient(ellipse at 100% 10%,#62278c70,transparent 60%),linear-gradient(125deg,#261831,#15101d);border:1px solid #80539b;border-left:3px solid #ff963f;border-radius:12px;padding:clamp(15px,3vw,24px);margin:15px 0;display:flex;flex-direction:column;gap:12px}
+.brysi-club .club-player-info{min-width:0;display:flex;flex-direction:column;gap:6px}
+.brysi-club .club-player-kicker{font-size:11px;letter-spacing:.12em;font-weight:800;color:#ffae66}
+.brysi-club #preview-title{font-size:clamp(22px,4vw,32px);line-height:1.15;overflow-wrap:anywhere}
+.brysi-club #preview-artist{color:#e5cde9;overflow-wrap:anywhere}
+.brysi-club .club-player-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brysi-club #private .club-player-controls button{background:#39204b;border-color:#9666b3}
+.brysi-club #private .club-player-controls .check{margin-left:auto}
+.brysi-club #private #preview-auto{width:18px;height:18px;margin:0;accent-color:#ff963f}
+.brysi-club .club-player audio{display:block;width:100%;max-width:100%;height:42px}
+.brysi-club #preview-queue{font-size:13px;color:#cdb3e2;margin:0}
+.brysi-club .preview-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
+.brysi-club .preview-filters label{display:block;font-size:13px;font-weight:650;min-width:0}
+.brysi-club #private .preview-filters input,.brysi-club #private .preview-filters select{box-sizing:border-box;width:100%;margin:6px 0;background:#100b19;color:white;border:1px solid #79528c;border-radius:9px;font:inherit;padding:12px;min-width:0}
+.brysi-club .preview-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:10px 0}
+.brysi-club #room-fav-status{margin:6px 0;color:#ffb16f;font-size:13px}
+.brysi-club #private #picklist{max-height:530px;overflow:auto;border:1px solid #4a315b;border-radius:9px;scrollbar-color:#8d53ae #1a1323}
+.brysi-club .preview-row{display:flex;align-items:center;gap:10px;justify-content:space-between;min-width:0;padding:14px;border-bottom:1px solid #422e4f;background:#18111f}
+.brysi-club .preview-row:last-child{border-bottom:0}
+.brysi-club .preview-row.is-playing{background:#38204b;box-shadow:inset 3px 0 #ff963f}
+.brysi-club .preview-track{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;overflow-wrap:anywhere}
+.brysi-club .preview-track strong{font-size:15px}
+.brysi-club .preview-genres{font-size:11px;color:#b89bce}
+.brysi-club .preview-row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.brysi-club #private .preview-row-actions button{font-size:13px;min-height:36px;padding:8px 10px}
+.brysi-club .preview-save[aria-pressed=true]{color:#ffd0a4;border-color:#ff963f}
+.brysi-club .preview-add{font-size:12px;font-weight:650;color:#e7c5ff;padding:8px;white-space:nowrap}
+.brysi-club #preview-pagination{justify-content:space-between}
+@media(max-width:700px){.brysi-club .preview-filters{grid-template-columns:1fr 1fr}.brysi-club .preview-filters label:first-child{grid-column:1/-1}.brysi-club .preview-row{align-items:flex-start;flex-direction:column}.brysi-club .preview-row-actions{justify-content:flex-start}.brysi-club #private .club-player-controls .check{margin-left:0}}
+@media(max-width:380px){.brysi-club .preview-filters{grid-template-columns:1fr}.brysi-club .preview-filters label:first-child{grid-column:auto}}
+
+/* Discovery keeps the same player and queue as the full library. */
+.brysi-club .discovery-panel{margin:16px 0;padding:16px;border:1px solid #79528c;border-radius:12px;background:linear-gradient(115deg,#291a36,#18111f 70%);min-width:0}
+.brysi-club .discovery-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.brysi-club .discovery-head h3{margin:0}
+.brysi-club .discovery-modes{display:flex;flex-wrap:wrap;gap:8px}
+.brysi-club #private .discovery-modes button[aria-pressed=true]{background:#ff924a;color:#160d08;border-color:#ff924a;font-weight:700}
+.brysi-club #discovery-note{font-size:13px;color:#ded0ed;margin:12px 0 0}
+.brysi-club .discovery-reason{color:#ffb16f;font-weight:650}

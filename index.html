@@ -103,9 +103,9 @@ img[width][height]{height:auto}
 <button aria-controls="navlinks" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button>
 <nav aria-label="Main navigation" id="navlinks">
 <a href="#home">Home</a><a href="#live">Live</a><a href="#mixes">Mixes</a><a href="#events">Events</a>
-<details id="b3more"><summary>More</summary><div><a href="#tracks">My tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a></div></details>
+<details id="b3more"><summary>More</summary><div><a href="#tracks">My tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a><a data-club-release hidden href="/pier-archive">Wigan Pier Archive</a><a data-club-release hidden href="/build-your-mix">Build Your Own Mix</a></div></details>
 </nav>
-
+<a class="b3member" data-club-release hidden href="/members">Club Brysi <span>↗</span></a>
 </header>
 <main>
 <section id="home" class="b3intro" aria-label="DJ Brysi">
@@ -382,7 +382,7 @@ img[width][height]{height:auto}
  }
  fit();document.fonts.ready.then(fit);window.addEventListener('resize',fit);
 })();
-</script><script src="/live-viewer.js?v=1" defer></script>
+</script><script src="/live-viewer.js?v=1" defer></script><style>[data-club-release][hidden]{display:none!important}</style><script>fetch("/api/club-release-status",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d?.enabled===true)document.querySelectorAll("[data-club-release]").forEach(e=>e.hidden=false)}).catch(()=>{});</script>
 </body>
 </html>
 

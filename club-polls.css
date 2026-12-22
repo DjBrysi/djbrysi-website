@@ -1,0 +1,16 @@
+#cp-list,#pa-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.club-poll-card{border:1px solid #694080;border-left:3px solid #ff963f;border-radius:10px;padding:18px;background:linear-gradient(135deg,#251737,#15101d);min-width:0;overflow-wrap:anywhere}
+.club-poll-card h3{margin:8px 0 15px;font-size:20px}
+.club-poll-state{font-weight:800;color:#ffad68;letter-spacing:.08em}
+.club-poll-card fieldset{border:0;margin:0;padding:0;min-width:0}
+.club-poll-card legend{font-size:14px;color:#ddc7eb;margin:0 0 8px}
+.brysi-club #private .club-poll-option{display:flex;align-items:center;gap:12px;background:#100c18;border:1px solid #52365f;border-radius:8px;padding:10px;margin:8px 0;cursor:pointer}
+.brysi-club #private .club-poll-option input{width:18px;height:18px;accent-color:#ff963f;margin:0;flex:0 0 auto}
+.brysi-club #private .club-poll-option span{min-width:0;overflow-wrap:anywhere}
+.club-poll-option:has(input:checked){outline:2px solid #ff963f}
+.club-poll-card form>small{display:block;margin:10px 0}
+.brysi-club #private .club-poll-card button[type=submit]{background:#7937c7;border-color:#c08cf9;font-weight:800}
+.club-poll-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:12px 0;font-size:14px}
+.club-poll-result strong{color:#ffad68;white-space:nowrap}
+.club-poll-card .club-poll-result progress{grid-column:1/-1;width:100%;height:10px;accent-color:#b66fea}
+#pa-form{max-width:720px;border-top:1px solid #694080;margin-top:20px;padding-top:16px}
