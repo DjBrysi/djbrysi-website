@@ -63,14 +63,21 @@ export async function onRequestPost({request,env}){
              headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json'},
              body:JSON.stringify({from:'Club Brysi <requests@djbrysi.co.uk>',to:[email],subject:'Your Club Brysi sign-in code',
                text:'Your Club Brysi sign-in code\n\n'+pin+'\n\nExpires in 10 minutes. Keep this code private. If you did not request it, ignore this email.',
-          html:`<div style="background:#110c19;padding:24px 12px;font-family:Arial,sans-serif;text-align:center;color:#fff">
-          <div style="margin:auto;max-width:420px;background:#21152f;padding:28px 12px;border-radius:18px">
-          <strong style="color:#ffb36e;letter-spacing:3px">CLUB BRYSI</strong>
-          <h1 style="font-size:21px;color:#fff">Your sign-in code</h1>
-          <div dir="ltr" style="display:inline-block;background:#f7edff;color:#251233;border-radius:12px;padding:14px 18px;font:bold 40px/1.25 monospace;letter-spacing:4px;white-space:nowrap;user-select:all;-webkit-user-select:all">${pin}</div>
-          <p style="color:#fff">Double-click or press and hold, then choose Copy.</p>
-          <p style="color:#e0cce9;font-size:14px">Expires in 10 minutes. Keep this code private.<br>If you didn’t request it, ignore this email.</p>
-          </div></div>`})});
+          html:`<div style="background:#09070c;padding:20px 10px;font-family:Arial,Helvetica,sans-serif;color:#faf6ff;text-align:center">
+          <table role="presentation" align="center" cellspacing="0" cellpadding="0" width="100%" style="max-width:500px;margin:0 auto;border:1px solid #79469a;border-radius:12px;overflow:hidden;background:#17101f">
+          <tr><td align="center" bgcolor="#100b17" background="https://www.djbrysi.co.uk/brysi-graffiti-v4.png" style="background-color:#100b17;background-image:url('https://www.djbrysi.co.uk/brysi-graffiti-v4.png');background-position:center;background-size:cover;padding:22px 12px 20px;border-bottom:3px solid #ff7900">
+          <img src="https://www.djbrysi.co.uk/brysi-logo.png" width="160" height="86" alt="DJ Brysi" style="display:block;width:160px;max-width:100%;height:auto;margin:0 auto 10px;border:0;color:#fff;font-size:24px;font-weight:bold">
+          <strong style="display:inline-block;background:#100b17;color:#ffb16f;font-size:12px;letter-spacing:3px;padding:7px 12px;border-radius:4px">CLUB BRYSI</strong>
+          </td></tr>
+          <tr><td align="center" bgcolor="#17101f" style="padding:24px 14px 26px;background:#17101f">
+          <h1 style="font-size:24px;line-height:1.25;color:#fff;margin:0 0 8px">Your sign-in code</h1>
+          <p style="font-size:14px;line-height:1.5;color:#d9c8ec;margin:0 0 20px">Enter this code to access Club Brysi.</p>
+          <div dir="ltr" style="display:inline-block;background:#29143d;color:#fff;border:1px solid #b76aff;border-top:3px solid #ff7900;border-radius:8px;padding:14px 12px;font:bold 38px/1.25 monospace;letter-spacing:3px;white-space:nowrap;user-select:all;-webkit-user-select:all">${pin}</div>
+          <p style="font-size:14px;line-height:1.5;color:#faf6ff;margin:15px 0 20px">Double-click or press and hold, then choose Copy.</p>
+          <p style="font-size:13px;line-height:1.6;color:#d9c8ec;margin:0"><strong style="color:#ffb16f">Expires in 10 minutes.</strong><br>Keep this code private. If you didn’t request it, ignore this email.</p>
+          </td></tr>
+          <tr><td align="center" bgcolor="#100b17" style="background:#100b17;border-top:1px solid #79469a;padding:16px 12px"><a href="https://www.djbrysi.co.uk/" style="color:#ffb16f;font-size:13px;font-weight:bold;text-decoration:none">www.djbrysi.co.uk</a></td></tr>
+          </table></div>`})});
            if(response.ok)return;
          }catch{}
          console.error('Club Brysi sign-in email failed');

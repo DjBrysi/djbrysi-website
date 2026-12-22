@@ -47,7 +47,7 @@ test('member sign-in, isolated request, notification and suspension (mock email 
  const e={...env,CLUB_DB:db,RESEND_API_KEY:'test',ASSETS:{fetch:async()=>Response.json(tracks)}};
  await db.prepare("INSERT INTO members(email,display_name,status) VALUES(?,?,'Active')").bind(email,'Member').run();
  const post=(p,data,cookie='')=>new Request(production+p,{method:'POST',headers:{Origin:production,'Content-Type':'application/json',Cookie:cookie},body:JSON.stringify(data)});
- let pin,emails=0;const fetchOriginal=globalThis.fetch;globalThis.fetch=async(url,opts)=>{emails++;const body=JSON.parse(opts.body);assert.deepEqual(body.to,[email]);pin=body.text.match(/\b\d{6}\b/)[0];return Response.json({id:'mock'})};
+ let pin,emails=0;const fetchOriginal=globalThis.fetch;globalThis.fetch=async(url,opts)=>{emails++;const body=JSON.parse(opts.body);assert.deepEqual(body.to,[email]);pin=body.text.match(/\b\d{6}\b/)[0];assert.ok(body.html.includes('https://www.djbrysi.co.uk/brysi-logo.png'));assert.ok(body.html.includes('https://www.djbrysi.co.uk/brysi-graffiti-v4.png'));assert.ok(body.html.includes('>'+pin+'</div>'));assert.ok(body.html.includes('Expires in 10 minutes.'));return Response.json({id:'mock'})};
  try{
  const send=await login({request:post('/api/members/login',{action:'send',email}),env:e});assert.equal(send.status,200);const {nonce}=await send.json();
  const verify=await login({request:post('/api/members/login',{action:'verify',email,nonce,code:pin}),env:e});assert.equal(verify.status,200);const token=verify.headers.get('set-cookie').split(';')[0];assert.match(verify.headers.get('set-cookie'),/Secure; HttpOnly/);
