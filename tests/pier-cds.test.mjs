@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const sharedSource=await readFile(new URL('../functions/_shared/pier-cds.js',import.meta.url),'utf8');
+const shared=await import('data:text/javascript;base64,'+Buffer.from(sharedSource).toString('base64'));
+const memberSource=(await readFile(new URL('../functions/api/members/pier-cds.js',import.meta.url),'utf8')).replace(/^import .*;\n/,'').replace('export async function','async function');
+const member=new Function('json','validId','stream',memberSource+';return onRequest')(shared.json,shared.validId,shared.stream);
+const adminSource=(await readFile(new URL('../functions/api/mix-admin/pier-cds.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace('export async function','async function');
+const admin=auth=>new Function('authorized',...Object.keys(shared),adminSource+';return onRequest')(async()=>auth,...Object.values(shared));
+test('range handling',()=>{for(const [range,expected] of [[null,{offset:0,length:100,status:200}],['bytes=20-29',{offset:20,length:10,status:206}],['bytes=-10',{offset:90,length:10,status:206}],['bytes=99-',{offset:99,length:1,status:206}],['bytes=100-',null],['bytes=-0',null],['bytes=0-2,4-9',null]])assert.deepEqual(shared.parseRange(range,100),expected)});
+test('timestamps must refer to known tracks',()=>{assert.equal(shared.validateTimes('{"1":20}',[{number:'1'}]),'{"1":20}');for(const s of ['{"2":20}','{"1":-1}','{"1":1.4}'])assert.throws(()=>shared.validateTimes(s,[{number:'1'}]));});
+test('member gate fails closed',async()=>{const request=new Request('https://www.djbrysi.co.uk/api/members/pier-cds');assert.equal((await member({request,env:{},data:{}})).status,401);assert.equal((await member({request,env:{},data:{clubEmail:'test'}})).status,404);});
+test('admin gate and storage fail closed',async()=>{const request=new Request('https://www.djbrysi.co.uk/api/mix-admin/pier-cds');assert.equal((await admin(false)({request,env:{}})).status,403);assert.equal((await admin(true)({request,env:{}})).status,503);const post=new Request(request.url,{method:'POST',headers:{Origin:'https://other.example'}});assert.equal((await admin(true)({request:post,env:{PIER_CD_AUDIO:{},CLUB_DB:{}}})).status,403);});
+test('member streaming requires approved row',async()=>{const req=new Request('https://www.djbrysi.co.uk/api/members/pier-cds?id=12345678-1234-1234-1234-123456789012');const env={BRYSI_PIER_STREAMING_ENABLED:'1',PIER_CD_AUDIO:{},CLUB_DB:{prepare(sql){assert.match(sql,/approved=1/);return {bind:()=>({first:async()=>null})}}}};assert.equal((await member({request:req,env,data:{clubEmail:'test'}})).status,404)});

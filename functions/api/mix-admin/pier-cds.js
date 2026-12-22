@@ -1,0 +1,48 @@
+import {authorized} from '../../_shared/admin-auth.js';
+import {MAX_BYTES,json,validId,storageKey,setup,edition,validateTimes,stream} from '../../_shared/pier-cds.js';
+export async function onRequest({request,env}){
+ if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
+ const url=new URL(request.url),id=url.searchParams.get('id');
+ if(!['GET','HEAD','POST','PUT'].includes(request.method))return json({error:'Method not allowed'},405);
+ if(!env.PIER_CD_AUDIO||!env.CLUB_DB)return json({error:'Private CD storage not connected',storage:false},503);
+ if(['POST','PUT'].includes(request.method)&&request.headers.get('Origin')!==url.origin)return json({error:'Invalid origin'},403);
+ try{
+ await setup(env);
+ if(request.method==='GET'||request.method==='HEAD'){
+  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM pier_cd_audio WHERE id=?').bind(id).first();return row?stream(request,env,row):json({error:'Not found'},404);}
+  if(request.method==='HEAD')return json({error:'Not found'},404);
+  const {results}=await env.CLUB_DB.prepare('SELECT * FROM pier_cd_audio ORDER BY created_at DESC,id').all();
+  return json({storage:true,memberRelease:env.BRYSI_PIER_STREAMING_ENABLED==='1',rows:results});
+ }
+ if(request.method==='POST'){
+  const dj=url.searchParams.get('dj'),volume=url.searchParams.get('volume'),disc=url.searchParams.get('disc');
+  const tracks=await edition(request,env,dj,volume,disc);if(!tracks)return json({error:'Unknown archive edition or disc'},400);
+  const size=Number(request.headers.get('Content-Length'));if(!Number.isSafeInteger(size)||size<1||size>MAX_BYTES||!request.body)return json({error:'MP3 must be between 1 byte and 90 MB'},413);
+  if(request.headers.get('Content-Type')!=='audio/mpeg')return json({error:'MP3 audio required'},415);
+  let timestamps;try{timestamps=validateTimes(request.headers.get('X-Pier-Timestamps')||'{}',tracks);}catch{return json({error:'Invalid track timestamps'},400);}
+  const newId=crypto.randomUUID(),key=storageKey(newId);
+  const obj=await env.PIER_CD_AUDIO.put(key,request.body,{httpMetadata:{contentType:'audio/mpeg'},customMetadata:{purpose:'private-pier-cd'}});
+  if(!obj||obj.size!==size){if(obj)await env.PIER_CD_AUDIO.delete(key);return json({error:'Upload size mismatch'},409);}
+  try{await env.CLUB_DB.prepare('INSERT INTO pier_cd_audio(id,dj,volume,disc,bytes,timestamps) VALUES(?,?,?,?,?,?)').bind(newId,dj,volume,disc,size,timestamps).run();}
+  catch(e){await env.PIER_CD_AUDIO.delete(key);throw e;}
+  return json({id:newId,approved:false},201);
+ }
+ const raw=await request.text();if(raw.length>8000)return json({error:'Too large'},413);
+ let d;try{d=JSON.parse(raw);}catch{return json({error:'Invalid JSON'},400);}
+ if(!validId(d?.id))return json({error:'Invalid disc'},400);
+ const row=await env.CLUB_DB.prepare('SELECT * FROM pier_cd_audio WHERE id=?').bind(d.id).first();if(!row)return json({error:'Not found'},404);
+ if(d.action==='timestamps'){
+  const tracks=await edition(request,env,row.dj,row.volume,row.disc);if(!tracks)return json({error:'Archive edition unavailable'},400);
+  let ts;try{ts=validateTimes(JSON.stringify(d.timestamps),tracks);}catch{return json({error:'Invalid timestamps'},400);}
+  await env.CLUB_DB.prepare('UPDATE pier_cd_audio SET timestamps=? WHERE id=?').bind(ts,row.id).run();return json({saved:true});
+ }
+ if(d.action==='disable'){await env.CLUB_DB.prepare('UPDATE pier_cd_audio SET approved=0 WHERE id=?').bind(row.id).run();return json({approved:false});}
+ if(d.action==='approve'){
+  if(d.confirm!==true||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return json({error:'Rights evidence required'},400);
+  const obj=await env.PIER_CD_AUDIO.head(storageKey(row.id));if(!obj||obj.size!==row.bytes)return json({error:'Audio unavailable'},409);
+  await env.CLUB_DB.batch([env.CLUB_DB.prepare('UPDATE pier_cd_audio SET approved=0 WHERE dj=? AND volume=? AND disc=?').bind(row.dj,row.volume,row.disc),env.CLUB_DB.prepare('UPDATE pier_cd_audio SET approved=1,evidence=? WHERE id=?').bind(d.evidence.trim(),row.id)]);
+  return json({approved:true,memberRelease:env.BRYSI_PIER_STREAMING_ENABLED==='1'});
+ }
+ return json({error:'Unknown action'},400);
+ }catch{return json({error:'CD management unavailable'},503);}
+}
