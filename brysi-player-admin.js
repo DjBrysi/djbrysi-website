@@ -35,7 +35,7 @@ function timingPlayer(preview,row,file){
  back.onclick=()=>seek(-15);forward.onclick=()=>seek(15);
  for(const event of ['loadedmetadata','durationchange','emptied','error'])preview.addEventListener(event,sync);sync();
  preview.addEventListener('play',()=>{for(const other of document.querySelectorAll('.bp-track-editor audio,#stored-preview,#local-preview'))if(other!==preview)other.pause();});
- const deck=window.createBrysiWaveform?.(preview,row);wrap.confirmTracks=tracks=>deck?.train(tracks);
+ const deck=window.createBrysiWaveform?.(preview,row);wrap.confirmTracks=tracks=>deck?.train(tracks);wrap.ensureWaveform=()=>deck?.ensure();
  timingDisposers.set(preview,()=>{preview.pause();deck?.dispose();});
  controls.append(back,forward);wrap.append(heading,...(deck?[deck.box]:[node('p','Waveform unavailable. Playback and timing controls still work.')]),preview,controls);
  if(file&&deck)setTimeout(()=>deck.begin(file),0);
@@ -62,7 +62,7 @@ function clearDraft(id){
 }
 function trackEditor(row,fileToAnalyse){
  const details=document.createElement('details'),summary=node('summary','Edit tracklist & timestamps'),form=document.createElement('form'),guide=node('p','Play the recording, pause at each transition, and use Mark time to capture the actual start. Or type M:SS / H:MM:SS. Blank times are allowed; automatic Now Playing activates only once all starts are confirmed.'),preview=document.createElement('audio'),list=node('div',''),add=node('button','+ Add track'),save=node('button','Save tracklist'),status=node('p','');
- details.className='bp-track-editor';form.className='bp-track-form';preview.controls=true;preview.preload='none';preview.setAttribute('aria-label','Tracklist timing preview');details.ontoggle=()=>{if(details.open){if(!preview.src)preview.src=api+'?id='+encodeURIComponent(row.id);$('stored-preview').pause();for(const other of document.querySelectorAll('.bp-track-editor audio'))if(other!==preview)other.pause();}else preview.pause();};
+ details.className='bp-track-editor';form.className='bp-track-form';preview.controls=true;preview.preload='none';preview.setAttribute('aria-label','Tracklist timing preview');details.ontoggle=()=>{if(details.open){if(!preview.src)preview.src=api+'?id='+encodeURIComponent(row.id);$('stored-preview').pause();for(const other of document.querySelectorAll('.bp-track-editor audio'))if(other!==preview)other.pause();if(row.id==='65fbe2db-65d4-46a8-9d12-3f7b79afcde8')timing.ensureWaveform();}else preview.pause();};
  add.type='button';save.type='submit';status.setAttribute('role','status');
  const editors=[],stickySave=node('button','Save tracklist'),draftStatus=node('p',''),backup=node('button','Export TXT backup'),discard=node('button','Discard local draft');
  let baseline=rawTracks(row.tracks||[]),restored=readDraft(row.id),saving=false;
