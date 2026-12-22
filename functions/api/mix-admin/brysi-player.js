@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,artworkKey,imageType,getArtwork,artworks,genres} from '../../_shared/brysi-player.js';
+import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres} from '../../_shared/brysi-player.js';
 import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
@@ -7,18 +7,20 @@ export async function onRequest({request,env}){
  if(!env.CLUB_DB||!env.PIER_CD_AUDIO)return json({error:'Private audio storage unavailable'},503);
  const url=new URL(request.url),id=url.searchParams.get('id');
  if(['POST','PUT'].includes(request.method)&&request.headers.get('Origin')!==url.origin)return json({error:'Invalid origin'},403);
- try{await setup(env);await setupRecordingTypes(env);
+ try{await setup(env);await setupRecordingTypes(env);await setupBackCovers(env);
  if(['GET','HEAD'].includes(request.method)){
-  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();return row?(url.searchParams.get('artwork')==='1'?getArtwork(request,env,id):play(request,env,row)):json({error:'Not found'},404);}
-  if(request.method==='HEAD')return json({error:'Not found'},404);await setupTracklists(env);const {results}=await env.CLUB_DB.prepare("SELECT m.id,m.title,m.genre,m.artwork,m.bytes,m.approved,COALESCE(k.kind,'mix') AS kind,t.tracks AS track_json FROM brysi_mixes m LEFT JOIN brysi_recording_types k ON k.id=m.id LEFT JOIN brysi_mix_tracklists t ON t.id=m.id ORDER BY m.created_at DESC,m.id").all();return json({rows:results.map(withTracks)});
+  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();if(!row)return json({error:'Not found'},404);const side=url.searchParams.get('artwork');return side==='back'?await getArtwork(request,env,id,'back'):side==='1'?await getArtwork(request,env,id):await play(request,env,row);}
+  if(request.method==='HEAD')return json({error:'Not found'},404);await setupTracklists(env);const {results}=await env.CLUB_DB.prepare("SELECT m.id,m.title,m.genre,m.artwork,m.bytes,m.approved,CASE WHEN b.id IS NULL THEN 0 ELSE 1 END AS has_back,COALESCE(k.kind,'mix') AS kind,t.tracks AS track_json FROM brysi_mixes m LEFT JOIN brysi_back_covers b ON b.id=m.id LEFT JOIN brysi_recording_types k ON k.id=m.id LEFT JOIN brysi_mix_tracklists t ON t.id=m.id ORDER BY m.created_at DESC,m.id").all();return json({rows:results.map(withTracks)});
  }
  const action=url.searchParams.get('action');
  if(request.method==='POST'&&action==='artwork'){
+  const side=url.searchParams.get('side')||'front';if(!['front','back'].includes(side))return json({error:'Invalid cover side'},400);
   if(!validId(id)||!await env.CLUB_DB.prepare('SELECT id FROM brysi_mixes WHERE id=?').bind(id).first())return json({error:'Recording not found'},404);
   const size=Number(request.headers.get('Content-Length'));if(!Number.isSafeInteger(size)||size<12||size>5000000)return json({error:'Artwork must be JPG, PNG or WebP up to 5 MB'},413);
   const bytes=await request.arrayBuffer(),type=imageType(bytes);if(bytes.byteLength!==size||!type)return json({error:'Invalid image file'},415);
-  await env.PIER_CD_AUDIO.put(artworkKey(id),bytes,{httpMetadata:{contentType:type}});
-  await env.CLUB_DB.prepare("UPDATE brysi_mixes SET artwork='custom' WHERE id=?").bind(id).run();return json({saved:true});
+  await env.PIER_CD_AUDIO.put(artworkKey(id,side),bytes,{httpMetadata:{contentType:type}});
+  if(side==='back')await env.CLUB_DB.prepare('INSERT OR IGNORE INTO brysi_back_covers(id) VALUES(?)').bind(id).run();
+  else await env.CLUB_DB.prepare("UPDATE brysi_mixes SET artwork='custom' WHERE id=?").bind(id).run();return json({saved:true});
  }
 
  if(request.method==='POST'&&action==='start'){
