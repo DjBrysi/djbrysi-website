@@ -31,10 +31,10 @@ export function parseRange(range,size){
  if(offset>=size||offset>end)return null;
  return {offset,length:end-offset+1,status:206};
 }
-export async function stream(request,env,row){
+export async function stream(request,env,row,maxBytes=MAX_BYTES){
  const h=new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Disposition':'inline'});
  const key=row.key||storageKey(row.id),meta=await env.PIER_CD_AUDIO.head(key);
- if(!meta||meta.size!==row.bytes||meta.size<1||meta.size>MAX_BYTES)return json({error:'Audio unavailable'},404);
+ if(!meta||meta.size!==row.bytes||meta.size<1||meta.size>maxBytes)return json({error:'Audio unavailable'},404);
  const r=parseRange(request.method==='HEAD'||request.headers.has('If-Range')?null:request.headers.get('Range'),meta.size);
  if(!r){h.set('Content-Range','bytes */'+meta.size);return new Response(null,{status:416,headers:h});}
  h.set('Content-Length',String(r.length));if(r.status===206)h.set('Content-Range','bytes '+r.offset+'-'+(r.offset+r.length-1)+'/'+meta.size);
