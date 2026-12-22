@@ -49,3 +49,6 @@
 
 /* Keep the CDJ layout stable while an recording awaits genuine analysis. */
 #bp-wave.bp-wave-pending{height:62px;border:1px solid #764493;cursor:default}#bp-deck-detail:has(select:disabled) canvas{cursor:default}.bp-coming-soon .bp-library-covers{grid-template-columns:1fr}.bp-coming-soon .bp-library-art{width:min(100%,260px);justify-self:center}.bp-coming-soon-label{color:#ffad70;font-weight:800;letter-spacing:.09em;font-size:.85rem}.bp-coming-soon{border-color:#ff8e37}@media(max-width:640px){#bp-wave.bp-wave-pending{height:46px}}
+
+/* Match the upload-centre deck at compact viewport heights. */
+@media(max-height:600px){#bp-detail-wave{height:88px}#bp-wave.bp-overview-ready,#bp-wave.bp-wave-pending{height:46px}}

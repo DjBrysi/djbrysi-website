@@ -53,26 +53,14 @@ window.createBrysiWaveform=function(preview,row){
  box.className='bp-wave-box';tools.className='bp-wave-tools';status.className='bp-wave-status';status.setAttribute('role','status');zoomed.className='bp-deck-wave';overview.className='bp-overview-wave';zoomed.setAttribute('aria-label','Scrolling zoomed waveform; tap to seek');overview.setAttribute('aria-label','Whole recording waveform; tap to seek');zoomed.setAttribute('role','img');overview.setAttribute('role','img');
  for(const button of [start,next,previous])button.type='button';next.disabled=previous.disabled=true;zoom.setAttribute('aria-label','Waveform zoom level');for(const v of [8,16,32,64])zoom.add(new Option(v+' sec',v));zoom.value='32';
  more.className='bp-wave-suggestions';more.append(summary,suggestions);more.hidden=true;tools.append(start,previous,next,zoom,position);box.append(zoomed,overview,tools,status,more);
- let data=null,disposed=false,working=false,frame=0,localFile=null,lastPaint=0,confirmedTracks=Array.isArray(row.tracks)?row.tracks:[],cal=calibration(row);
+ let data=null,displayData=null,disposed=false,working=false,frame=0,localFile=null,lastPaint=0,confirmedTracks=Array.isArray(row.tracks)?row.tracks:[],cal=calibration(row);
  function duration(){return Number.isFinite(preview.duration)&&preview.duration>0?preview.duration:data?.duration||0;}
  function scale(){return data&&duration()?data.duration/duration():1;}
  function candidates(){return (data?.candidates||[]).map(t=>Math.max(0,Math.min(duration(),t/scale()+cal.offset))).filter(t=>t>0&&t<duration());}
  function seek(t){if(!duration())return;try{preview.currentTime=Math.max(0,Math.min(duration(),t));}catch{}paint();}
- function dims(canvas){const w=Math.max(1,Math.round(canvas.clientWidth* Math.min(devicePixelRatio||1,2))),h=Math.max(1,Math.round(canvas.clientHeight*Math.min(devicePixelRatio||1,2)));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}return [w,h];}
  function waveform(canvas,from,to,whole){
-  const [w,h]=dims(canvas),ctx=canvas.getContext('2d');if(!ctx)return;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0d0716';ctx.fillRect(0,0,w,h);const span=to-from||1;
-  const xAt=t=>(t-from)/span*w,mid=whole?h/2:h*.43,axis=whole?h:h*.86;
-  if(data){
-   const widths=whole?1:Math.max(1.5,w*data.bin/span/scale());const step=whole?1:Math.max(2,Math.floor(widths));
-   for(let x=0;x<w;x+=step){const t=from+x/w*span,i=Math.max(0,Math.floor(t*scale()/data.bin)),end=Math.min(data.peaks.length,Math.max(i+1,Math.ceil((from+(x+step)/w*span)*scale()/data.bin)));let peak=0,low=0,high=0;if(t<0||t>duration())continue;
-    for(let j=i;j<end;j++){peak=Math.max(peak,data.peaks[j]);low=Math.max(low,data.low[j]);high=Math.max(high,data.high[j]);}
-    const amp=peak/255*axis*.49;ctx.fillStyle=low>high*1.15?'#ff963f':high>low*1.15?'#c85bff':'#d987ef';ctx.fillRect(x,mid-amp,Math.max(1,step-0.4),Math.max(1,amp*2));
-   }
-   ctx.strokeStyle='#8af4e8';ctx.lineWidth=1.5;for(const track of confirmedTracks){const t=track.start;if(!Number.isFinite(t)||t<from||t>to)continue;const x=xAt(t);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,axis);ctx.stroke();}ctx.strokeStyle='#ffcd71';ctx.lineWidth=1;for(const t of candidates()){if(t<from||t>to)continue;const x=xAt(t);ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,axis);ctx.stroke();ctx.setLineDash([]);}
-  }else{ctx.fillStyle='#a995b6';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(whole?'Whole mix overview':'Waveform will appear after analysis',w/2,h/2+4);}
-  if(!whole){const tick=span<=8?1:span<=16?2:span<=32?4:8;ctx.fillStyle='#dfcbe8';ctx.font=Math.max(10,Math.round(h*.12))+'px system-ui';ctx.textAlign='center';for(let t=Math.ceil(Math.max(0,from)/tick)*tick;t<=Math.min(duration(),to);t+=tick){const x=xAt(t);ctx.fillRect(x,axis,1,3);ctx.fillText(format(t),x,h-2);}}
-  const play=whole?xAt(preview.currentTime||0):w/2;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(play,0);ctx.lineTo(play,axis);ctx.stroke();
-  if(whole&&data){const z=Number(zoom.value),left=xAt((preview.currentTime||0)-z/2),right=xAt((preview.currentTime||0)+z/2);ctx.strokeStyle='#fff9';ctx.lineWidth=1;ctx.strokeRect(Math.max(0,left),1,Math.max(0,Math.min(w,right)-Math.max(0,left)),h-2);}
+  if(displayData){window.BrysiDeckWaveform.draw(canvas,displayData,{from,to,detail:!whole,total:duration(),now:preview.currentTime||0,zoom:Number(zoom.value),tracks:confirmedTracks,suggestions:candidates()});return;}
+  const ratio=Math.min(devicePixelRatio||1,2),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);if(!w||!h)return;const ctx=canvas.getContext('2d');if(!ctx)return;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}ctx.fillStyle='#100919';ctx.fillRect(0,0,w,h);ctx.fillStyle='#d8c3e3';ctx.font=Math.round(12*ratio)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(whole?'Full mix waveform not yet available':'Waveform awaiting analysis',w/2,h/2,w-16*ratio);
  }
  function paint(){if(disposed||!box.isConnected||!box.clientWidth)return;const z=Number(zoom.value),t=preview.currentTime||0;waveform(zoomed,t-z/2,t+z/2,false);waveform(overview,0,duration()||1,true);position.textContent=format(t)+' / '+format(duration());let c=candidates();previous.disabled=!c.some(x=>x<t-1);next.disabled=!c.some(x=>x>t+1);}
  function animate(now=0){frame=0;if(now-lastPaint>=80){lastPaint=now;paint();}if(!disposed&&!preview.paused&&!preview.ended)frame=requestAnimationFrame(animate);}
@@ -89,7 +77,7 @@ window.createBrysiWaveform=function(preview,row){
   const learning=cal.count<3?'Learning from saved timestamps ('+cal.count+' matched so far).':cal.consistent?'Calibrated from '+cal.count+' saved transitions ('+(cal.offset>0?'+':'')+cal.offset+'s timing correction).':'Compared '+cal.count+' saved transitions; no reliable timing correction yet.';
   status.textContent='Orange = suggested · cyan = saved starts. '+learning;paint();
  }
- function show(result,force=false){if(disposed)return;data=result;start.textContent='Re-analyse';learn(row,result,confirmedTracks,scale());renderSuggestions();syncPublic(row,result,force).then(()=>{if(!disposed)status.textContent+=' Public waveform ready when published.';}).catch(()=>{if(!disposed)status.textContent+=' Public waveform sync failed; re-analyse to retry.';});}
+ function show(result,force=false){if(disposed)return;data=result;displayData=window.BrysiDeckWaveform.decode(publicWaveform(result));start.textContent='Re-analyse';learn(row,result,confirmedTracks,scale());renderSuggestions();syncPublic(row,result,force).then(()=>{if(!disposed)status.textContent+=' Public waveform ready when published.';}).catch(()=>{if(!disposed)status.textContent+=' Public waveform sync failed; re-analyse to retry.';});}
  async function begin(file){if(disposed||working)return;working=true;start.disabled=true;status.textContent='Analysing MP3 on this device…';try{const result=await analyse(row.id,{file:file||localFile,url:'/api/mix-admin/brysi-player?id='+encodeURIComponent(row.id),bytes:row.bytes},p=>{if(!disposed)status.textContent='Analysing audio · '+p.progress+'% · '+format(p.seconds);});show(result,true);}catch(e){if(!disposed)status.textContent=e.message+' You can still use the player and mark times manually.';}finally{working=false;start.disabled=false;localFile=null;}}
  start.onclick=()=>begin();
  const cacheReady=cached(row.id).then(result=>{if(!disposed&&!working&&result)show(result);return result;});
