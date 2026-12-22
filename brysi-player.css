@@ -1,1 +1,24 @@
 #brysi-player{box-sizing:border-box;margin:0 0 25px;padding:22px;border:1px solid #ae62d2;border-top:3px solid #ff8c37;border-radius:12px;background:linear-gradient(120deg,#100918e8,#22112ded),var(--graffiti-v4) center/cover,#140c1f;color:#fff;box-shadow:0 8px 32px #0007}#brysi-player [hidden]{display:none!important}.bp-head{display:flex;gap:16px;align-items:center}.bp-head img{width:100px;max-width:24%;height:auto}.bp-head h3{font-size:clamp(27px,4vw,43px);line-height:1.1;margin:0;color:#fff}.bp-head p{margin:5px 0;color:#e0cbe9;font-size:14px;line-height:1.4}#bp-status{font-size:14px;color:#e8c8f7;margin:14px 0}.bp-sc{color:#ffad70;font-weight:700;font-size:13px;display:inline-block;padding:7px 0}#bp-controls{display:grid;grid-template-columns:110px minmax(0,1fr);gap:17px;align-items:center}#bp-art{width:100%;aspect-ratio:1;object-fit:contain;background:#100919;border-radius:8px}.bp-playback{min-width:0}.bp-playback label{display:block;font-size:13px;margin-bottom:6px}#bp-select{width:100%;color:white;background:#120c1e;border:1px solid #9866c1;border-radius:6px;padding:9px;font:inherit}#bp-wave{width:100%;height:52px;display:block;margin:8px 0}#bp-audio{width:100%;display:block}.bp-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}#brysi-player button{border:1px solid #b465d9;border-radius:6px;background:#6524a4;color:#fff;padding:8px 12px;font:700 13px system-ui;min-height:40px;cursor:pointer}#brysi-player button:disabled{opacity:.5}#bp-close{margin-left:auto;font-size:24px!important}#brysi-player.bp-mini{position:fixed;z-index:1019;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:760px;margin:0 auto;padding:12px;border-radius:12px;box-shadow:0 0 28px #b248d65c;background:#160d21f7}#brysi-player.bp-mini .bp-head img{width:60px}#brysi-player.bp-mini .bp-head h3{font-size:23px}#brysi-player.bp-mini .bp-head p,#brysi-player.bp-mini .bp-sc,#brysi-player.bp-mini #bp-wave,#brysi-player.bp-mini #bp-status,#brysi-player.bp-mini .bp-playback label{display:none}#brysi-player.bp-mini #bp-controls{grid-template-columns:56px minmax(0,1fr);gap:9px}#brysi-player.bp-mini .bp-actions{margin-top:3px}body.bp-mini-active{padding-bottom:190px}@media(max-width:480px){#brysi-player{padding:15px}#bp-controls{grid-template-columns:64px minmax(0,1fr)}#bp-wave{height:38px}.bp-head h3{font-size:29px}}
+/* The original Brysi logo and V4 spray-painted artwork are reused unchanged. */
+#brysi-player{padding:0;overflow:hidden;background:#11091b;border:1px solid #a45acf;border-bottom:3px solid #ff7900;scroll-margin-top:160px}
+.bp-head{position:relative;isolation:isolate;padding:clamp(18px,3vw,32px);min-height:128px;background:linear-gradient(90deg,#09070c12,#09070c9c 28%,#09070c9c 62%,#09070c12),var(--graffiti-v4) center/100% 100% no-repeat;border-bottom:2px solid #ff7900}
+.bp-head img{width:clamp(110px,18vw,205px);max-width:38%;filter:drop-shadow(0 3px 9px #000)}
+.bp-head h3{font-style:italic;font-size:clamp(33px,5vw,63px);text-shadow:0 2px 7px #000,0 0 15px #000;letter-spacing:-.02em}
+.bp-head h3 em{color:#ff8a29;font-style:italic}
+.bp-head p{color:#fff;text-shadow:0 1px 7px #000}
+#bp-status,.bp-sc{margin:16px 22px}
+#bp-controls{padding:0 22px 12px;grid-template-columns:clamp(100px,21vw,210px) minmax(0,1fr);align-items:start}
+#bp-art{border:1px solid #a15bca;box-shadow:0 0 17px #8b22d44a}
+#bp-select{border-color:#ad64dc;background:#190e26}
+#bp-wave{background:linear-gradient(90deg,#fb6f1616,#b43dfc22);border-radius:5px}
+.bp-timeline{display:flex;gap:9px;align-items:center;color:#dccde8;font-size:12px;font-variant-numeric:tabular-nums}
+.bp-timeline input{flex:1;min-width:0;width:100%;accent-color:#ff8a35}
+#brysi-player .bp-actions{align-items:center}
+#brysi-player .bp-actions button{background:#221137;border-color:#9056b8;min-width:44px}
+#brysi-player #bp-play{background:linear-gradient(110deg,#6a15b6,#a43bdb);border-color:#e2a4ff;min-width:96px;box-shadow:0 0 12px #ac35fa66}
+#brysi-player .bp-volume{display:flex;gap:5px;align-items:center;margin:0 0 0 auto;font-size:12px;color:#e3c9f1}
+.bp-volume input{width:70px;accent-color:#b65aff}
+#brysi-player.bp-mini{padding:0}
+#brysi-player.bp-mini .bp-head{min-height:0;padding:7px 12px}
+#brysi-player.bp-mini #bp-controls{padding:8px 12px}
+@media(max-width:600px){#brysi-player .bp-head{padding:15px;min-height:105px}#bp-controls{grid-template-columns:1fr;padding:0 15px 10px}#bp-art{width:min(190px,60%);margin:auto}.bp-head h3{font-size:clamp(29px,7vw,42px)}#bp-status,.bp-sc{margin:12px 15px}#brysi-player .bp-volume{margin-left:0}#brysi-player.bp-mini #bp-art{width:100%}#brysi-player.bp-mini .bp-head{min-height:0;padding:6px 10px}#brysi-player.bp-mini .bp-volume{display:none}}
