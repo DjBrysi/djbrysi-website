@@ -11,3 +11,19 @@ export const play=(request,env,row)=>stream(request,env,{id:row.id,bytes:row.byt
 export const setupUploads=env=>env.CLUB_DB.prepare(`CREATE TABLE IF NOT EXISTS brysi_mix_uploads (id TEXT PRIMARY KEY, upload_id TEXT NOT NULL,title TEXT NOT NULL,genre TEXT NOT NULL,artwork TEXT NOT NULL,bytes INTEGER NOT NULL,created_at INTEGER NOT NULL DEFAULT (unixepoch()))`).run();
 export function expectedPart(size,n){if(!Number.isSafeInteger(size)||size<1||size>MAX_BYTES||!Number.isInteger(n)||n<1||n>Math.ceil(size/CHUNK_BYTES))return 0;return Math.min(CHUNK_BYTES,size-(n-1)*CHUNK_BYTES);}
 export function validParts(parts,size){return Array.isArray(parts)&&size>0&&size<=MAX_BYTES&&parts.length===Math.ceil(size/CHUNK_BYTES)&&parts.every((p,i)=>p&&p.partNumber===i+1&&typeof p.etag==='string'&&p.etag.length>0&&p.etag.length<=128);}
+
+export const setupRecordingTypes=env=>env.CLUB_DB.prepare("CREATE TABLE IF NOT EXISTS brysi_recording_types (id TEXT PRIMARY KEY,kind TEXT NOT NULL DEFAULT 'mix')").run();
+export const artworkKey=id=>'brysi-artwork/'+id;
+export function imageType(bytes){
+ const b=new Uint8Array(bytes),match=(offset,values)=>values.every((v,i)=>b[offset+i]===v);
+ if(b.length<12)return null;
+ if(match(0,[255,216,255])&&match(b.length-2,[255,217]))return 'image/jpeg';
+ if(match(0,[137,80,78,71,13,10,26,10]))return 'image/png';
+ if(match(0,[82,73,70,70])&&match(8,[87,69,66,80]))return 'image/webp';
+ return null;
+}
+export async function getArtwork(request,env,id){
+ const obj=await env.PIER_CD_AUDIO.get(artworkKey(id));if(!obj)return json({error:'Artwork not found'},404);
+ const type=obj.httpMetadata?.contentType;if(!['image/jpeg','image/png','image/webp'].includes(type))return json({error:'Artwork not found'},404);
+ return new Response(request.method==='HEAD'?null:obj.body,{headers:{'Content-Type':type,'Content-Length':String(obj.size),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});
+}

@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts} from '../../_shared/brysi-player.js';
+import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,artworkKey,imageType,getArtwork,artworks} from '../../_shared/brysi-player.js';
 import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
@@ -7,12 +7,20 @@ export async function onRequest({request,env}){
  if(!env.CLUB_DB||!env.PIER_CD_AUDIO)return json({error:'Private audio storage unavailable'},503);
  const url=new URL(request.url),id=url.searchParams.get('id');
  if(['POST','PUT'].includes(request.method)&&request.headers.get('Origin')!==url.origin)return json({error:'Invalid origin'},403);
- try{await setup(env);
+ try{await setup(env);await setupRecordingTypes(env);
  if(['GET','HEAD'].includes(request.method)){
-  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();return row?play(request,env,row):json({error:'Not found'},404);}
-  if(request.method==='HEAD')return json({error:'Not found'},404);await setupTracklists(env);const {results}=await env.CLUB_DB.prepare('SELECT m.id,m.title,m.genre,m.artwork,m.bytes,m.approved,t.tracks AS track_json FROM brysi_mixes m LEFT JOIN brysi_mix_tracklists t ON t.id=m.id ORDER BY m.created_at DESC,m.id').all();return json({rows:results.map(withTracks)});
+  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();return row?(url.searchParams.get('artwork')==='1'?getArtwork(request,env,id):play(request,env,row)):json({error:'Not found'},404);}
+  if(request.method==='HEAD')return json({error:'Not found'},404);await setupTracklists(env);const {results}=await env.CLUB_DB.prepare("SELECT m.id,m.title,m.genre,m.artwork,m.bytes,m.approved,COALESCE(k.kind,'mix') AS kind,t.tracks AS track_json FROM brysi_mixes m LEFT JOIN brysi_recording_types k ON k.id=m.id LEFT JOIN brysi_mix_tracklists t ON t.id=m.id ORDER BY m.created_at DESC,m.id").all();return json({rows:results.map(withTracks)});
  }
  const action=url.searchParams.get('action');
+ if(request.method==='POST'&&action==='artwork'){
+  if(!validId(id)||!await env.CLUB_DB.prepare('SELECT id FROM brysi_mixes WHERE id=?').bind(id).first())return json({error:'Recording not found'},404);
+  const size=Number(request.headers.get('Content-Length'));if(!Number.isSafeInteger(size)||size<12||size>5000000)return json({error:'Artwork must be JPG, PNG or WebP up to 5 MB'},413);
+  const bytes=await request.arrayBuffer(),type=imageType(bytes);if(bytes.byteLength!==size||!type)return json({error:'Invalid image file'},415);
+  await env.PIER_CD_AUDIO.put(artworkKey(id),bytes,{httpMetadata:{contentType:type}});
+  await env.CLUB_DB.prepare("UPDATE brysi_mixes SET artwork='custom' WHERE id=?").bind(id).run();return json({saved:true});
+ }
+
  if(request.method==='POST'&&action==='start'){
   const m=metadata(url),size=Number(url.searchParams.get('bytes'));if(!m)return json({error:'Enter title, genre and artwork'},400);
   if(!Number.isSafeInteger(size)||size<1||size>MAX_BYTES)return json({error:'MP3 must be 1 byte to 500 MB'},413);
@@ -59,6 +67,13 @@ export async function onRequest({request,env}){
   return json({id:d.id,approved:false},201);
  }
  const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(d.id).first();if(!row)return json({error:'Not found'},404);
+ if(d.action==='details'){
+  if(!['mix','track'].includes(d.kind))return json({error:'Invalid recording type'},400);
+  if(d.artwork!=null&&!artworks.includes(d.artwork))return json({error:'Invalid artwork'},400);
+  const statements=[env.CLUB_DB.prepare('INSERT INTO brysi_recording_types(id,kind) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET kind=excluded.kind').bind(row.id,d.kind)];
+  if(d.artwork!=null)statements.push(env.CLUB_DB.prepare('UPDATE brysi_mixes SET artwork=? WHERE id=?').bind(d.artwork,row.id));
+  await env.CLUB_DB.batch(statements);return json({saved:true});
+ }
  if(d.action==='tracklist'){const tracks=validateTracks(d.tracks);if(!tracks)return json({error:'Check names and ensure start times increase in track order'},400);await setupTracklists(env);await env.CLUB_DB.prepare('INSERT INTO brysi_mix_tracklists(id,tracks) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET tracks=excluded.tracks').bind(row.id,JSON.stringify(tracks)).run();return json({saved:true,tracks});}
  if(d.action==='disable'){await env.CLUB_DB.prepare('UPDATE brysi_mixes SET approved=0 WHERE id=?').bind(row.id).run();return json({approved:false});}
  if(d.action==='publish'){
