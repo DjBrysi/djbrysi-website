@@ -118,7 +118,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function track(){
    frame=0;
    if(jumping) return;
-   const line=Math.max(100,window.innerHeight*.22);
+   const header=document.getElementById('b3bar');
+   const line=header?Math.max(0,header.getBoundingClientRect().bottom)+32:Math.max(100,window.innerHeight*.22);
    const positions=sections.map(s=>[s,s.getBoundingClientRect().top]).sort((a,b)=>a[1]-b[1]);
    const bottom=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2;
    mark((bottom?positions.at(-1):positions.filter(p=>p[1]<=line).at(-1)||positions[0])?.[0]);
