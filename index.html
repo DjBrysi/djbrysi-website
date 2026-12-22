@@ -96,16 +96,78 @@ img[width][height]{height:auto}
 @media(max-width:950px){#b3bar{height:70px;gap:12px}#b3bar .menu{order:3}#b3bar .brand{margin-right:auto}#b3bar #navlinks.open{position:absolute;top:70px;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;padding:14px 6%;gap:0;background:#111016;overflow-y:auto}#b3more div{position:static}#b3more summary{padding:12px}.b3strip{grid-template-columns:1fr}.b3strip .b3club{border-left:0;border-top:1px solid #37343e;padding-left:0}.b3strip a,.b3strip .b3show{padding:20px 0}.b3buttons a{font-size:11px;padding:13px 14px}}
 @media(max-width:740px){.b3stage{grid-template-columns:1fr;gap:38px;width:88%;padding:38px 0}.b3feature{width:100%;max-width:420px}.b3intro h1{font-size:clamp(54px,15vw,90px);margin:20px 0 25px}.b3kicker{font-size:10px;letter-spacing:.09em}.b3kicker i{width:12px}.b3member{font-size:10px;padding:11px 12px;gap:5px}#b3bar .brand img{width:86px}.b3buttons{gap:8px}.b3buttons a{font-size:10px;letter-spacing:.025em;padding:14px 11px}.b3strip a{flex-wrap:wrap}.b3strip a>span{white-space:normal}}
 @media(prefers-reduced-motion:no-preference){.b3record{transition:transform .55s ease}#b3sleeve:hover .b3record{transform:translateX(4%) rotate(18deg)}}
-</style><style>#mixes [hidden]{display:none!important}#pier-mixes{scroll-margin-top:100px;margin-bottom:32px}#mixes .mix-genre-filters{flex-wrap:wrap;min-width:0}#mixes .mix-library-controls label{min-width:0}</style><style>#b3bar #navlinks a[aria-current="location"],#b3bar #b3more.is-active summary{color:#ff924a!important}</style><style>.b3strip{grid-template-columns:1fr}</style><link rel="stylesheet" href="/brysi-spray.css?v=4-headphones"></head>
+</style><style>#mixes [hidden]{display:none!important}#pier-mixes{scroll-margin-top:100px;margin-bottom:32px}#mixes .mix-genre-filters{flex-wrap:wrap;min-width:0}#mixes .mix-library-controls label{min-width:0}</style><style>#b3bar #navlinks a[aria-current="location"],#b3bar #b3more.is-active summary{color:#ff924a!important}</style><style>.b3strip{grid-template-columns:1fr}</style><link rel="stylesheet" href="/brysi-spray.css?v=4-headphones"><style id="painted-header">
+#b3bar{background:linear-gradient(90deg,#09070c55,#09070cdd 40%,#09070cbb 65%,#09070c55),var(--graffiti-v4) center/100% 100% no-repeat,#100a17;border-bottom:2px solid #ff7900;box-shadow:0 4px 20px #0008}
+#b3bar .b3socials{display:flex;align-items:center;gap:8px;margin-left:auto}
+#b3bar .b3socials a{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#100b19d9;border:1px solid #ffffff55;color:var(--social);transition:box-shadow .2s}
+#b3bar .b3socials svg{width:23px;height:23px}
+#b3bar .b3socials a:hover,#b3bar .b3socials a:focus-visible{box-shadow:0 0 14px var(--social);outline:2px solid var(--social)}
+#b3bar [hidden]{display:none!important}
+#b3bar #navlinks a:hover{color:#ff924a}
+@media(min-width:951px){#b3bar{height:auto;min-height:110px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px 3vw}#b3bar #navlinks{grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:4px 16px;padding:5px 0;border-top:1px solid #ffffff25}#b3bar #navlinks a{font-size:11px;letter-spacing:.025em;padding:8px 2px}#b3bar #navlinks .b3member{padding:8px 12px}html{scroll-padding-top:130px}#home{scroll-margin-top:0}}
+@media(max-width:950px){#b3bar{padding:0 4%;gap:8px}#b3bar .b3socials{margin-left:0}#b3bar .b3socials a{width:34px;height:34px}#b3bar #navlinks.open{max-height:calc(100dvh - 70px)}#b3bar #navlinks .b3member{align-self:flex-start}}
+#b3bar{background:linear-gradient(90deg,#09070c22,#09070c55 45%,#09070c22),var(--graffiti-v4) center 45%/100% auto no-repeat,#100a17}
+#b3bar .b3club-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(110deg,#6414a7,#a53bdc);border:1px solid #ff9a45;color:white;box-shadow:0 0 15px #b000ff80;border-radius:6px;padding:10px 14px;white-space:nowrap}
+@media(min-width:951px){#b3bar{grid-template-columns:1fr auto auto;min-height:132px;gap:6px 16px;padding-top:12px}#b3bar #navlinks{background:#100b19dc;border-radius:6px;padding:6px 8px}#b3bar .b3socials{margin-left:0}html{scroll-padding-top:155px}}
+@media(max-width:950px){#b3bar{height:auto;min-height:100px;display:grid;grid-template-columns:1fr auto auto;gap:4px 8px;padding:6px 4%}#b3bar .brand{grid-column:1;grid-row:1}#b3bar .b3socials{grid-column:2;grid-row:1}#b3bar .menu{grid-column:3;grid-row:1}#b3bar .b3club-top{grid-column:1/-1;grid-row:2;justify-self:end;padding:6px 12px}#b3bar #navlinks.open{top:100%;max-height:calc(100dvh - 110px)}html{scroll-padding-top:115px}}
+</style><style id="header-central-paint">
+/* Independent paint crops, so the opaque black centre of one image cannot hide the other. */
+#b3bar{position:sticky;isolation:isolate;background-image:linear-gradient(95deg,#ff60001c 0%,#ff6b0033 38%,#a200e530 64%,#a200e515 100%),var(--graffiti-v4);background-size:100% 100%,100% auto}
+#b3bar::before,#b3bar::after{content:"";position:absolute;z-index:-1;pointer-events:none;background-image:var(--graffiti-v4);background-repeat:no-repeat;top:0;bottom:0}
+#b3bar::before{left:10%;right:44%;background-size:300% auto;background-position:left 83%;mask-image:linear-gradient(90deg,transparent,#000 21%,#000 74%,transparent)}
+#b3bar::after{left:44%;right:10%;background-size:300% auto;background-position:right 35%;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 80%,transparent)}
+#b3bar .brand,#b3bar .b3club-top,#b3bar .b3socials,#b3bar .menu{position:relative;z-index:1}
+#b3bar #navlinks{z-index:2}
+@media(min-width:951px){
+ #b3bar{grid-template-rows:64px auto;padding:8px 3vw;min-height:132px}
+ #b3bar #navlinks{position:relative;margin:0 auto;justify-content:center;column-gap:clamp(7px,1vw,16px);row-gap:0;max-width:100%;background:#100b19ed}
+ #b3bar #navlinks a{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.015em}
+ #b3bar::before,#b3bar::after{bottom:34px}
+}
+@media(max-width:950px){
+ #b3bar .b3socials{gap:5px}
+ #b3bar .b3socials a{width:32px;height:32px}
+ #b3bar .b3club-top{justify-self:end}
+ #b3bar #navlinks.open{position:absolute;top:100%}
+}
+/* Fixed three-line heading geometry from the first paint; no font-load measuring. */
+.b3copy{container-type:inline-size}
+.b3intro h1{font-size:clamp(32px,7vw,124px);font-size:clamp(32px,14cqi,124px);line-height:.94;white-space:nowrap}
+#b3art{height:auto;aspect-ratio:1/1;object-fit:contain}
+</style><style id="centred-brand-header">
+/* The original logo stays unchanged; only its size and placement are adjusted. */
+#b3bar .brand{grid-column:2;grid-row:1;justify-self:center;align-self:center;margin:0;line-height:0}
+#b3bar .brand img{display:block;width:clamp(164px,15vw,200px);height:auto;max-height:none;filter:drop-shadow(0 3px 9px #000c)}
+#b3bar .b3header-actions{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+#b3bar .b3socials{margin:0}
+@media(min-width:951px){
+ #b3bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:108px auto;min-height:176px;gap:8px 12px}
+ #b3bar .b3header-actions{grid-column:3;grid-row:1;justify-self:end}
+ #b3bar #navlinks{grid-column:1/-1;grid-row:2}
+ html{scroll-padding-top:190px}
+}
+@media(max-width:950px){
+ #b3bar{grid-template-columns:1fr auto 1fr;grid-template-rows:76px auto;min-height:126px;gap:4px 8px;padding:6px 4% 9px}
+ #b3bar .brand img{width:138px}
+ #b3bar .menu{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin:0}
+ #b3bar .b3header-actions{grid-column:1/-1;grid-row:2;justify-content:center;gap:12px}
+ #b3bar #navlinks.open{max-height:calc(100dvh - 136px)}
+ html{scroll-padding-top:145px}
+}
+</style><style id="orange-left-paint">
+#b3bar{background-image:linear-gradient(90deg,#09070c05,#09070c14 30%,#09070c29 50%,#09070c14 70%,#09070c05),var(--graffiti-v4);background-size:100% 100%,100% 100%;background-position:center;background-repeat:no-repeat}
+#b3bar::before,#b3bar::after,#b3bar .brand::before{display:none!important}
+#b3bar::before{display:block!important;content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 49% 0 0;background:var(--graffiti-v4) left 83%/300% auto no-repeat;mix-blend-mode:screen;opacity:.95;mask-image:linear-gradient(90deg,#000 0%,#000 38%,#0009 65%,transparent 100%);filter:saturate(1.25)}
+</style></head>
 <body>
 <header class="nav" id="b3bar">
 <a aria-label="DJ Brysi home" class="brand" href="#home"><img alt="Brysi" src="brysi-logo.png?v=20261014-15" width="632" height="340" decoding="async"/></a>
-<button aria-controls="navlinks" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button>
+<div class="b3header-actions"><a class="b3member b3club-top" href="/members">Club Brysi <span>↗</span></a><div class="b3socials" aria-label="Social media"><a href="https://www.facebook.com/share/g/1F3PoCfgDC/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style="--social:#1877f2"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-4 0-6 2-6 6v2H5v4h3v8h5v-8h4l1-4h-5v-2c0-1 .3-2 1-2Z"/></svg></a><a href="https://www.twitch.tv/brysi84" target="_blank" rel="noopener noreferrer" aria-label="Twitch" title="Twitch" style="--social:#9146ff"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M3 2h20v14l-6 6h-5l-3 3v-3H3V2Zm3 3v14h5v2l2-2h4l3-3V5H6Zm5 3h2v7h-2zm5 0h2v7h-2z"/></svg></a><a href="https://soundcloud.com/brysi1" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud" style="--social:#ff7700"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="currentColor" d="M1 12h1v7H1zm3-3h1v10H4zm3-2h1v12H7zm3-2h1v14h-1zm3 0a7 7 0 0 1 7 7h1a4 4 0 0 1 0 8h-8z"/></svg></a></div></div><button aria-controls="navlinks" aria-expanded="false" aria-label="Toggle navigation" class="menu" type="button">☰</button>
 <nav aria-label="Main navigation" id="navlinks">
 <a href="#home">Home</a><a href="#live">Live</a><a href="#mixes">Mixes</a><a href="#events">Events</a>
-<details id="b3more"><summary>More</summary><div><a href="#tracks">My tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a><a data-club-release hidden href="/pier-archive">Wigan Pier Archive</a><a data-club-release hidden href="/build-your-mix">Build Your Own Mix</a></div></details>
+<a href="#tracks">My tracks</a><a href="#bounce">Unrestricted Bounce</a><a href="#friends">Friends of Brysi</a><a href="#about">About</a><a href="#bookings">Bookings</a><a href="#connect">Connect</a><a data-club-release hidden href="/pier-archive">Wigan Pier Archive</a><a data-club-release hidden href="/build-your-mix">Build Your Own Mix</a>
 </nav>
-<a class="b3member" data-club-release hidden href="/members">Club Brysi <span>↗</span></a>
+<script>/* The visual-only preview uses the public production routes, never preview membership APIs. */if(location.hostname==="preview-painted-header.djbrysi-website.pages.dev"){document.querySelectorAll("#b3bar a[href^=\"/\"]").forEach(a=>{a.href=new URL(a.getAttribute("href"),"https://www.djbrysi.co.uk").href;a.hidden=false;});}</script>
 </header>
 <main>
 <section id="home" class="b3intro" aria-label="DJ Brysi">
@@ -119,7 +181,7 @@ img[width][height]{height:auto}
 <div class="b3caption"><span>Featured mixes</span><span id="b3index">01 / 02</span></div>
 <a id="b3sleeve" href="https://soundcloud.com/brysi1/pier-mixes-1-free-download" target="_blank" rel="noopener noreferrer" aria-label="Play Pier Mixes #1 on SoundCloud">
 <div class="b3record" aria-hidden="true"></div>
-<img id="b3art" fetchpriority="high" src="brysi-pier-mixes-1-front.jpg?v=20261212" alt="Brysi Pier Mixes #1 cover">
+<img id="b3art" width="1000" height="1000" fetchpriority="high" src="brysi-pier-mixes-1-front.jpg?v=20261212" alt="Brysi Pier Mixes #1 cover">
 </a>
 <div class="b3controls"><a id="b3track" aria-live="polite" href="https://soundcloud.com/brysi1/pier-mixes-1-free-download" target="_blank" rel="noopener noreferrer"><strong id="b3name">Pier Mixes #1</strong><small>Play on SoundCloud ↗</small></a>
 <button type="button" aria-label="Previous mix" id="b3prev">←</button><button type="button" aria-label="Next mix" id="b3next">→</button></div>
@@ -325,15 +387,14 @@ img[width][height]{height:auto}
 <script>
 (()=>{
  const el=id=>document.getElementById(id);
- const more=el('b3more');
+
  document.addEventListener('click',e=>{
-   if(!more.contains(e.target)||e.target.closest('a'))more.open=false;
+
    if(e.target.closest('#b3bar>a')&&el('navlinks').classList.contains('open'))document.querySelector('#b3bar .menu').click();
  });
  document.addEventListener('keydown',e=>{
    if(e.key!=='Escape')return;
-   if(more.open){more.open=false;more.querySelector('summary').focus();}
-   else if(el('navlinks').classList.contains('open')){const menu=document.querySelector('#b3bar .menu');menu.click();menu.focus();}
+   if(el('navlinks').classList.contains('open')){const menu=document.querySelector('#b3bar .menu');menu.click();menu.focus();}
  });
  const mixes=[
    ['Pier Mixes #1','brysi-pier-mixes-1-front.jpg?v=20261212','pier-mixes-1-free-download'],
@@ -375,12 +436,7 @@ img[width][height]{height:auto}
  }
  new MutationObserver(schedule).observe(document.querySelector('#live .live-side'),{subtree:true,characterData:true,childList:true});
  schedule();
- const heading=document.querySelector('.b3intro h1');
- function fit(){
-   heading.style.fontSize='';
-   if(heading.scrollWidth>heading.clientWidth)heading.style.fontSize=(parseFloat(getComputedStyle(heading).fontSize)*heading.clientWidth/heading.scrollWidth*.98)+'px';
- }
- fit();document.fonts.ready.then(fit);window.addEventListener('resize',fit);
+
 })();
 </script><script src="/live-viewer.js?v=1" defer></script><style>[data-club-release][hidden]{display:none!important}</style><script>fetch("/api/club-release-status",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d?.enabled===true)document.querySelectorAll("[data-club-release]").forEach(e=>e.hidden=false)}).catch(()=>{});</script>
 </body>
