@@ -92,8 +92,9 @@ window.createBrysiWaveform=function(preview,row){
  function show(result,force=false){if(disposed)return;data=result;start.textContent='Re-analyse';learn(row,result,confirmedTracks,scale());renderSuggestions();syncPublic(row,result,force).then(()=>{if(!disposed)status.textContent+=' Public waveform ready when published.';}).catch(()=>{if(!disposed)status.textContent+=' Public waveform sync failed; re-analyse to retry.';});}
  async function begin(file){if(disposed||working)return;working=true;start.disabled=true;status.textContent='Analysing MP3 on this device…';try{const result=await analyse(row.id,{file:file||localFile,url:'/api/mix-admin/brysi-player?id='+encodeURIComponent(row.id),bytes:row.bytes},p=>{if(!disposed)status.textContent='Analysing audio · '+p.progress+'% · '+format(p.seconds);});show(result,true);}catch(e){if(!disposed)status.textContent=e.message+' You can still use the player and mark times manually.';}finally{working=false;start.disabled=false;localFile=null;}}
  start.onclick=()=>begin();
- cached(row.id).then(result=>{if(!disposed&&!working&&result)show(result);});
+ const cacheReady=cached(row.id).then(result=>{if(!disposed&&!working&&result)show(result);return result;});
+ let ensured=false;
  requestAnimationFrame(paint);
- return {box,begin(file){localFile=file;return begin(file);},train(tracks){confirmedTracks=tracks;if(data){learn(row,data,tracks,scale());renderSuggestions();}},dispose(){disposed=true;observer.disconnect();cancelAnimationFrame(frame);}};
+ return {box,ensure(){if(ensured)return;ensured=true;cacheReady.then(result=>{if(disposed||working)return;if(result)show(result,true);else begin();});},begin(file){localFile=file;return begin(file);},train(tracks){confirmedTracks=tracks;if(data){learn(row,data,tracks,scale());renderSuggestions();}},dispose(){disposed=true;observer.disconnect();cancelAnimationFrame(frame);}};
 };
 })();
