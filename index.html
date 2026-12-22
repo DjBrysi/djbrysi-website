@@ -155,11 +155,9 @@ img[width][height]{height:auto}
  html{scroll-padding-top:145px}
 }
 </style><style id="orange-left-paint">
-@media(min-width:951px){
-#b3bar{background-image:linear-gradient(90deg,#ff690018,transparent 48%,#a200e518),var(--graffiti-v4);background-size:100% 100%,100% auto;background-position:center,center 45%}
-#b3bar::before{left:0;right:47%;background-image:var(--graffiti-v4);background-size:125% auto;background-position:left 83%;mask-image:linear-gradient(90deg,#000 0%,#000 55%,#000b 82%,transparent 100%);filter:saturate(1.12)}
-#b3bar::after{left:47%;right:0;background-image:var(--graffiti-v4);background-size:125% auto;background-position:right 35%;mask-image:linear-gradient(90deg,transparent 0%,#000b 18%,#000 45%,#000 100%)}
-}
+/* Match the existing V4 section heading boxes exactly. */
+#b3bar{background-image:linear-gradient(90deg,rgba(9,7,12,.05) 0%,rgba(9,7,12,.25) 12%,rgba(9,7,12,.65) 31%,rgba(9,7,12,.67) 58%,rgba(9,7,12,.10) 100%),var(--graffiti-v4);background-size:100% 100%,100% 100%;background-position:center,center;background-repeat:no-repeat}
+#b3bar::before,#b3bar::after,#b3bar .brand::before{display:none!important}
 </style></head>
 <body>
 <header class="nav" id="b3bar">
