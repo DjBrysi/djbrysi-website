@@ -167,7 +167,15 @@ img[width][height]{height:auto}
 #b3bar #navlinks a:hover{color:#f3b4ff!important;text-shadow:0 0 10px #d13dff}
 #b3bar #navlinks a[aria-current="location"]::before{opacity:1;background:linear-gradient(110deg,#ff72004d,#ff72000d)}
 }
-</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap"></head>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap"><style id="clear-headphones">
+@media(min-width:951px){
+#b3bar #navlinks{padding-top:15px}
+#b3bar #navlinks a::before{content:none}
+#b3bar #navlinks a:hover,#b3bar #navlinks a:focus-visible{background:linear-gradient(110deg,#8b18bf55,#c337f522)}
+#b3bar #navlinks > a[aria-current="location"]::before{content:"";inset:auto;left:50%;top:-12px;transform:translateX(-50%);width:25px;height:20px;z-index:2;opacity:1;clip-path:none;border:0;border-radius:0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M4 15V12a10 10 0 0 1 20 0v3' fill='none' stroke='%23ff9b45' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='2' y='12' width='6' height='11' rx='2' fill='%23ff9b45'/%3E%3Crect x='20' y='12' width='6' height='11' rx='2' fill='%23ff9b45'/%3E%3C/svg%3E");filter:drop-shadow(0 0 5px #ff790088)}
+#b3bar #navlinks > a[aria-current="location"]{background:linear-gradient(110deg,#ff720026,transparent)}
+}
+</style></head>
 <body>
 <header class="nav" id="b3bar">
 <a aria-label="DJ Brysi home" class="brand" href="#home"><img alt="Brysi" src="brysi-logo.png?v=20261014-15" width="632" height="340" decoding="async"/></a>
