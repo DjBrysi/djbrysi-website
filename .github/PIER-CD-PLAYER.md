@@ -6,3 +6,7 @@
 - BRYSI_PIER_STREAMING_ENABLED defaults OFF. Only set to 1 after authorised testing and rights have been verified. Each individual CD must also be rights-approved with evidence. Approving a newer version unapproves older versions for the same edition/disc.
 - Members API uses existing active Club session middleware, checks feature flag and approval, and serves range requests from R2. No direct R2 URLs. Favorites/resume are browser-local in V1; no cross-device account sync or plays analytics.
 - Test with original/authorised audio; run node --test tests/pier-cds.test.mjs. Test admin upload, stored seeking, anonymous/member access, disabled flag, explicit per-CD approval and revocation before enabling any live playback. Configure test bucket and separate DB in approved preview environment if available. Never enable streaming to test an uncleared CD.
+
+## Split import
+- Select release and disc, select up to 40 separate MP3s (90 MB per file), verify filename order and suggested positional tracklist matches. Durations read locally. Tracks retain original files and can play individually or advance sequentially. Gaps may occur at file boundaries; true gapless playback not yet verified.
+- Each upload is staged privately under a batch UUID. The finalise operation verifies all part metadata and creates the CD and track manifest atomically in D1. Failed imports attempt to discard staging objects; interrupted browser sessions may leave private orphan objects for later cleanup. Rights approval and release flag remain mandatory.

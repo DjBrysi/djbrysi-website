@@ -109,4 +109,4 @@ pick.onchange=()=>{resetLocal();const valid=new Set(catalogue.map(c=>String(c.id
 clear.onclick=()=>{resetLocal();pick.value='';info.textContent='Local previews disconnected.';render()};
 window.addEventListener('pagehide',()=>{for(const u of localURLs.values())URL.revokeObjectURL(u)});
 }
-</script><script src="/pier-cd-player.js?v=1" defer></script></body></html>
+</script><script src="/pier-cd-player.js?v=split-v2" defer></script></body></html>
