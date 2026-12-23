@@ -2,8 +2,8 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased — mentor logos (issue #68, ChatGPT)
-- Replace initials on the Make Me A DJ and Kenny Hayes / Rebound Studio cards with both exact owner-supplied PNGs. Preserve aspect ratios and use a stacked layout on narrow screens. Pending review and release approval.
+## 23 December — mentor logos (issue #68, PR #71, ChatGPT)
+- Replace initials on the Make Me A DJ and Kenny Hayes / Rebound Studio cards with both exact owner-supplied PNGs. Preserve aspect ratios and use a stacked layout on narrow screens. Owner approved production merge d242b53. Pre/post-merge CI passed; both original images loaded on the standard live homepage and preserve their ratios. Mobile visual check remains outstanding.
 
 ## 23 December — About Me and Friends of Brysi (issue #68, PR #69, ChatGPT)
 - Add the owner-supplied DJ journey: Virtual DJ, Make Me A DJ, Out The Box, Kenny Hayes at Rebound Studio, and Grapey. Add two mentor cards with supplied links; remove Sammy P. Keep all other profiles and existing branding. Include a tribute to Jay Stevens (Madjicman), who ran Out The Box. Initials used pending approved logo assets. Owner approved merge 285c222; pre- and post-merge CI passed. Live standard homepage confirmed the tribute and profile changes; mobile visual and external destination checks remain outstanding.
