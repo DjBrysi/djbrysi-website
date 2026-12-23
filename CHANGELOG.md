@@ -2,8 +2,8 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased — About Me and Friends of Brysi (issue #68, ChatGPT)
-- Add the owner-supplied DJ journey: Virtual DJ, Make Me A DJ, Out The Box, Kenny Hayes at Rebound Studio, and Grapey. Add two mentor cards with supplied links; remove Sammy P. Keep all other profiles and existing branding. Initials used pending approved logo assets. Pending owner release approval.
+## 23 December — About Me and Friends of Brysi (issue #68, PR #69, ChatGPT)
+- Add the owner-supplied DJ journey: Virtual DJ, Make Me A DJ, Out The Box, Kenny Hayes at Rebound Studio, and Grapey. Add two mentor cards with supplied links; remove Sammy P. Keep all other profiles and existing branding. Include a tribute to Jay Stevens (Madjicman), who ran Out The Box. Initials used pending approved logo assets. Owner approved merge 285c222; pre- and post-merge CI passed. Live standard homepage confirmed the tribute and profile changes; mobile visual and external destination checks remain outstanding.
 
 ## 23 December — Club notification reliability and invitation code recovery (issue #47, PRs #65–#66, ChatGPT)
 - Let people who already have a verification email return to code entry after reload using their original name and email, without sending another code. Approval-pending members get a link to return after approval.
