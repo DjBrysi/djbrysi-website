@@ -1,4 +1,6 @@
 /* Streaming MP3 analysis: bounded memory, no music recognition or external upload. */
+// Bass readings are only needed for .cue imports, so the waveform must still work without them.
+try{importScripts('/brysi-cue.js?v=1');}catch{}
 const BITRATE1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320,0],BITRATE2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160,0];
 function mp3Header(a,i){
  if(i+4>a.length||a[i]!==255||(a[i+1]&224)!==224)return null;
@@ -28,7 +30,7 @@ async function analyse({url,file,bytes}){
  let response;if(!file){response=await fetch(url,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw Error('Could not read recording ('+response.status+').');}
  const reader=(file?file.stream():response.body).getReader(),total=file?.size||Number(response.headers.get('Content-Length'))||bytes||0;
  let received=0,lastProgress=-1,tail=new Uint8Array(),skipTag=0,initial=true,locked=false,decoder=null,config=null,decodeError=null,micros=0,frameCount=0,ignored=0;
- let seconds=0,bin=-1,peaks=[],lows=[],highs=[],peak=0,lo=0,hi=0,sum=0,samples=0,featureIndex=-1,features=[],feature=[0,0,0,0],featureN=0,lowpass=0,midpass=0;
+ let seconds=0,bin=-1,peaks=[],lows=[],highs=[],peak=0,lo=0,hi=0,sum=0,samples=0,featureIndex=-1,features=[],feature=[0,0,0,0],featureN=0,lowpass=0,midpass=0,bass=null,bassRate=0;
  function flushBin(){if(bin<0)return;peaks[bin]=Math.min(255,Math.round(255*peak));lows[bin]=Math.min(255,Math.round(255*Math.sqrt(lo/Math.max(1,samples))*2));highs[bin]=Math.min(255,Math.round(255*Math.sqrt(hi/Math.max(1,samples))*4));peak=lo=hi=sum=samples=0;}
  function flushFeature(){if(featureIndex<0)return;const n=Math.max(1,featureN);features[featureIndex]=feature.map(x=>Math.log(0.00001+x/n));feature=[0,0,0,0];featureN=0;}
  function output(audio){
@@ -38,8 +40,9 @@ async function analyse({url,file,bytes}){
    // Process every fourth sample with corrected filter coefficients, retaining a true peak for each group.
    const a=1-Math.pow(1-al,4),b=1-Math.pow(1-am,4);
    const start=audio.timestamp/1e6;
+   if(!bassRate&&self.BrysiCue){bassRate=rate;bass=self.BrysiCue.createBassMeter(rate/4);}else if(bassRate&&rate!==bassRate)bass=null;
    for(let i=0;i<n;i+=4){const time=start+i/rate,nb=Math.floor(time/BIN),nf=Math.floor(time);if(nb!==bin){flushBin();bin=nb;}if(nf!==featureIndex){flushFeature();featureIndex=nf;}
-    let max=0;for(let j=i;j<Math.min(n,i+4);j++)max=Math.max(max,Math.abs(pcm[j]));
+    let max=0,mean=0;for(let j=i;j<Math.min(n,i+4);j++){max=Math.max(max,Math.abs(pcm[j]));mean+=pcm[j]/4;}bass?.push(mean);
     const x=pcm[i];lowpass+=a*(x-lowpass);midpass+=b*(x-midpass);const low=lowpass,mid=midpass-lowpass,high=x-midpass;
     peak=Math.max(peak,max);lo+=low*low;hi+=high*high;sum+=x*x;samples++;
     feature[0]+=low*low;feature[1]+=mid*mid;feature[2]+=high*high;feature[3]+=x*x;featureN++;
@@ -78,7 +81,7 @@ async function analyse({url,file,bytes}){
   // Missing sparse bins (rare timestamp rounding gaps) are treated as silence.
   const safeFeatures=Array.from({length:features.length},(_,i)=>features[i]||[-11.5,-11.5,-11.5,-11.5]);
   const p=Uint8Array.from(peaks),l=Uint8Array.from(lows),h=Uint8Array.from(highs);
-  postMessage({type:'done',bin:BIN,duration:seconds,peaks:p,low:l,high:h,candidates:transitions(safeFeatures)},[p.buffer,l.buffer,h.buffer]);
+  postMessage({type:'done',bin:BIN,duration:seconds,peaks:p,low:l,high:h,candidates:transitions(safeFeatures),bass:bass?bass.finish():null},[p.buffer,l.buffer,h.buffer]);
  }finally{if(decoder&&decoder.state!=='closed')decoder.close();reader.cancel().catch(()=>{});}
 }
 self.onmessage=e=>{analyse(e.data).catch(err=>postMessage({type:'error',message:err.message||'Audio analysis failed.'}));};
