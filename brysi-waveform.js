@@ -7,7 +7,7 @@ async function cached(id){if(cache.has(id))return cache.get(id);try{const db=awa
 async function persist(id,value){cache.set(id,value);try{const db=await dbOpen();const tx=db.transaction('waveforms','readwrite');tx.objectStore('waveforms').put(value,id);tx.oncomplete=tx.onerror=()=>db.close();}catch{}}
 function analyse(id,input,notify){
  if(pending.has(id)){const p=pending.get(id);p.listeners.add(notify);return p.promise;}
- const listeners=new Set([notify]),worker=new Worker('/brysi-waveform-worker.js?v=1');let entry;
+ const listeners=new Set([notify]),worker=new Worker('/brysi-waveform-worker.js?v=2');let entry;
  const promise=new Promise((resolve,reject)=>{
   worker.onmessage=e=>{const data=e.data;if(data.type==='progress'){listeners.forEach(fn=>fn(data));return;}worker.terminate();pending.delete(id);if(data.type==='done'){persist(id,data);resolve(data);}else reject(Error(data.message||'Audio analysis failed.'));};
   worker.onerror=e=>{worker.terminate();pending.delete(id);reject(Error(e.message||'Waveform worker failed.'));};
@@ -53,7 +53,7 @@ window.createBrysiWaveform=function(preview,row){
  box.className='bp-wave-box';tools.className='bp-wave-tools';status.className='bp-wave-status';status.setAttribute('role','status');zoomed.className='bp-deck-wave';overview.className='bp-overview-wave';zoomed.setAttribute('aria-label','Scrolling zoomed waveform; tap to seek');overview.setAttribute('aria-label','Whole recording waveform; tap to seek');zoomed.setAttribute('role','img');overview.setAttribute('role','img');
  for(const button of [start,next,previous])button.type='button';next.disabled=previous.disabled=true;zoom.setAttribute('aria-label','Waveform zoom level');for(const v of [8,16,32,64])zoom.add(new Option(v+' sec',v));zoom.value='32';
  more.className='bp-wave-suggestions';more.append(summary,suggestions);more.hidden=true;tools.append(start,previous,next,zoom,position);box.append(zoomed,overview,tools,status,more);
- let data=null,displayData=null,disposed=false,working=false,frame=0,localFile=null,lastPaint=0,confirmedTracks=Array.isArray(row.tracks)?row.tracks:[],cal=calibration(row);
+ let run=null,data=null,displayData=null,disposed=false,working=false,frame=0,localFile=null,lastPaint=0,confirmedTracks=Array.isArray(row.tracks)?row.tracks:[],cal=calibration(row);
  function duration(){return Number.isFinite(preview.duration)&&preview.duration>0?preview.duration:data?.duration||0;}
  function scale(){return data&&duration()?data.duration/duration():1;}
  function candidates(){return (data?.candidates||[]).map(t=>Math.max(0,Math.min(duration(),t/scale()+cal.offset))).filter(t=>t>0&&t<duration());}
@@ -78,11 +78,15 @@ window.createBrysiWaveform=function(preview,row){
   status.textContent='Orange = suggested · cyan = saved starts. '+learning;paint();
  }
  function show(result,force=false){if(disposed)return;data=result;displayData=window.BrysiDeckWaveform.decode(publicWaveform(result));start.textContent='Re-analyse';learn(row,result,confirmedTracks,scale());renderSuggestions();syncPublic(row,result,force).then(()=>{if(!disposed)status.textContent+=' Public waveform ready when published.';}).catch(()=>{if(!disposed)status.textContent+=' Public waveform sync failed; re-analyse to retry.';});}
- async function begin(file){if(disposed||working)return;working=true;start.disabled=true;status.textContent='Analysing MP3 on this device…';try{const result=await analyse(row.id,{file:file||localFile,url:'/api/mix-admin/brysi-player?id='+encodeURIComponent(row.id),bytes:row.bytes},p=>{if(!disposed)status.textContent='Analysing audio · '+p.progress+'% · '+format(p.seconds);});show(result,true);}catch(e){if(!disposed)status.textContent=e.message+' You can still use the player and mark times manually.';}finally{working=false;start.disabled=false;localFile=null;}}
+ function begin(file){if(disposed||working)return run;return run=listen(file);}
+ async function listen(file){working=true;start.disabled=true;status.textContent='Analysing MP3 on this device…';try{const result=await analyse(row.id,{file:file||localFile,url:'/api/mix-admin/brysi-player?id='+encodeURIComponent(row.id),bytes:row.bytes},p=>{if(!disposed)status.textContent='Analysing audio · '+p.progress+'% · '+format(p.seconds);});show(result,true);}catch(e){if(!disposed)status.textContent=e.message+' You can still use the player and mark times manually.';}finally{working=false;start.disabled=false;localFile=null;}}
  start.onclick=()=>begin();
  const cacheReady=cached(row.id).then(result=>{if(!disposed&&!working&&result)show(result);return result;});
  let ensured=false;
  requestAnimationFrame(paint);
- return {box,ensure(){if(ensured)return;ensured=true;cacheReady.then(result=>{if(disposed||working)return;if(result)show(result,true);else begin();});},begin(file){localFile=file;return begin(file);},train(tracks){confirmedTracks=tracks;if(data){learn(row,data,tracks,scale());renderSuggestions();}},dispose(){disposed=true;observer.disconnect();cancelAnimationFrame(frame);}};
+ return {box,
+  // Bass readings for a .cue import. Mixes analysed before this feature are analysed once more.
+  async bass(){await cacheReady;if(run)await run;if(!data?.bass)await begin();if(!data?.bass)throw Error('This browser could not listen to the mix');return {bass:data.bass,duration:data.duration};},
+  ensure(){if(ensured)return;ensured=true;cacheReady.then(result=>{if(disposed||working)return;if(result)show(result,true);else begin();});},begin(file){localFile=file;return begin(file);},train(tracks){confirmedTracks=tracks;if(data){learn(row,data,tracks,scale());renderSuggestions();}},dispose(){disposed=true;observer.disconnect();cancelAnimationFrame(frame);}};
 };
 })();

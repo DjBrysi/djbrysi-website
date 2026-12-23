@@ -2,12 +2,20 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - live page reliability (issue #49, Claude)
+## Unreleased - tracklists and start times from rekordbox (issue #46, Claude)
+- The upload centre accepts the .cue file rekordbox saves beside each recording. It fills in artists, titles and start times, and leaves out tracks rekordbox logged twice. Works for new uploads and existing recordings. TXT import is unchanged.
+- rekordbox logs when a track starts playing, which is earlier than where it takes over. The page listens to the bass after each logged time to find the takeover point. Doubtful times are marked to check, each row has a Play button, and saving asks first if any are still unchecked. Nothing is saved or published automatically.
+- Checked against 181 start times the owner had set by hand in seven mixes: 64% within 5 seconds, 72% within 15, 88% within 30. The usual gap per genre comes from those same mixes, so new mixes may do slightly worse.
+- The .cue file is read in the browser only. PC folder names inside it are dropped and never uploaded.
+- The MP3, .cue and front cover can be dropped onto the upload form together.
+- Tests: tests/brysi-cue.test.mjs added. Not yet approved or deployed.
+
+## 23 December - live page reliability (issue #49, PR #59, Claude)
 - A stream that drops and restarts within 30 minutes of last being seen live keeps the same session, so check-ins, the current track and reactions carry on and the night counts as one set. A deliberate new stream inside that window also counts as the same set.
 - If a Twitch lookup fails, use the last confirmed live stream for up to 10 minutes. The viewer panel stays on screen through up to three minutes of failed refreshes.
 - The listener dashboard switches from Test to Real once Brysi is live, unless a mode was picked by hand.
 - Adds one table to LIVE_DB, live_stream_sessions, created automatically. It holds stream times only, no viewer details.
-- Tests: tests/live-session.test.mjs added. Not yet approved or deployed, and not yet tested on a real stream.
+- Tests: tests/live-session.test.mjs added. Released with owner approval as be280c8 and checked live while offline. Not yet tested on a real stream.
 
 ## 23 December - lighter header and Unrestricted Bounce images (issue #56, PR #58, Claude)
 - Use WebP versions of the graffiti background and the Unrestricted Bounce banner at the same dimensions: about 5.4 MB down to 0.7 MB in total. Same pictures, no redesign.
