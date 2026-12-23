@@ -12,8 +12,8 @@ export async function onRequest({request,env}){
  const row=await env.CLUB_DB.prepare("SELECT id,bytes,artwork FROM brysi_mixes WHERE id=? AND approved=1 AND evidence<>''").bind(id).first();
  if(!row)return json({error:'Not found'},404);
  if(new URL(request.url).searchParams.get('waveform')==='1')return getWaveform(request,env,id);
- const side=new URL(request.url).searchParams.get('artwork');
- if(side==='back'){const back=await env.CLUB_DB.prepare('SELECT id FROM brysi_back_covers WHERE id=?').bind(id).first();return back?await getArtwork(request,env,id,'back'):json({error:'Not found'},404);}
- return side==='1'?(row.artwork==='custom'?await getArtwork(request,env,id):json({error:'Not found'},404)):await play(request,env,row);
+ const query=new URL(request.url).searchParams,side=query.get('artwork'),options={small:query.get('size')==='small',cache:true};
+ if(side==='back'){const back=await env.CLUB_DB.prepare('SELECT id FROM brysi_back_covers WHERE id=?').bind(id).first();return back?await getArtwork(request,env,id,'back',options):json({error:'Not found'},404);}
+ return side==='1'?(row.artwork==='custom'?await getArtwork(request,env,id,'front',options):json({error:'Not found'},404)):await play(request,env,row);
  }catch{return json({error:'Player unavailable'},503);}
 }
