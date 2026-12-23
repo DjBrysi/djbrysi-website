@@ -1,5 +1,6 @@
 import {deployment, RELEASE_PREVIEW_ORIGIN} from '../_shared/deployment.js';
-import {setup,sessionFor} from './live-reactions.js';
+import {setup} from './live-reactions.js';
+import {sessionFor} from '../_shared/live-session.js';
 const reply=(status,data,extra={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...extra}});
 const encoder=new TextEncoder();
 const hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
