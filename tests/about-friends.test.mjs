@@ -26,3 +26,13 @@ test('mentor logo cards use the original complete images with correct intrinsic 
  }
  assert.match(html,/#friends \.friend-logo img\{[^}]*object-fit:contain/);
 });
+
+test('all eight cards share a consistent image format and owner-supplied descriptions',()=>{
+ const cards=[...friends.matchAll(/<article class="friend-card friend-logo-card">[\s\S]*?<\/article>/g)].map(m=>m[0]);
+ assert.equal(cards.length,8);for(const card of cards)assert.match(card,/class="(?:friend-avatar friend-avatar-photo )?friend-logo"/);
+ const descriptions={"GRAPEY / SALAMANCO":"Unrestricted Bounce Resident and OG Pier Head","DJ TIM BUTTERFIELD":"Unrestricted Bounce Resident and OG Pier Head","JOE TAYLOR":"Wales' Number 1 DJ and OG Pier Head","SCREWY":"Unrestricted Bounce Resident and OG Pier Head","KAI GEORGE":"North West's Youngest Bounce DJ","JOBBA":"Lifelong Friend, Author and owner of Rebel Skull Productions"};
+ for(const [name,description] of Object.entries(descriptions))assert.ok(cards.find(c=>c.includes('<h3>'+name+'</h3>'))?.includes('<p>'+description+'</p>'),name);
+ assert.match(html,/#friends \.friend-logo\{[^}]*max-width:160px[^}]*aspect-ratio:1\/1/);
+ assert.match(html,/#friends \.friend-logo img\{[^}]*object-fit:contain/);
+ assert.equal((friends.match(/data-soundcloud-profile=/g)||[]).length,5);
+});
