@@ -2,6 +2,12 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased - bare domain fix (issue #45, Claude)
+- Redirect djbrysi.co.uk to www.djbrysi.co.uk, keeping path and query. The bare domain previously served the homepage while the player, Club, archive and mix builder returned 404.
+- Point canonical, sharing, robots and sitemap URLs at www. Correct the Leaflet stylesheet integrity value and keep event popup titles clear of the close button.
+- Tests: tests/canonical-domain.test.mjs added. Five older tests in brysi-player and brysi-track-finder already failed on main before this change.
+- Limitation: the redirect only applies to the real domain, so it needs a live check after release. Not yet approved or deployed.
+
 ## 23 December — current baseline
 - Main commit 736c13b: prevent stale HTML on the custom domain, HTML cache revalidation rules. Owner reported recovery after earlier desktop/phone inconsistency.
 - #44: larger native My Tracks artwork cards; remove eight duplicate SoundCloud embeds.
