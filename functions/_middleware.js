@@ -1,4 +1,4 @@
-import {CLUB_PREVIEW_ORIGIN,PRODUCTION_ORIGIN} from './_shared/deployment.js';
+import {CLUB_PREVIEW_ORIGIN,PRODUCTION_ORIGIN,canonicalRedirect} from './_shared/deployment.js';
 import {authorized} from './_shared/admin-auth.js';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 const adminPath=p=>/^\/(?:mix-admin(?:-match)?(?:\.html)?|soundcloud-analytics(?:\.html)?)(?:\/|$)/.test(p)||/^\/api\/(?:mix-admin(?:\/|$)|soundcloud-(?:analytics|insights-import|test)(?:\/|$))/.test(p);
@@ -21,7 +21,7 @@ async function limit(request,env){
  return !!row;
 }
 export async function onRequest(context){
- const {request,env}=context;let p;
+ const {request,env}=context;const redirect=canonicalRedirect(request);if(redirect)return redirect;let p;
  try{p=decodeURIComponent(new URL(request.url).pathname).toLowerCase().replace(/\/{2,}/g,'/');}catch{return reply(400,{error:'Invalid path'});}
  if(p==='/api/club-release-status')return reply(200,{enabled:clubEnabled(request,env)});
  if(!clubPath(p))return context.next();
