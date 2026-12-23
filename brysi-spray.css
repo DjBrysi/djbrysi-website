@@ -1,5 +1,5 @@
 /* Graffiti V4 — custom raster artwork. Existing logo, headphones and mix covers are untouched. */
-:root{--graffiti-v4:url('/brysi-graffiti-v4.png')}
+:root{--graffiti-v4:url('/brysi-graffiti-v4.webp')}
 body{background-color:#09070c}
 .b3intro{position:relative;isolation:isolate;background:linear-gradient(90deg,#09070c33 0%,#09070c15 55%,#09070c25 100%),var(--graffiti-v4) center/100% 100% no-repeat,#09070c!important;border-bottom:2px solid #ff6500;box-shadow:0 3px 18px #ad00ff40}
 .b3copy,.b3feature,.section-heading,.brysi-painted-header{position:relative;isolation:isolate}

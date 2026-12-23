@@ -10,7 +10,7 @@ body:has(main.brysi-club #private[hidden]) main.brysi-club .club-header .club-br
 body:has(main.brysi-club #private[hidden]) main.brysi-club .club-header .club-site-link{display:none}
 body:has(main.brysi-club #private:not([hidden])) main.brysi-club > .hero.club-welcome,
 main.brysi-club > .hero.club-welcome{
- background:linear-gradient(90deg,#0b080bb3 0%,#0b080ce8 22%,#0b080cc4 55%,#0b080c52 100%),url('/brysi-graffiti-v4.png') center/100% 100% no-repeat,#120d19;
+ background:linear-gradient(90deg,#0b080bb3 0%,#0b080ce8 22%,#0b080cc4 55%,#0b080c52 100%),url('/brysi-graffiti-v4.webp') center/100% 100% no-repeat,#120d19;
  background-size:100% 100%;border:1px solid #653a80;border-bottom:3px solid #ff852d;border-radius:12px;box-shadow:0 14px 32px #0005;
  padding:clamp(24px,5vw,52px);margin:20px 0 14px;min-height:180px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
 }
