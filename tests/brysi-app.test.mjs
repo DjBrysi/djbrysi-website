@@ -32,9 +32,9 @@ test('page visits use the network and fall back to the offline page only when it
 });
 
 function card({ua='Mozilla/5.0 (Linux; Android 16) Chrome/140',standalone=false,touch=0}={}){
- const on={},el={'get-the-app':{},'app-steps':{},'app-install':{hidden:true}},links=[{hidden:true},{hidden:true}];
+ const on={},el={'get-the-app':{},'app-steps':{},'app-install':{hidden:true},'app-top':{hidden:true,addEventListener(n,f){this[n]=f;}}},links=[{hidden:true},el['app-top']];
  vm.runInNewContext(read('brysi-app.js'),{navigator:{userAgent:ua,maxTouchPoints:touch},matchMedia:()=>({matches:standalone}),window:{addEventListener:(n,f)=>on[n]=f},document:{getElementById:i=>el[i],querySelectorAll:()=>links}});
- return {on,links,steps:el['app-steps'],button:el['app-install']};
+ return {on,links,steps:el['app-steps'],button:el['app-install'],top:el['app-top']};
 }
 test('install card gives the right steps for each phone and hides inside the installed app',()=>{
  const text=o=>card(o).steps.textContent;
@@ -48,6 +48,14 @@ test('install button appears only when the browser offers it and copes with a re
  c.on.beforeinstallprompt({preventDefault:()=>prevented++,prompt:async()=>prompted++,userChoice:Promise.resolve({outcome:'dismissed'})});
  assert.equal(c.button.hidden,false);await c.button.onclick();assert.deepEqual([prompted,prevented,c.button.hidden,c.button.disabled],[1,1,true,false]);assert.match(c.steps.textContent,/browser menu/);
  c.on.appinstalled();assert.match(c.steps.textContent,/^Installed/);
+});
+
+test('header button installs in one tap when offered, otherwise leads to the steps',async()=>{
+ const c=card();let stopped=0,prompted=0;const tap=()=>c.top.click({preventDefault:()=>stopped++});
+ tap();assert.equal(stopped,0);
+ c.on.beforeinstallprompt({preventDefault(){},prompt:async()=>prompted++,userChoice:Promise.resolve({outcome:'accepted'})});tap();await flush();assert.deepEqual([stopped,prompted],[1,1]);
+ c.on.appinstalled();assert.equal(c.top.hidden,true);
+ assert.match(read('index.html'),/id="b3bar">\s*<a class="b3get-app" id="app-top" data-get-app hidden href="#get-the-app"/);
 });
 
 async function player(mixes,support=true){
