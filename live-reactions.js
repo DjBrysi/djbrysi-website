@@ -44,7 +44,12 @@ async function send(data){
  }catch(e){status.textContent=e.message}finally{busy=false;if(admin)$('reaction-set').querySelector('[type=submit]').disabled=false;buttons();if(!refreshing)refresh();}
 }
 function changed(){++seq;current=null;selected=null;status.textContent='';track.textContent='Loading…';buttons();if(!refreshing)refresh();}
-if(admin){$('reaction-mode').addEventListener('change',changed);$('reaction-set').addEventListener('submit',e=>{e.preventDefault();send({action:'set',artist:$('reaction-artist').value,title:$('reaction-title').value})});$('reaction-close').addEventListener('click',()=>send({action:'close'}))}
+let modeChosen=false;
+async function useRealWhenLive(){
+ if(modeChosen||busy||!isTest())return;
+ try{const r=await fetch('/api/twitch-status',{cache:'no-store'}),d=await r.json();if(!r.ok||!d.live||modeChosen||busy||!isTest())return;$('reaction-mode').value='real';changed();status.textContent='Brysi is live, so this is set to Real live set.'}catch{}
+}
+if(admin){$('reaction-mode').addEventListener('change',()=>{modeChosen=true;changed()});useRealWhenLive();setInterval(()=>{if(!document.hidden)useRealWhenLive()},15000);$('reaction-set').addEventListener('submit',e=>{e.preventDefault();send({action:'set',artist:$('reaction-artist').value,title:$('reaction-title').value})});$('reaction-close').addEventListener('click',()=>send({action:'close'}))}
 else{testToggle.addEventListener('change',changed);nickname.addEventListener('input',()=>{selected=null;buttons()});controls.forEach(b=>b.addEventListener('click',()=>{if(!current||!nickname.value.trim()){status.textContent='Enter your check-in nickname above.';return}send({action:'vote',track_id:current.id,nickname:nickname.value,reaction:b.dataset.vote})}))}
 if(admin)document.addEventListener('brysi-now-playing-updated',refresh);buttons();refresh();setInterval(()=>{if(!document.hidden)refresh()},10000);
 })();

@@ -2,11 +2,18 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - lighter header and Unrestricted Bounce images (issue #56, Claude)
+## Unreleased - live page reliability (issue #49, Claude)
+- A stream that drops and restarts within 30 minutes of last being seen live keeps the same session, so check-ins, the current track and reactions carry on and the night counts as one set. A deliberate new stream inside that window also counts as the same set.
+- If a Twitch lookup fails, use the last confirmed live stream for up to 10 minutes. The viewer panel stays on screen through up to three minutes of failed refreshes.
+- The listener dashboard switches from Test to Real once Brysi is live, unless a mode was picked by hand.
+- Adds one table to LIVE_DB, live_stream_sessions, created automatically. It holds stream times only, no viewer details.
+- Tests: tests/live-session.test.mjs added. Not yet approved or deployed, and not yet tested on a real stream.
+
+## 23 December - lighter header and Unrestricted Bounce images (issue #56, PR #58, Claude)
 - Use WebP versions of the graffiti background and the Unrestricted Bounce banner at the same dimensions: about 5.4 MB down to 0.7 MB in total. Same pictures, no redesign.
 - Keep both original PNG files. The branded sign-in email still uses brysi-graffiti-v4.png because many email apps cannot show WebP.
 - Pages other than the homepage pick up the lighter background once a visitor's cached stylesheet expires (up to four hours).
-- Not yet approved or deployed.
+- Released with owner approval as 113eb39 and checked live.
 
 ## 23 December - faster cover artwork (issue #56, PR #57, Claude)
 - Serve 640 px display copies of custom covers on cards, the player and Track Finder. Enlarging a cover still opens the original. Originals are never altered or deleted.

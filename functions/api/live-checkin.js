@@ -3,7 +3,7 @@ import {authorized} from '../_shared/admin-auth.js';
 export {authorized};
 
 
-import {onRequestGet as twitch} from './twitch-status.js';
+import {sessionFor} from '../_shared/live-session.js';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export async function onRequest({request,env}){
  if(!allowedOrigin(request,env)||!env.LIVE_DB)return reply(404,{error:'Not found'});
@@ -26,11 +26,10 @@ export async function onRequest({request,env}){
  const data=JSON.parse(raw);
  const nickname=typeof data.nickname==='string'?data.nickname.normalize('NFKC').trim().replace(/\s+/g,' '):'';
  if(!nickname||nickname.length>40||/[\x00-\x1f\x7f]/.test(nickname))return reply(400,{error:'Enter a nickname of 1–40 characters'});
- let session;
- if(data.test===true)session='TEST-'+new Date().toISOString().slice(0,10);
- else{const response=await twitch({env});const status=await response.json();if(!response.ok)return reply(503,{error:'Twitch status unavailable'});if(!status.live||!status.started_at)return reply(409,{error:'Check in when Brysi is live'});session=status.started_at;}
+ const session=await sessionFor(env,data.test===true);
+ if(!session)return reply(409,{error:'Check in when Brysi is live'});
  const result=await db.prepare('INSERT OR IGNORE INTO live_checkins(session,nickname,nickname_key) VALUES(?,?,?)').bind(session,nickname,nickname.toLowerCase()).run();
  return reply(200,{duplicate:result.meta.changes===0,test:data.test===true});
- }catch{return reply(500,{error:'Check-in service unavailable'});}
+ }catch(e){return e.message==='Twitch status unavailable'?reply(503,{error:e.message}):reply(500,{error:'Check-in service unavailable'});}
 }
 
