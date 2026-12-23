@@ -57,3 +57,11 @@ body:has(main.brysi-club #private[hidden]) main.brysi-club > .hero.club-welcome{
 .brysi-club .club-admin-shortcut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;margin-top:18px;background:#ff924a;color:#160d08;border:1px solid #ffbc86;border-radius:8px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 5px 18px #ff842333}
 .brysi-club .club-admin-shortcut:hover,.brysi-club .club-admin-shortcut:focus-visible{background:#ffae70;color:#160d08;outline:2px solid #fff;outline-offset:3px}
 @media(max-width:430px){.brysi-club .club-admin-shortcut{width:100%}}
+
+/* Keep the public-site return link available even before joining or signing in. */
+body:has(main.brysi-club #private[hidden]) main.brysi-club .club-header{
+ justify-content:space-between;flex-wrap:wrap
+}
+body:has(main.brysi-club #private[hidden]) main.brysi-club .club-header .club-site-link{
+ display:inline-flex;align-items:center;min-height:44px
+}
