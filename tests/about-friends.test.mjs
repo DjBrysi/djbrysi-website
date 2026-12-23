@@ -13,5 +13,5 @@ test('Friends of Brysi keeps existing linked profiles, adds requested mentors an
  assert.match(cards.find(x=>x.includes('KENNY HAYES')),/href="https:\/\/www\.facebook\.com\/reboundukmusic\/" rel="noopener noreferrer"/);
 });
 test('About Me includes the supplied milestones and existing DJ image and Twitch link',()=>{
- for(const phrase of ['Virtual DJ','Make Me A DJ','Out The Box','Jay Stevens (Majicman)','Rest in peace, Majicman','Kenny Hayes at Rebound Studio','Grapey','Club Brysi','Music Brings People Together.','brysi-dj.png','https://www.twitch.tv/brysi84'])assert.ok(about.includes(phrase),phrase);
+ for(const phrase of ['Virtual DJ','Make Me A DJ','Out The Box','Jay Stevens (Madjicman)','Rest in peace, Madjicman','Kenny Hayes at Rebound Studio','Grapey','Club Brysi','Music Brings People Together.','brysi-dj.png','https://www.twitch.tv/brysi84'])assert.ok(about.includes(phrase),phrase);
 });
