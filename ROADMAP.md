@@ -29,6 +29,8 @@ Baseline: 23 December 2026, main at 736c13b01c2a0b444a1f9c33988ed2abf0a6d925 bef
 | P2 | [#51](https://github.com/DjBrysi/djbrysi-website/issues/51) | Brysi in Numbers: supported public music stats, cached refresh, popular/trending discovery where data supports it; keep private analytics protected. |
 | P3 | [#52](https://github.com/DjBrysi/djbrysi-website/issues/52) | Plan DJ Brysi PWA/app; evaluate mobile playback, installability, member login and costs before implementation. |
 
+| P2 | [#68](https://github.com/DjBrysi/djbrysi-website/issues/68) | Owner-requested About Me and Friends of Brysi refresh; preview and approve before release. |
+
 ### Owner content tasks
 
 - Continue uploading original/authorized mixes and tracks, front/back artwork, TXT tracklists and confirmed transition timestamps.
