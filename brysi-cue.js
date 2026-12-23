@@ -80,7 +80,8 @@ function refine(times,bass,duration,genre){
   if(c){
    const score=c.map((x,k)=>x-((k*GRID-gap)/SPREAD)**2);let at=0;for(let k=1;k<score.length;k++)if(score[k]>score[at])at=k;
    let rival=-Infinity;for(let k=0;k<score.length;k++)if(Math.abs(k-at)*GRID>=6)rival=Math.max(rival,score[k]);
-   start=time+at*GRID;sure=score[at]-rival>=1&&score[at]>=1.5;
+   // Hand-set times sit about a second before the measured change.
+   start=time+at*GRID-1;sure=score[at]-rival>=1&&score[at]>=1.5;
   }
   start=Math.round(start);if(start<previous+MIN_GAP){start=Math.max(previous+1,start);sure=false;}
   if(start>duration-1){start=Math.max(previous+1,Math.floor(duration-1));sure=false;}
