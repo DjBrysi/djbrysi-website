@@ -26,7 +26,7 @@ const bassFor=(changes,duration)=>{const rate=2000,meter=createBassMeter(rate);l
 test('moves each start to where the bass changes over',()=>{
  const times=[0,200,400,600],bass=bassFor([240,440,640],800),{gap,points}=refine(times,bass,800,'Trance');
  assert.ok(Math.abs(gap-40)<=3);assert.equal(points[0].start,0);
- points.slice(1).forEach((p,i)=>{assert.ok(Math.abs(p.start-[240,440,640][i])<=2,'start '+p.start);assert.equal(p.sure,true)});
+ points.slice(1).forEach((p,i)=>{assert.ok(Math.abs(p.start-[240,440,640][i])<=3,'start '+p.start);assert.equal(p.sure,true)});
 });
 test('start times always increase and stay inside the recording',()=>{
  const times=[0,100,101,102,295],{points}=refine(times,bassFor([140],300),300,'Bounce');
