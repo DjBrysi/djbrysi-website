@@ -2,13 +2,18 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - tracklists and start times from rekordbox (issue #46, Claude)
+## Unreleased - clearer Mark time and closer start times (issue #46, Claude)
+- Play and Mark time messages now show in the panel that stays on screen. They were below the last track, so Mark time looked broken, especially before any audio had played.
+- Start times found from a .cue file are one second earlier, matching how the owner sets them by hand.
+- Not yet approved or deployed.
+
+## 23 December - tracklists and start times from rekordbox (issue #46, PR #60, Claude)
 - The upload centre accepts the .cue file rekordbox saves beside each recording. It fills in artists, titles and start times, and leaves out tracks rekordbox logged twice. Works for new uploads and existing recordings. TXT import is unchanged.
 - rekordbox logs when a track starts playing, which is earlier than where it takes over. The page listens to the bass after each logged time to find the takeover point. Doubtful times are marked to check, each row has a Play button, and saving asks first if any are still unchecked. Nothing is saved or published automatically.
 - Checked against 181 start times the owner had set by hand in seven mixes: 64% within 5 seconds, 72% within 15, 88% within 30. The usual gap per genre comes from those same mixes, so new mixes may do slightly worse.
 - The .cue file is read in the browser only. PC folder names inside it are dropped and never uploaded.
 - The MP3, .cue and front cover can be dropped onto the upload form together.
-- Tests: tests/brysi-cue.test.mjs added. Not yet approved or deployed.
+- Tests: tests/brysi-cue.test.mjs added. Released with owner approval as f88a7d2. First live import: Put Me In A Trance Vol 5.
 
 ## 23 December - live page reliability (issue #49, PR #59, Claude)
 - A stream that drops and restarts within 30 minutes of last being seen live keeps the same session, so check-ins, the current track and reactions carry on and the night counts as one set. A deliberate new stream inside that window also counts as the same set.
