@@ -2,10 +2,14 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - clearer Mark time and closer start times (issue #46, Claude)
+## Unreleased - countdown when checking start times (issue #46, Claude)
+- Play starts 5 seconds before a track's start time, which made correct times sound 5 seconds out. The panel now counts down to the start and shows NOW when it arrives.
+- Not yet approved or deployed.
+
+## 23 December - clearer Mark time and closer start times (issue #46, PR #61, Claude)
 - Play and Mark time messages now show in the panel that stays on screen. They were below the last track, so Mark time looked broken, especially before any audio had played.
 - Start times found from a .cue file are one second earlier, matching how the owner sets them by hand.
-- Not yet approved or deployed.
+- Released with owner approval as f76dcab.
 
 ## 23 December - tracklists and start times from rekordbox (issue #46, PR #60, Claude)
 - The upload centre accepts the .cue file rekordbox saves beside each recording. It fills in artists, titles and start times, and leaves out tracks rekordbox logged twice. Works for new uploads and existing recordings. TXT import is unchanged.
