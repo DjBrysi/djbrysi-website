@@ -19,7 +19,7 @@ Baseline: 23 December 2026, main at 736c13b01c2a0b444a1f9c33988ed2abf0a6d925 bef
 
 | Priority | Issue | Scope / next action |
 |---|---|---|
-| P0 | [#45](https://github.com/DjBrysi/djbrysi-website/issues/45) | Bare-domain redirect prepared by Claude, awaiting approval and live verification. Still to do: verify live custom domains/core playback; regression check stale HTML, deep links, phone/laptop and Samsung Internet. |
+| P0 | [#45](https://github.com/DjBrysi/djbrysi-website/issues/45) | Bare-domain redirect released and checked live (PR #54). Still to do: verify live custom domains/core playback; regression check stale HTML, deep links, phone/laptop and Samsung Internet. |
 | P1 | [#46](https://github.com/DjBrysi/djbrysi-website/issues/46) | Complete native music catalogue; artwork, tracklists/timestamps, waveform consistency, upload resilience and playback QA. |
 | P1 | [#47](https://github.com/DjBrysi/djbrysi-website/issues/47) | Club Brysi end-to-end QA: sign-in, notifications/invitations, member journeys and permissions. Confirm whether WhatsApp integration is actually configured before extending it. |
 | P1 | [#48](https://github.com/DjBrysi/djbrysi-website/issues/48) | Complete Pier archive artwork/tracklists, correct missing/partial editions, YouTube link verification, continuous and split-CD playback after rights clearance. |
