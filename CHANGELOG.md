@@ -1,0 +1,34 @@
+# DJ Brysi — release history
+
+Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
+
+## 23 December — current baseline
+- Main commit 736c13b: prevent stale HTML on the custom domain, HTML cache revalidation rules. Owner reported recovery after earlier desktop/phone inconsistency.
+- #44: larger native My Tracks artwork cards; remove eight duplicate SoundCloud embeds.
+- #43: common public/admin waveform renderer.
+- #42: stable waveform placeholders, Pier Mixes #2 coming soon, synchronization of Pier #1 tracklist editing.
+- #41: unified grouped/searchable mix library, front/back cover display and waveform detail.
+
+## Native music and upload centre (PRs #26–#40)
+- #26 native Brysi Player, mini player, private upload centre; #27 multipart upload path (up to 500 MB, in-page resume/retry); #28 branded player and explicit publishing.
+- #29 tracklist-driven Now Playing and seek with confirmed complete starts; #30 consolidate hosted mixes and hide exact published duplicates only; #31 Find a Track native-first plus deduplicated legacy links.
+- #32 fix anchor/header spacing; #33 custom artwork and individual tracks; #34 editable title/genre; #35 TXT import with review.
+- #36 front/back covers; #37 sticky timestamp editor playback and +/-15s; #38 local draft recovery, save/publish guard and TXT backup.
+- #39 CDJ-style waveform and candidate transition points via local audio analysis; #40 calibration using browser-local corrections and persisted public waveform (not a trained ML model).
+
+## Archive and club (PRs #19–#25)
+- #19 supplied original sleeve scans with matched editions; #20 tidier release groups/larger artwork; #21 YouTube links including releases without complete lists; #22 researched tracklists and external links for additional editions (some partial).
+- #23 private gated continuous CD upload/playback, R2 range support and D1 metadata; #24 split-track upload and sequential playback (gapless behavior not guaranteed); #25 Club Brysi homepage promotion.
+
+## Membership, Live Experience and site-wide design (PRs #11–#18)
+- #11 selected public release; #12 live audience check-ins/reactions, private dashboard and basic abuse controls (verify production activation).
+- #13 Club Brysi sign-in, invitations, notifications, playlists/favourites, member content/polls, mix requests/admin, archive and SoundCloud analytics.
+- #14 branded sign-in email; #15–#18 graffiti header, full nav/social icons, active headphones marker and shared header on archive/build-your-own-mix pages.
+
+## Foundation (PRs #1–#10)
+- #1 SEO foundation; #2 Live Experience; #3 remove testing schedule; #4 searchable genre-filtered collections; #5 bookings and press kit; #6 mobile navigation/touch targets/layout stability.
+- #7 cross-mix track finder; #8 Pier Mixes #1; #9–#10 friends / Jobba branding assets.
+
+## Ongoing changelog format
+
+Add date, short summary, PR and issue numbers, testing evidence, known limitations and actual release status. Do not record private data. Main merges and production smoke checks must be distinguished.

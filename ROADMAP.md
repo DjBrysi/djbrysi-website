@@ -1,0 +1,44 @@
+# DJ Brysi — roadmap and outstanding work
+
+Baseline: 23 December 2026, main at 736c13b01c2a0b444a1f9c33988ed2abf0a6d925 before these documentation changes. See CHANGELOG.md for 44 merged implementation PRs and the subsequent cache fix. Merged/code present is not a fresh live QA sign-off. User previously reported that the player, mixes, tracks and cache recovery worked. No new production functional change is authorized by this roadmap.
+
+## Current capabilities — already implemented in source
+
+| Area | Merged capability / next check |
+|---|---|
+| Design and navigation | Painted header, centered logo, all menu links/social icons, active state, shared headers, mobile layout and anchor spacing. Regression check on mobile/custom domain. |
+| Club Brysi | Branded sign-in emails, invitations, member area, notification center, exclusive content, polls, achievements, mix requests, playlists, favourites, saved tracks, listening room, completed mixes, previews and discovery UI. Verify end-to-end; improve existing features rather than duplicate them. |
+| Live | Twitch links, broadcasts, check-in, reactions, private listener dashboard. Verify production activation and member identity/guest behavior. |
+| Brysi Player | Native hosted mixes/tracks, searchable grouped library, front/back artwork, tracklist and timestamp playback, Now Playing, +/-15s, CDJ-style waveform/zoom, upcoming Pier Mixes #2 placeholder, My Tracks gallery. Verify on live and mobile. |
+| Upload centre | Private audio, 500 MB multipart path, edit metadata, custom dual artwork, TXT tracklist import, sticky timing editor, real waveform and suggested transitions, local draft recovery and publish guards. Confirm all flows and upload new content as authorized. |
+| Track Finder | Native-player-first track search with timestamps when confirmed; unduplicated legacy SoundCloud links. Improve coverage/accuracy and discovery. |
+| Wigan Pier Archive | Release groups, supplied artwork and research tracklists, YouTube links/search fallback, private upload centre for continuous or split CDs with gated streaming. More research and authorised content needed. |
+| Business / community | Booking and press kit, friends, events, Unrestricted Bounce, about/contact/socials, SEO, SoundCloud analytics integration. Verify content and links. |
+
+## Prioritized GitHub backlog
+
+| Priority | Issue | Scope / next action |
+|---|---|---|
+| P0 | [#45](https://github.com/DjBrysi/djbrysi-website/issues/45) | Verify live custom domains/core playback; regression check stale HTML, deep links, phone/laptop and Samsung Internet. |
+| P1 | [#46](https://github.com/DjBrysi/djbrysi-website/issues/46) | Complete native music catalogue; artwork, tracklists/timestamps, waveform consistency, upload resilience and playback QA. |
+| P1 | [#47](https://github.com/DjBrysi/djbrysi-website/issues/47) | Club Brysi end-to-end QA: sign-in, notifications/invitations, member journeys and permissions. Confirm whether WhatsApp integration is actually configured before extending it. |
+| P1 | [#48](https://github.com/DjBrysi/djbrysi-website/issues/48) | Complete Pier archive artwork/tracklists, correct missing/partial editions, YouTube link verification, continuous and split-CD playback after rights clearance. |
+| P1 | [#49](https://github.com/DjBrysi/djbrysi-website/issues/49) | Live Experience QA, member nickname reuse if missing, attendance/reactions, moderated live shoutouts and owner acknowledgement. |
+| P2 | [#50](https://github.com/DjBrysi/djbrysi-website/issues/50) | Mix Roulette (genre filters), improve existing member achievements/collection, saved items and playlists, Brysi Top 10, Track Finder enhancements. |
+| P2 | [#51](https://github.com/DjBrysi/djbrysi-website/issues/51) | Brysi in Numbers: supported public music stats, cached refresh, popular/trending discovery where data supports it; keep private analytics protected. |
+| P3 | [#52](https://github.com/DjBrysi/djbrysi-website/issues/52) | Plan DJ Brysi PWA/app; evaluate mobile playback, installability, member login and costs before implementation. |
+
+### Owner content tasks
+
+- Continue uploading original/authorized mixes and tracks, front/back artwork, TXT tracklists and confirmed transition timestamps.
+- Prepare Pier Mixes #2 and publish only when ready.
+- When the Wigan Pier collection arrives, inventory the CDs, reconcile editions and source artwork/tracklists, establish streaming permissions before making audio public.
+- Confirm which old SoundCloud-only recordings should remain linked or be replaced by authorized native versions.
+- Approve priorities, previews and functional production deployments.
+
+### Phases and release discipline
+
+Phase 3.1: native track finder delivered; remaining focus on shoutouts, Mix Roulette and public statistics.
+Phase 3.2: verify and enhance existing achievements, My Brysi Collection, Top 10.
+Phase 3.3: app/PWA discovery and feasibility.
+Work one issue at a time, keep main stable, and update this roadmap when scope/status changes. No imposed launch dates.
