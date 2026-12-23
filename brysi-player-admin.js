@@ -77,8 +77,18 @@ function trackEditor(row,fileToAnalyse,cueText){
  form.addEventListener('input',e=>{if(!e.target.matches('.bp-edit-row input'))return;const x=editors.find(x=>x.line.contains(e.target));if(x){if(e.target===x.start)x.check=false;x.showNote();}remember();});
  // Play a few seconds either side of a start time, then stop. Moving elsewhere in the mix cancels the stop.
  const hint=node('p','');hint.className='bp-timing-hint';hint.setAttribute('role','status');
- let clip=null;preview.addEventListener('timeupdate',()=>{if(clip&&!preview.seeking&&preview.currentTime>=clip.to)preview.pause();});preview.addEventListener('pause',()=>{clip=null;});preview.addEventListener('seeking',()=>{if(clip&&(preview.currentTime<clip.from-1||preview.currentTime>clip.to))clip=null;});
- function playAround(x){let t;try{t=parseStart(x.start.value);}catch(e){hint.textContent=e.message;return;}if(t===null){hint.textContent='This track has no start time yet. Play the mix and press Mark time where it starts.';return;}clip=null;preview.currentTime=Math.max(0,t-5);clip={from:Math.max(0,t-5),to:t+12};preview.play().then(()=>{x.check=false;x.showNote();remember();hint.textContent='Playing track '+(editors.indexOf(x)+1)+' from 5 seconds before '+x.start.value+'. Press Mark time on its row at the right moment to change it.';}).catch(e=>{if(e.name!=='AbortError')hint.textContent='Could not play the recording.';});}
+ // Always one line tall, so the rows never move under the pointer while listening.
+ const count=node('p','Press Play to count in');count.className='bp-countdown';count.setAttribute('aria-hidden','true');
+ function showCount(){
+  if(!clip||clip.at===null)return;
+  const left=clip.at-preview.currentTime,now=left<=0&&left>-2;
+  count.classList.toggle('bp-now',now);
+  count.textContent=left>0?'Starts in '+Math.ceil(left):now?'NOW':'Started '+Math.floor(-left)+' seconds ago';
+  if(!preview.paused)requestAnimationFrame(showCount);
+ }
+ function endCount(message){count.classList.remove('bp-now');count.textContent=message;}
+ let clip=null;preview.addEventListener('timeupdate',()=>{if(clip&&!preview.seeking&&preview.currentTime>=clip.to)preview.pause();});preview.addEventListener('pause',()=>{if(clip&&clip.at!==null)endCount('Stopped');clip=null;});preview.addEventListener('seeking',()=>{if(clip&&(preview.currentTime<clip.from-1||preview.currentTime>clip.to)){if(clip.at!==null)endCount('Press Play to count in');clip=null;}});
+ function playAround(x){let t;try{t=parseStart(x.start.value);}catch(e){hint.textContent=e.message;return;}if(t===null){hint.textContent='This track has no start time yet. Play the mix and press Mark time where it starts.';return;}clip=null;preview.currentTime=Math.max(0,t-5);clip={from:Math.max(0,t-5),to:t+12,at:t,row:x};preview.play().then(()=>{showCount();x.check=false;x.showNote();remember();hint.textContent='Track '+(editors.indexOf(x)+1)+' is set to '+x.start.value+'. If it comes in on NOW, leave it. If not, press Mark time on its row when it does.';}).catch(e=>{if(e.name!=='AbortError')hint.textContent='Could not play the recording.';});}
  backup.onclick=()=>{
   const lines=snapshot().map((t,i)=>String(i+1).padStart(2,'0')+'. '+(t.start.trim()?t.start.trim()+' ':'')+t.artist.replace(/[\r\n\t]/g,' ')+'\t'+t.title.replace(/[\r\n\t]/g,' '));
   const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=(row.title.replace(/[^a-z0-9_-]+/gi,'-')||'tracklist')+'-tracklist.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -87,7 +97,7 @@ function trackEditor(row,fileToAnalyse,cueText){
  function addRow(track={artist:'',title:'',start:null}){
   const line=node('div',''),number=node('strong',''),artist=document.createElement('input'),title=document.createElement('input'),start=document.createElement('input'),listen=node('button','▶ Play'),mark=node('button','Mark time'),remove=node('button','Remove'),actions=node('div',''),note=node('p','');
   line.className='bp-edit-row';number.className='bp-edit-no';artist.required=title.required=true;artist.maxLength=200;title.maxLength=250;artist.placeholder='Artist';title.placeholder='Track / remix';start.placeholder='M:SS';artist.setAttribute('aria-label','Artist');title.setAttribute('aria-label','Track title');start.setAttribute('aria-label','Track start');artist.value=track.artist;title.value=track.title;start.value=typeof track.start==='string'?track.start:fmt(track.start);listen.type=mark.type=remove.type='button';actions.className='bp-edit-actions';note.className='bp-edit-note';
-  mark.onclick=()=>{if(!Number.isFinite(preview.duration)){hint.textContent='Nothing is playing yet. Press Play on a row first, then Mark time.';return;}start.value=fmt(preview.currentTime);entry.check=false;entry.showNote();remember();hint.textContent='Track '+(editors.indexOf(entry)+1)+' now starts at '+start.value+'. Not saved to the website yet.';};
+  mark.onclick=()=>{if(!Number.isFinite(preview.duration)){hint.textContent='Nothing is playing yet. Press Play on a row first, then Mark time.';return;}start.value=fmt(preview.currentTime);if(clip?.row===entry&&clip.at!==null){clip.at=null;endCount('New time set');}entry.check=false;entry.showNote();remember();hint.textContent='Track '+(editors.indexOf(entry)+1)+' now starts at '+start.value+'. Not saved to the website yet.';};
   const entry={line,number,artist,title,start,check:!!track.check,showNote(){const missing=!artist.value.trim()&&!!title.value.trim();note.textContent=[missing?'Add the artist name.':'',entry.check?'Check this start time: press Play, then adjust if needed.':''].filter(Boolean).join(' ');note.hidden=!note.textContent;line.classList.toggle('bp-needs-check',!note.hidden);}};listen.onclick=()=>playAround(entry);remove.onclick=()=>{editors.splice(editors.indexOf(entry),1);line.remove();renumber();remember();};actions.append(listen,mark,remove);line.append(number,artist,title,start,actions,note);entry.showNote();editors.push(entry);list.append(line);renumber();return entry;
  }
  function renumber(){editors.forEach((x,i)=>x.number.textContent=String(i+1).padStart(2,'0'));}
@@ -132,7 +142,7 @@ function trackEditor(row,fileToAnalyse,cueText){
  async function startCue(read){cueButton.disabled=cueInput.disabled=true;try{if(await importCue(await read()))cueInput.value='';}catch(e){cueStatus.textContent=e.message+' Existing rows unchanged.';}finally{cueInput.disabled=false;cueButton.disabled=!cueInput.files[0];}}
  cueButton.onclick=()=>{const selected=cueInput.files[0];if(selected)startCue(()=>readCue(selected));};
  if(cueText)setTimeout(()=>startCue(async()=>cueText),0);
- const timing=timingPlayer(preview,row,fileToAnalyse);timing.querySelector('.bp-timing-controls').append(stickySave);timing.append(hint,draftStatus);const tools=node('div','');tools.className='bp-draft-tools';tools.append(backup,discard);form.append(guide,timing,tools,cueImporter,importer,list,add,save,status);details.append(summary,form);return details;
+ const timing=timingPlayer(preview,row,fileToAnalyse);timing.querySelector('.bp-timing-controls').append(stickySave);timing.append(count,hint,draftStatus);const tools=node('div','');tools.className='bp-draft-tools';tools.append(backup,discard);form.append(guide,timing,tools,cueImporter,importer,list,add,save,status);details.append(summary,form);return details;
 }
 async function readCue(file){if(!/\.cue$/i.test(file.name)||file.size>262144)throw Error('Choose a rekordbox .cue file up to 256 KB.');return file.text();}
 const artworkSources={logo:'/brysi-logo.png','pier-1':'/brysi-pier-mixes-1-front.jpg',favourites:'/favourites.png'};
