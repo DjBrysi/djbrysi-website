@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "DJ Brysi",
+  "short_name": "DJ Brysi",
+  "description": "Trance, bounce and classics. Mixes, tracks and live sets from DJ Brysi.",
+  "lang": "en-GB",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090710",
+  "theme_color": "#090710",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {"src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Mixes", "url": "/#mixes"},
+    {"name": "Live", "url": "/#live"},
+    {"name": "Club Brysi", "url": "/members"}
+  ]
+}

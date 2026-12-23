@@ -2,6 +2,14 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased - installable app (issue #52, Claude)
+- The site can be installed to a phone or computer and opens full screen: manifest, icons (the original logo, unaltered, on a dark purple and orange background) and a "Get the app" card in Connect with steps for iPhone, Samsung Internet, other Android browsers and computers. The card and its menu link hide inside the installed app.
+- Lock screen, headphone and car controls for Brysi Player: current track, artist and cover, play/pause, seek, and skip between tracks, then on to the next recording.
+- sw.js stores only the offline page and its logo. Audio, artwork, member pages and API replies are never cached, and administration pages are left alone.
+- To remove the service worker later, publish an sw.js that unregisters itself. Deleting the file is not enough: missing addresses return the homepage, so installed copies would keep the old one.
+- Not included: offline mixes, notifications, app stores, and music that carries on between pages.
+- Not yet approved or deployed. Needs installing on a real Samsung phone and an iPhone, including playback with the screen locked.
+
 ## Unreleased — consistent Friends of Brysi cards (issue #68, ChatGPT)
 - Match all eight cards to the same 160px square media frame with uncropped original artwork; stack consistently on narrow screens. Replace six descriptions supplied by the owner and retain all existing links. Pending release approval.
 
@@ -23,9 +31,9 @@ Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 
 - Retain the member section fragment on successful sign-in and keep the public-site return link available when signed out. Logout still clears the fragment.
 - Add navigation and sign-in regression tests. No auth, database or publication changes. Merged with owner approval in PR #63 (73a7f42); production delivery not independently verified. Owner reports My Tracks link reaches #tracks but viewport lands earlier; follow-up above.
 
-## Unreleased - countdown when checking start times (issue #46, Claude)
+## 23 December - countdown when checking start times (issue #46, PR #62, Claude)
 - Play starts 5 seconds before a track's start time, which made correct times sound 5 seconds out. The panel now counts down to the start and shows NOW when it arrives.
-- Not yet approved or deployed.
+- Released with owner approval as 1230a6b.
 
 ## 23 December - clearer Mark time and closer start times (issue #46, PR #61, Claude)
 - Play and Mark time messages now show in the panel that stays on screen. They were below the last track, so Mark time looked broken, especially before any audio had played.
