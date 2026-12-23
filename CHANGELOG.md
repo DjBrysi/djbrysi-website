@@ -2,6 +2,9 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — consistent Friends of Brysi cards (issue #68, ChatGPT)
+- Match all eight cards to the same 160px square media frame with uncropped original artwork; stack consistently on narrow screens. Replace six descriptions supplied by the owner and retain all existing links. Pending release approval.
+
 ## 23 December — mentor logos (issue #68, PR #71, ChatGPT)
 - Replace initials on the Make Me A DJ and Kenny Hayes / Rebound Studio cards with both exact owner-supplied PNGs. Preserve aspect ratios and use a stacked layout on narrow screens. Owner approved production merge d242b53. Pre/post-merge CI passed; both original images loaded on the standard live homepage and preserve their ratios. Mobile visual check remains outstanding.
 
