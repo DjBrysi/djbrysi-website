@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres,storeWaveform} from '../../_shared/brysi-player.js';
+import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres,storeWaveform,SMALL_MAX_BYTES,storeSmallArtwork} from '../../_shared/brysi-player.js';
 import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
@@ -9,15 +9,16 @@ export async function onRequest({request,env}){
  if(['POST','PUT'].includes(request.method)&&request.headers.get('Origin')!==url.origin)return json({error:'Invalid origin'},403);
  try{await setup(env);await setupRecordingTypes(env);await setupBackCovers(env);
  if(['GET','HEAD'].includes(request.method)){
-  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();if(!row)return json({error:'Not found'},404);const side=url.searchParams.get('artwork');return side==='back'?await getArtwork(request,env,id,'back'):side==='1'?await getArtwork(request,env,id):await play(request,env,row);}
+  if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM brysi_mixes WHERE id=?').bind(id).first();if(!row)return json({error:'Not found'},404);const side=url.searchParams.get('artwork'),options={small:url.searchParams.get('size')==='small'};return side==='back'?await getArtwork(request,env,id,'back',options):side==='1'?await getArtwork(request,env,id,'front',options):await play(request,env,row);}
   if(request.method==='HEAD')return json({error:'Not found'},404);await setupTracklists(env);const {results}=await env.CLUB_DB.prepare("SELECT m.id,m.title,m.genre,m.artwork,m.bytes,m.approved,CASE WHEN b.id IS NULL THEN 0 ELSE 1 END AS has_back,COALESCE(k.kind,'mix') AS kind,t.tracks AS track_json FROM brysi_mixes m LEFT JOIN brysi_back_covers b ON b.id=m.id LEFT JOIN brysi_recording_types k ON k.id=m.id LEFT JOIN brysi_mix_tracklists t ON t.id=m.id ORDER BY m.created_at DESC,m.id").all();return json({rows:results.map(withTracks)});
  }
  const action=url.searchParams.get('action');
  if(request.method==='POST'&&action==='artwork'){
   const side=url.searchParams.get('side')||'front';if(!['front','back'].includes(side))return json({error:'Invalid cover side'},400);
   if(!validId(id)||!await env.CLUB_DB.prepare('SELECT id FROM brysi_mixes WHERE id=?').bind(id).first())return json({error:'Recording not found'},404);
-  const size=Number(request.headers.get('Content-Length'));if(!Number.isSafeInteger(size)||size<12||size>5000000)return json({error:'Artwork must be JPG, PNG or WebP up to 5 MB'},413);
+  const small=url.searchParams.get('size')==='small',size=Number(request.headers.get('Content-Length'));if(!Number.isSafeInteger(size)||size<12||size>(small?SMALL_MAX_BYTES:5000000))return json({error:small?'Display copy is too large':'Artwork must be JPG, PNG or WebP up to 5 MB'},413);
   const bytes=await request.arrayBuffer(),type=imageType(bytes);if(bytes.byteLength!==size||!type)return json({error:'Invalid image file'},415);
+  if(small)return await storeSmallArtwork(env,id,side,bytes,type)?json({saved:true}):json({error:'Upload the original artwork first'},409);
   await env.PIER_CD_AUDIO.put(artworkKey(id,side),bytes,{httpMetadata:{contentType:type}});
   if(side==='back')await env.CLUB_DB.prepare('INSERT OR IGNORE INTO brysi_back_covers(id) VALUES(?)').bind(id).run();
   else await env.CLUB_DB.prepare("UPDATE brysi_mixes SET artwork='custom' WHERE id=?").bind(id).run();return json({saved:true});

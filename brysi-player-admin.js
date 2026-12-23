@@ -111,18 +111,50 @@ function trackEditor(row,fileToAnalyse){
 }
 const artworkSources={logo:'/brysi-logo.png','pier-1':'/brysi-pier-mixes-1-front.jpg',favourites:'/favourites.png'};
 function validateImage(file){if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5000000||file.size<12))throw Error('Choose JPG, PNG or WebP artwork up to 5 MB.');}
-function uploadArt(id,file,side='front'){validateImage(file);return call(api+'?'+new URLSearchParams({action:'artwork',id,side}),{method:'POST',headers:{'Content-Type':file.type},body:file});}
+// Public pages show a small display copy. The original is uploaded untouched and still opens when a cover is enlarged.
+async function smallCopy(file){
+ const bitmap=await createImageBitmap(file),scale=Math.min(1,640/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+ const g=canvas.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+ const encode=(type,quality)=>new Promise(done=>canvas.toBlob(done,type,quality));
+ let blob=await encode('image/webp',.85);
+ // Browsers without WebP encoding return PNG here, so use JPEG on the player's own background colour.
+ if(blob?.type!=='image/webp'){g.globalCompositeOperation='destination-over';g.fillStyle='#100919';g.fillRect(0,0,canvas.width,canvas.height);blob=await encode('image/jpeg',.85);}
+ if(!blob||blob.size>600000)throw Error('Could not create the display copy');return blob;
+}
+async function uploadSmall(id,file,side){const copy=await smallCopy(file);return call(api+'?'+new URLSearchParams({action:'artwork',id,side,size:'small'}),{method:'POST',headers:{'Content-Type':copy.type},body:copy});}
+async function uploadArt(id,file,side='front'){
+ validateImage(file);const saved=await call(api+'?'+new URLSearchParams({action:'artwork',id,side}),{method:'POST',headers:{'Content-Type':file.type},body:file});
+ // Without a display copy the site shows the original, so a failure here must not fail the upload.
+ try{await uploadSmall(id,file,side);}catch{}return saved;
+}
+$('make-small').onclick=async()=>{
+ const button=$('make-small'),status=$('small-status');button.disabled=true;let made=0,ready=0,failed=0;
+ try{
+  const jobs=(await call(api)).rows.flatMap(row=>[...(row.artwork==='custom'?[[row,'front','1']]:[]),...(row.has_back?[[row,'back','back']]:[])]);
+  for(const [i,[row,side,name]] of jobs.entries()){
+   status.textContent='Checking cover '+(i+1)+' of '+jobs.length+'…';const url=api+'?'+new URLSearchParams({id:row.id,artwork:name});
+   try{
+    const check=await fetch(url+'&size=small',{method:'HEAD',cache:'no-store'});if(!check.ok)throw Error('Cover unavailable');
+    if(check.headers.get('X-Artwork-Size')==='small'){ready++;continue;}
+    const original=await fetch(url,{cache:'no-store'});if(!original.ok)throw Error('Cover unavailable');
+    await uploadSmall(row.id,await original.blob(),side);made++;
+   }catch{failed++;}
+  }
+  status.textContent='Finished: '+made+' created, '+ready+' already done'+(failed?', '+failed+' failed. Press the button again to retry.':'.');
+ }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+};
 function artEditor(row){
  const details=document.createElement('details'),summary=node('summary','Edit recording details'),form=document.createElement('form'),recordingTitle=document.createElement('input'),genre=document.createElement('select'),kind=document.createElement('select'),choice=document.createElement('select'),file=document.createElement('input'),img=document.createElement('img'),save=node('button','Save details'),status=node('p','');
- details.className='bp-track-editor';img.alt='Current front cover';img.style.cssText='width:160px;height:160px;object-fit:contain;display:block';img.src=row.artwork==='custom'?api+'?id='+encodeURIComponent(row.id)+'&artwork=1':artworkSources[row.artwork]||artworkSources.logo;
+ details.className='bp-track-editor';img.alt='Current front cover';img.style.cssText='width:160px;height:160px;object-fit:contain;display:block';img.src=row.artwork==='custom'?api+'?id='+encodeURIComponent(row.id)+'&artwork=1&size=small':artworkSources[row.artwork]||artworkSources.logo;
  recordingTitle.value=row.title;recordingTitle.required=true;recordingTitle.maxLength=140;for(const value of ['Trance','Bounce','Classics','Other'])genre.add(new Option(value,value));genre.value=row.genre;
  for(const [value,label] of [['mix','DJ mix'],['track','Individual track']])kind.add(new Option(label,value));kind.value=row.kind||'mix';
  for(const [value,label] of [['','Keep current artwork'],['logo','Brysi logo'],['pier-1','Pier Mixes #1'],['favourites','Put Me In A Trance — Favourites']])choice.add(new Option(label,value));
  file.type='file';file.accept='image/jpeg,image/png,image/webp';let objectUrl;
  file.onchange=()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);try{validateImage(file.files[0]);if(file.files[0]){objectUrl=URL.createObjectURL(file.files[0]);img.src=objectUrl;}}catch(e){status.textContent=e.message;file.value='';}};
  choice.onchange=()=>{if(choice.value){file.value='';img.src=artworkSources[choice.value];}};
- const backFile=document.createElement('input'),backImg=document.createElement('img');backFile.type='file';backFile.accept='image/jpeg,image/png,image/webp';backImg.alt='Back cover preview';backImg.style.cssText='width:160px;height:160px;object-fit:contain;display:block';backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back';let backUrl;
- backFile.onchange=()=>{if(backUrl)URL.revokeObjectURL(backUrl);try{validateImage(backFile.files[0]);if(backFile.files[0]){backUrl=URL.createObjectURL(backFile.files[0]);backImg.src=backUrl;backImg.hidden=false;}else{backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back';}}catch(e){status.textContent=e.message;backFile.value='';backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back';}};
+ const backFile=document.createElement('input'),backImg=document.createElement('img');backFile.type='file';backFile.accept='image/jpeg,image/png,image/webp';backImg.alt='Back cover preview';backImg.style.cssText='width:160px;height:160px;object-fit:contain;display:block';backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back&size=small';let backUrl;
+ backFile.onchange=()=>{if(backUrl)URL.revokeObjectURL(backUrl);try{validateImage(backFile.files[0]);if(backFile.files[0]){backUrl=URL.createObjectURL(backFile.files[0]);backImg.src=backUrl;backImg.hidden=false;}else{backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back&size=small';}}catch(e){status.textContent=e.message;backFile.value='';backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back&size=small';}};
  const label=(text,input)=>{const l=node('label',text);l.append(input);return l;};save.type='submit';status.setAttribute('role','status');
  form.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{const image=file.files[0],back=backFile.files[0];validateImage(image);validateImage(back);const title=recordingTitle.value.trim();if(!title)throw Error('Enter a recording title.');await put({id:row.id,action:'details',title,genre:genre.value,kind:kind.value,artwork:image?null:choice.value||null});if(image)await uploadArt(row.id,image);if(back)await uploadArt(row.id,back,'back');if(backUrl)URL.revokeObjectURL(backUrl);if(objectUrl)URL.revokeObjectURL(objectUrl);await load();$('status').textContent='Recording details saved: '+recordingTitle.value.trim();}catch(e){status.textContent=e.message;save.disabled=false;}};
  form.append(label('Recording title',recordingTitle),label('Genre',genre),label('Recording type',kind),img,label('Choose existing front cover',choice),label('Upload new front cover (up to 5 MB)',file),label('Upload or replace back cover (up to 5 MB)',backFile),backImg,save,status);details.append(summary,form);return details;

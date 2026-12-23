@@ -15,6 +15,9 @@ export function validParts(parts,size){return Array.isArray(parts)&&size>0&&size
 export const setupRecordingTypes=env=>env.CLUB_DB.prepare("CREATE TABLE IF NOT EXISTS brysi_recording_types (id TEXT PRIMARY KEY,kind TEXT NOT NULL DEFAULT 'mix')").run();
 export const setupBackCovers=env=>env.CLUB_DB.prepare('CREATE TABLE IF NOT EXISTS brysi_back_covers (id TEXT PRIMARY KEY)').run();
 export const artworkKey=(id,side='front')=>'brysi-artwork/'+id+(side==='back'?'/back':'');
+// Small display copies live beside the originals, which are never altered or deleted.
+export const SMALL_MAX_BYTES=600000;
+export const smallArtworkKey=(id,side='front')=>'brysi-artwork-small/'+id+(side==='back'?'/back':'');
 export function imageType(bytes){
  const b=new Uint8Array(bytes),match=(offset,values)=>values.every((v,i)=>b[offset+i]===v);
  if(b.length<12)return null;
@@ -23,12 +26,27 @@ export function imageType(bytes){
  if(match(0,[82,73,70,70])&&match(8,[87,69,66,80]))return 'image/webp';
  return null;
 }
-export async function getArtwork(request,env,id,side='front'){
- const obj=await env.PIER_CD_AUDIO.get(artworkKey(id,side));if(!obj)return json({error:'Artwork not found'},404);
- const type=obj.httpMetadata?.contentType;if(!['image/jpeg','image/png','image/webp'].includes(type))return json({error:'Artwork not found'},404);
- return new Response(request.method==='HEAD'?null:obj.body,{headers:{'Content-Type':type,'Content-Length':String(obj.size),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});
+// A small copy is only used while it matches the current original, so replaced artwork never shows an old cover.
+async function smallArtwork(env,id,side){
+ const [small,original]=await Promise.all([env.PIER_CD_AUDIO.get(smallArtworkKey(id,side)),env.PIER_CD_AUDIO.head(artworkKey(id,side))]);
+ return small&&original&&small.customMetadata?.source===original.etag?small:null;
 }
-
+export async function storeSmallArtwork(env,id,side,bytes,type){
+ const original=await env.PIER_CD_AUDIO.head(artworkKey(id,side));if(!original)return false;
+ await env.PIER_CD_AUDIO.put(smallArtworkKey(id,side),bytes,{httpMetadata:{contentType:type},customMetadata:{source:original.etag}});return true;
+}
+// cache is for approved, public artwork only: the visitor's own browser may reuse it for up to an hour.
+export async function getArtwork(request,env,id,side='front',{small=false,cache=false}={}){
+ const copy=small?await smallArtwork(env,id,side):null,obj=copy||await env.PIER_CD_AUDIO.get(artworkKey(id,side));if(!obj)return json({error:'Artwork not found'},404);
+ const type=obj.httpMetadata?.contentType;if(!['image/jpeg','image/png','image/webp'].includes(type))return json({error:'Artwork not found'},404);
+ const headers={'Content-Type':type,'Content-Length':String(obj.size),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'X-Artwork-Size':copy?'small':'original'};
+ if(cache&&obj.httpEtag){
+  headers['Cache-Control']=small&&!copy?'private, no-cache':'private, max-age=3600';headers.ETag=obj.httpEtag;
+  const plain=tag=>tag.trim().replace(/^W\//,''),known=(request.headers.get('If-None-Match')||'').split(',').map(plain);
+  if(known.includes(plain(obj.httpEtag))){delete headers['Content-Length'];return new Response(null,{status:304,headers});}
+ }
+ return new Response(request.method==='HEAD'?null:obj.body,{headers});
+}
 const waveKey=id=>'brysi-waveforms/'+id+'.json';
 // Small, non-audio visualisation only. The public route checks recording approval first.
 export function validWaveform(w){
