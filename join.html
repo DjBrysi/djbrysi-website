@@ -37,6 +37,7 @@ button,a{background:#8236bd;cursor:pointer;border:0;font-weight:700;text-decorat
 <label>Email address<input id="email" required maxlength="254" type="email" autocomplete="email"></label>
 <p>We’ll email you a six-digit code to verify your address.</p>
 <button>Send verification code</button>
+<button type="button" class="secondary" id="existing-code">Already have a code?</button>
 </form>
 <form id="verify" hidden>
 <label>Verification code<input id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000"></label><button type="button" id="paste-pin">Paste code</button><small id="paste-note" role="status"></small>
@@ -60,11 +61,21 @@ button,a{background:#8236bd;cursor:pointer;border:0;font-weight:700;text-decorat
  if(!/^[a-f0-9]{64}$/.test(token||''))return;
  details.hidden=false;
  info.textContent='';
+ function readFields(){return {name:el('name').value.trim(),email:el('email').value.trim()};}
+ function showVerification(sent){
+   details.hidden=true;
+   verify.hidden=false;
+   el('code').value='';
+   el('title').textContent=sent?'Check your email':'Enter your verification code';
+   el('intro').textContent='Enter the code sent to '+fields.email+'. It expires in 10 minutes.';
+   info.textContent=sent?'Check your junk folder too. You can resend after one minute.':'Use the latest code and the same name and email you originally entered.';
+   el('code').focus();
+ }
  async function submit(action){
    if(busy)return;
    busy=true;
    const sending=action==='send';
-   if(!details.hidden)fields={name:el('name').value.trim(),email:el('email').value.trim()};
+   if(!details.hidden)fields=readFields();
    for(const control of document.querySelectorAll('button,input'))control.disabled=true;
    info.textContent=sending?'Sending your code…':'Checking your code…';
    try{
@@ -73,18 +84,14 @@ button,a{background:#8236bd;cursor:pointer;border:0;font-weight:700;text-decorat
      const data=await r.json().catch(()=>null);
      if(!r.ok||!data)throw Error(data?.error||'Registration unavailable. Try again later.');
      if(sending&&data.sent){
-       details.hidden=true;
-       verify.hidden=false;
-       el('code').value='';
-       el('title').textContent='Check your email';
-       el('intro').textContent='Enter the code sent to '+fields.email+'. It expires in 10 minutes.';
-       info.textContent='Check your junk folder too. You can resend after one minute.';
+       showVerification(true);
      }else if(!sending&&typeof data.pending==='boolean'){
        verify.hidden=true;
        el('title').textContent=data.pending?'Membership awaiting approval':'Welcome to Club Brysi';
-       el('intro').textContent=data.pending?'Your email is verified. Brysi will review your registration.':'Your membership is active. Sign in with your verified email to access the members area.';
+       el('intro').textContent=data.pending?'Your email is verified. Brysi will review your registration. Once approved, return to Club Brysi and sign in with this email.':'Your membership is active. Sign in with your verified email to access the members area.';
        info.textContent='';
-       el('members').hidden=data.pending;
+       el('members').hidden=false;
+       el('members').textContent=data.pending?'Return to Club Brysi after approval':'Open members area';
        try{sessionStorage.removeItem('brysiInvite');}catch{}
      }else throw Error('Please try again later.');
    }catch(e){info.textContent=e.message;}
@@ -95,6 +102,11 @@ button,a{background:#8236bd;cursor:pointer;border:0;font-weight:700;text-decorat
    }
  }
  details.onsubmit=e=>{e.preventDefault();submit('send');};
+ el('existing-code').onclick=()=>{
+   if(busy||!details.reportValidity())return;
+   fields=readFields();
+   showVerification(false);
+ };
  verify.onsubmit=e=>{e.preventDefault();submit('verify');};
  el('resend').onclick=()=>submit('send');
  el('edit').onclick=()=>{
