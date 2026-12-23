@@ -2,12 +2,19 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - faster cover artwork (issue #56, Claude)
+## Unreleased - lighter header and Unrestricted Bounce images (issue #56, Claude)
+- Use WebP versions of the graffiti background and the Unrestricted Bounce banner at the same dimensions: about 5.4 MB down to 0.7 MB in total. Same pictures, no redesign.
+- Keep both original PNG files. The branded sign-in email still uses brysi-graffiti-v4.png because many email apps cannot show WebP.
+- Pages other than the homepage pick up the lighter background once a visitor's cached stylesheet expires (up to four hours).
+- Not yet approved or deployed.
+
+## 23 December - faster cover artwork (issue #56, PR #57, Claude)
 - Serve 640 px display copies of custom covers on cards, the player and Track Finder. Enlarging a cover still opens the original. Originals are never altered or deleted.
 - Copies are stored under brysi-artwork-small/ in R2 and tied to the original's ETag, so a replaced cover never shows an old copy. Without a matching copy the original is served.
 - New uploads create the copy automatically. After release the owner must press Create fast-loading covers once in the upload centre for existing covers.
 - Published artwork may be reused by the visitor's own browser for up to an hour, so a replaced or unpublished cover can linger there that long. Admin responses stay no-store, and the approval check still runs on every request that reaches the server.
-- Tests: tests/artwork-size.test.mjs added. Not yet approved or deployed.
+- Tests: tests/artwork-size.test.mjs added.
+- Released with owner approval as 0ee7385. The owner created the copies. All 27 published covers were then measured live at 1.7 MB in total, down from about 56 MB. Owner confirmed Samsung Internet works.
 
 ## 23 December - test repairs (PR #55, Claude)
 - Repair five outdated tests in brysi-player and brysi-track-finder; no website code changed. Add a test that publishing needs both confirmation and rights evidence.
