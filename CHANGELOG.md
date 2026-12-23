@@ -2,13 +2,17 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - installable app (issue #52, Claude)
+## Unreleased - "Get the app" at the top (issue #52, Claude)
+- A "Get the app" button now sits at the top left of the homepage header and replaces the menu link. One tap installs where the browser allows it; otherwise it leads to the steps in the card. It hides inside the installed app.
+- Not yet approved or deployed.
+
+## 23 December - installable app (issue #52, PR #74, Claude)
 - The site can be installed to a phone or computer and opens full screen: manifest, icons (the original logo, unaltered, on a dark purple and orange background) and a "Get the app" card in Connect with steps for iPhone, Samsung Internet, other Android browsers and computers. The card and its menu link hide inside the installed app.
 - Lock screen, headphone and car controls for Brysi Player: current track, artist and cover, play/pause, seek, and skip between tracks, then on to the next recording.
 - sw.js stores only the offline page and its logo. Audio, artwork, member pages and API replies are never cached, and administration pages are left alone.
 - To remove the service worker later, publish an sw.js that unregisters itself. Deleting the file is not enough: missing addresses return the homepage, so installed copies would keep the old one.
 - Not included: offline mixes, notifications, app stores, and music that carries on between pages.
-- Not yet approved or deployed. Needs installing on a real Samsung phone and an iPhone, including playback with the screen locked.
+- Released with owner approval as 01be0af. Install, offline page and playback checked live in Edge; the owner confirmed the app and lock screen work on their phone. iPhone still to be tested.
 
 ## Unreleased — consistent Friends of Brysi cards (issue #68, ChatGPT)
 - Match all eight cards to the same 160px square media frame with uncropped original artwork; stack consistently on narrow screens. Replace six descriptions supplied by the owner and retain all existing links. Pending release approval.
