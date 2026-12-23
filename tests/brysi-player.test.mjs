@@ -2,7 +2,7 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import {r
 const read=async p=>readFile(new URL('../'+p,import.meta.url),'utf8');
 const strip=s=>s.replace(/^import .*;\n/gm,'').replace(/^export \{.*\};\n/gm,'').replace(/export (const|async function|function)/g,'$1');
 const awaitSource=await read('functions/_shared/brysi-player.js');
-const internals=new Function('stream','SINGLE_MAX_BYTES','json','validId',strip(await read('functions/_shared/brysi-player.js'))+';return {metadata,key,setup,play,setupUploads,expectedPart,validParts,MAX_BYTES,CHUNK_BYTES,SINGLE_MAX_BYTES}')(()=>{},90000000,()=>{},()=>true);
+const internals=new Function('stream','SINGLE_MAX_BYTES','json','validId',strip(await read('functions/_shared/brysi-player.js'))+';return {metadata,key,setup,play,setupUploads,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,getWaveform,storeWaveform,artworks,genres,expectedPart,validParts,MAX_BYTES,CHUNK_BYTES,SINGLE_MAX_BYTES}')(()=>{},90000000,()=>{},()=>true);
 const json=(data,status=200)=>Response.json(data,{status});
 const trackHelpers=new Function(strip(await read('functions/_shared/brysi-tracklists.js'))+';return {setupTracklists,validateTracks,tracksFor,withTracks}')();
 const shared={...internals,...trackHelpers,json,validId:id=>/^[a-f0-9-]{36}$/.test(id)};
@@ -23,3 +23,12 @@ test('Pier sleeve seed is specific to the uploaded recording and has no invented
 test('tracklist timestamp validation rejects duplicate, reversed and nonnumeric starts',()=>{const t=(start)=>({artist:'DJ',title:'Track',start});assert.ok(trackHelpers.validateTracks([t(0),t(null),t(60)]));for(const tracks of [[t(0),t(0)],[t(60),t(0)],[t('60')],[t(-1)],[t(Infinity)]])assert.equal(trackHelpers.validateTracks(tracks),null);});
 test('public list retains permission requirement and only exposes safe track metadata',async()=>{const env={CLUB_DB:{prepare(sql){if(sql.startsWith('CREATE'))return{run:async()=>{}};assert.match(sql,/m.approved=1 AND m.evidence<>''/);return{all:async()=>({results:[{id:'65fbe2db-65d4-46a8-9d12-3f7b79afcde8',title:'Pier Mixes #1',track_json:null}]})}}},PIER_CD_AUDIO:{}};const r=await handler(pub,{deployment:()=> 'production'})({request:new Request('https://www.djbrysi.co.uk/api/brysi-player'),env});assert.equal(r.status,200);const {rows}=await r.json();assert.equal(rows[0].tracks.length,15);assert.equal('track_json' in rows[0],false);});
 test('admin tracklist write requires valid starts and uses per-recording storage',async()=>{let saved;const env={CLUB_DB:{prepare(sql){if(sql.startsWith('CREATE'))return{run:async()=>{}};if(sql.startsWith('INSERT INTO brysi_mix_tracklists'))return{bind:(...args)=>({run:async()=>{saved=args}})};return{bind:()=>({first:async()=>({id:'12345678-1234-1234-1234-123456789012',bytes:10})})}}},PIER_CD_AUDIO:{}};const body={id:'12345678-1234-1234-1234-123456789012',action:'tracklist',tracks:[{artist:'A',title:'B',start:0}]};const req=()=>new Request(request.url,{method:'PUT',headers:{Origin:'https://www.djbrysi.co.uk'},body:JSON.stringify(body)});assert.equal((await handler(adm,{authorized:async()=>true})({request:req(),env})).status,200);assert.equal(saved[0],body.id);assert.deepEqual(JSON.parse(saved[1]),body.tracks);body.tracks[0].start=-1;assert.equal((await handler(adm,{authorized:async()=>true})({request:req(),env})).status,400);});
+
+test('publish needs both confirmation and evidence before anything is approved',async()=>{
+ const id='12345678-1234-1234-1234-123456789012';let approvals=0;
+ const env={CLUB_DB:{prepare(sql){if(sql.startsWith('CREATE'))return{run:async()=>{}};if(sql.startsWith('UPDATE brysi_mixes SET approved=1'))return{bind:()=>({run:async()=>{approvals++}})};return{bind:()=>({first:async()=>({id,bytes:10})})}}},PIER_CD_AUDIO:{head:async()=>({size:10})}};
+ const publish=async fields=>(await handler(adm,{authorized:async()=>true})({request:new Request(request.url,{method:'PUT',headers:{Origin:'https://www.djbrysi.co.uk'},body:JSON.stringify({id,action:'publish',...fields})}),env})).status;
+ for(const fields of [{evidence:'Own recording'},{confirm:'true',evidence:'Own recording'},{confirm:true},{confirm:true,evidence:'   '}])assert.equal(await publish(fields),400);
+ assert.equal(approvals,0);
+ assert.equal(await publish({confirm:true,evidence:'Own recording'}),200);assert.equal(approvals,1);
+});
