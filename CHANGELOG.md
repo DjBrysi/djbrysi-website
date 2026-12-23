@@ -2,7 +2,14 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - test repairs (Claude)
+## Unreleased - faster cover artwork (issue #56, Claude)
+- Serve 640 px display copies of custom covers on cards, the player and Track Finder. Enlarging a cover still opens the original. Originals are never altered or deleted.
+- Copies are stored under brysi-artwork-small/ in R2 and tied to the original's ETag, so a replaced cover never shows an old copy. Without a matching copy the original is served.
+- New uploads create the copy automatically. After release the owner must press Create fast-loading covers once in the upload centre for existing covers.
+- Published artwork may be reused by the visitor's own browser for up to an hour, so a replaced or unpublished cover can linger there that long. Admin responses stay no-store, and the approval check still runs on every request that reaches the server.
+- Tests: tests/artwork-size.test.mjs added. Not yet approved or deployed.
+
+## 23 December - test repairs (PR #55, Claude)
 - Repair five outdated tests in brysi-player and brysi-track-finder; no website code changed. Add a test that publishing needs both confirmation and rights evidence.
 - Run the tests and browser script syntax checks on every pull request and on main (.github/workflows/tests.yml). To run locally: node --test tests/*.test.mjs (Node 22.13 or later).
 
