@@ -32,3 +32,13 @@ test('publish needs both confirmation and evidence before anything is approved',
  assert.equal(approvals,0);
  assert.equal(await publish({confirm:true,evidence:'Own recording'}),200);assert.equal(approvals,1);
 });
+
+test('Trance Classics CD Pack has its own library section',async()=>{
+ const source=await read('brysi-player.js'),order=source.match(/^const seriesOrder=.*$/m)[0],body=source.match(/^function seriesFor\(row\)\{[\s\S]*?^\}/m)[0];
+ const {seriesOrder,seriesFor}=new Function(order+body+';return {seriesOrder,seriesFor}')();
+ const series=title=>seriesFor({title,genre:'Trance'});
+ for(const title of ['Trance Classics CD Pack CD1','Trance Classics CD Pack CD10','Trance Classics CD3'])assert.equal(series(title),'Trance Classics CD Pack');
+ for(const title of ['Trance Classics Vol 1','Trance Classics Vol 5','Trance Classics Live Stream'])assert.equal(series(title),'Trance Classics');
+ assert.equal(series('Put Me In A Trance Vol 5'),'Put Me In A Trance');
+ assert.equal(seriesOrder.indexOf('Trance Classics CD Pack'),seriesOrder.indexOf('Trance Classics')+1);
+});

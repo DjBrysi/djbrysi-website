@@ -2,9 +2,14 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - "Get the app" at the top (issue #52, Claude)
-- A "Get the app" button now sits at the top left of the homepage header and replaces the menu link. One tap installs where the browser allows it; otherwise it leads to the steps in the card. It hides inside the installed app.
+## Unreleased - Trance Classics CD Pack section (issue #46, Claude)
+- The mix library has a separate "Trance Classics CD Pack" section and filter button, straight after Trance Classics. Any mix titled "Trance Classics CD..." goes there; Trance Classics Vol 1 to 5 stay where they are.
+- The owner uploaded CD1 to CD10. All ten are published and their file sizes match the originals. Tracklists and back covers are still to be added.
 - Not yet approved or deployed.
+
+## 23 December - "Get the app" at the top (issue #52, PR #75, Claude)
+- A "Get the app" button now sits at the top left of the homepage header and replaces the menu link. One tap installs where the browser allows it; otherwise it leads to the steps in the card. It hides inside the installed app.
+- Released with owner approval as 218cfa1. The owner's screenshots show the button in Samsung Internet and hidden in the installed app.
 
 ## 23 December - installable app (issue #52, PR #74, Claude)
 - The site can be installed to a phone or computer and opens full screen: manifest, icons (the original logo, unaltered, on a dark purple and orange background) and a "Get the app" card in Connect with steps for iPhone, Samsung Internet, other Android browsers and computers. The card and its menu link hide inside the installed app.
