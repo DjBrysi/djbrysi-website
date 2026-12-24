@@ -40,3 +40,10 @@ test('public artwork is cached only by the browser and revalidates; admin artwor
 test('small copies need an original, a real image and a modest size',async()=>{
  const s=setup();assert.equal((await s.upload(jpeg(200,1),'&size=small')).status,409);await s.upload(jpeg(5000,1));assert.equal((await s.upload(jpeg(600001,1),'&size=small')).status,413);assert.equal((await s.upload(new Uint8Array(200),'&size=small')).status,415);assert.equal(s.store.size,1);
 });
+test('a brief storage error is retried once, and tables are not recreated for every cover',async()=>{
+ const s=setup();await s.upload(jpeg(200,2),'&side=back');let creates=0,failures=1;
+ const env={PIER_CD_AUDIO:{get:async k=>s.store.get(k)||null},CLUB_DB:{prepare:sql=>({run:async()=>{creates++;},bind:()=>({first:async()=>{if(failures-->0)throw Error('busy');return {id,bytes:10,artwork:'custom'};}})})}};
+ const get=()=>pub({env,request:new Request(origin+'/api/brysi-player?id='+id+'&artwork=back')});
+ assert.equal((await get()).status,200);assert.equal((await get()).status,200);assert.equal(creates,3);
+ failures=2;assert.equal((await get()).status,503);
+});
