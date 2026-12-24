@@ -2,12 +2,18 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - covers that stay blank (issue #46, Claude)
+## Unreleased - limited key for covers and tracklists (issue #46, Claude)
+- A new endpoint, /api/brysi-covers, lets an assistant holding a separate key replace covers and tracklists on recordings that already exist. It cannot upload, publish, rename or delete recordings, and does not read member data. It can list recording titles, including unpublished ones.
+- Off until the owner saves BRYSI_COVERS_KEY as a Cloudflare secret (32 characters or more) and the site is redeployed. Deleting the secret and redeploying turns it off. The owner sign-in and upload centre are unchanged.
+- Replaced covers and tracklists are kept in private storage. A cover can be put back with the same key.
+- Not yet approved or deployed.
+
+## 24 December - covers that stay blank (issue #46, PR #79, Claude)
 - The owner reported covers sometimes not loading in the mix library, shown as empty boxes. Not reproduced: the stored images and the live server responses are sound.
 - A cover that fails or stalls is now asked for again, up to three times. Before, one failure showed the logo and a stalled cover stayed blank until a refresh.
 - Enlarging a cover shows the small copy at once and swaps in the full-size one when it arrives.
 - Cover and audio requests no longer run three table-creation statements each time, and a storage error is retried once.
-- Not yet approved or deployed.
+- Released with owner approval as cd7071b. All 45 library covers loaded in three phone-sized visits to the live site.
 
 ## 24 December - tidier tracklist download (issue #46, PR #78, Claude)
 - "Export TXT backup" is now "Download tracklist (TXT)". It lists the rows as they stand in the editor, one per line, as [H:MM:SS] Artist - Title, and can be imported again.
