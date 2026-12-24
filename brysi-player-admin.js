@@ -64,7 +64,7 @@ function trackEditor(row,fileToAnalyse,cueText){
  const details=document.createElement('details'),summary=node('summary','Edit tracklist & timestamps'),form=document.createElement('form'),guide=node('p','Play the recording, pause at each transition, and use Mark time to capture the actual start. Or type M:SS / H:MM:SS. Blank times are allowed; automatic Now Playing activates only once all starts are confirmed.'),preview=document.createElement('audio'),list=node('div',''),add=node('button','+ Add track'),save=node('button','Save tracklist'),status=node('p','');
  details.className='bp-track-editor';form.className='bp-track-form';preview.controls=true;preview.preload='none';preview.setAttribute('aria-label','Tracklist timing preview');details.ontoggle=()=>{if(details.open){if(!preview.src)preview.src=api+'?id='+encodeURIComponent(row.id);$('stored-preview').pause();for(const other of document.querySelectorAll('.bp-track-editor audio'))if(other!==preview)other.pause();if(row.id==='65fbe2db-65d4-46a8-9d12-3f7b79afcde8')timing.ensureWaveform();}else preview.pause();};
  add.type='button';save.type='submit';status.setAttribute('role','status');
- const editors=[],stickySave=node('button','Save tracklist'),draftStatus=node('p',''),backup=node('button','Export TXT backup'),discard=node('button','Discard local draft');
+ const editors=[],stickySave=node('button','Save tracklist'),draftStatus=node('p',''),backup=node('button','Download tracklist (TXT)'),discard=node('button','Discard local draft');
  let baseline=rawTracks(row.tracks||[]),restored=readDraft(row.id),saving=false;
  const snapshot=()=>editors.map(x=>({artist:x.artist.value,title:x.title.value,start:x.start.value}));
  draftStatus.className='bp-draft-status';draftStatus.setAttribute('role','status');stickySave.type='submit';stickySave.className='bp-sticky-save';backup.type=discard.type='button';discard.hidden=true;
@@ -72,7 +72,7 @@ function trackEditor(row,fileToAnalyse,cueText){
   const rows=snapshot();
   if(equalRaw(rows,baseline)){const cleared=clearDraft(row.id);draftStatus.textContent=cleared?'No unsaved changes.':'No unsaved changes; browser draft storage could not be cleared.';discard.hidden=true;return;}
   const stored=storeDraft(row.id,{rows,baseline,checks:editors.map(x=>x.check),updated:Date.now()});discard.hidden=false;
-  draftStatus.textContent=stored?'Draft autosaved on this device · not yet saved to website.':'Draft kept in this tab only — browser storage unavailable. Export a backup before leaving.';
+  draftStatus.textContent=stored?'Draft autosaved on this device · not yet saved to website.':'Draft kept in this tab only — browser storage unavailable. Download the tracklist before leaving.';
  }
  form.addEventListener('input',e=>{if(!e.target.matches('.bp-edit-row input'))return;const x=editors.find(x=>x.line.contains(e.target));if(x){if(e.target===x.start)x.check=false;x.showNote();}remember();});
  // Play a few seconds either side of a start time, then stop. Moving elsewhere in the mix cancels the stop.
@@ -90,8 +90,10 @@ function trackEditor(row,fileToAnalyse,cueText){
  let clip=null;preview.addEventListener('timeupdate',()=>{if(clip&&!preview.seeking&&preview.currentTime>=clip.to)preview.pause();});preview.addEventListener('pause',()=>{if(clip&&clip.at!==null)endCount('Stopped');clip=null;});preview.addEventListener('seeking',()=>{if(clip&&(preview.currentTime<clip.from-1||preview.currentTime>clip.to)){if(clip.at!==null)endCount('Press Play to count in');clip=null;}});
  function playAround(x){let t;try{t=parseStart(x.start.value);}catch(e){hint.textContent=e.message;return;}if(t===null){hint.textContent='This track has no start time yet. Play the mix and press Mark time where it starts.';return;}clip=null;preview.currentTime=Math.max(0,t-5);clip={from:Math.max(0,t-5),to:t+12,at:t,row:x};preview.play().then(()=>{showCount();x.check=false;x.showNote();remember();hint.textContent='Track '+(editors.indexOf(x)+1)+' is set to '+x.start.value+'. If it comes in on NOW, leave it. If not, press Mark time on its row when it does.';}).catch(e=>{if(e.name!=='AbortError')hint.textContent='Could not play the recording.';});}
  backup.onclick=()=>{
-  const lines=snapshot().map((t,i)=>String(i+1).padStart(2,'0')+'. '+(t.start.trim()?t.start.trim()+' ':'')+t.artist.replace(/[\r\n\t]/g,' ')+'\t'+t.title.replace(/[\r\n\t]/g,' '));
-  const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=(row.title.replace(/[^a-z0-9_-]+/gi,'-')||'tracklist')+'-tracklist.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  // Same layout as the TXT import reads, so an exported file can be imported again.
+  const clean=v=>v.replace(/\s+/g,' ').trim(),stamp=v=>{try{const t=parseStart(v);return t===null?'':'['+[Math.floor(t/3600),String(Math.floor(t/60)%60).padStart(2,'0'),String(t%60).padStart(2,'0')].join(':')+'] ';}catch{return '['+clean(v)+'] ';}};
+  const lines=['# '+clean(row.title),'',...snapshot().map(t=>{const artist=clean(t.artist);return stamp(t.start)+artist+(/\s[-–—|]\s/.test(artist)?'\t':' - ')+clean(t.title);})];
+  const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=(row.title.replace(/[\\/:*?"<>|\x00-\x1f]+/g,' ').trim()||'Tracklist')+' tracklist.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  discard.onclick=()=>{if(saving||!confirm('Discard the local draft and restore the currently saved website tracklist?'))return;list.replaceChildren();editors.length=0;baseline.forEach(t=>addRow(t));remember();status.textContent='Restored the saved tracklist.';};
  function addRow(track={artist:'',title:'',start:null}){
