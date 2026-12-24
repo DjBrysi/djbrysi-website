@@ -2,10 +2,14 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - move tracks up and down (issue #46, Claude)
+## Unreleased - tidier tracklist download (issue #46, Claude)
+- "Export TXT backup" is now "Download tracklist (TXT)". It lists the rows as they stand in the editor, one per line, as [H:MM:SS] Artist - Title, and can be imported again.
+- Not yet approved or deployed.
+
+## 24 December - move tracks up and down (issue #46, PR #77, Claude)
 - Each row in the tracklist editor has up and down buttons. Swapping two tracks keeps the start times in order: the earlier time stays on the upper row. Moves go into the local draft and are only published by Save tracklist.
 - Remove asks "Are you sure" and names the track first.
-- Not yet approved or deployed.
+- Released with owner approval as c406b4b. New script confirmed on the live site; the signed-in page was not checked by Claude.
 
 ## 24 December - Trance Classics CD Pack section (issue #46, PR #76, Claude)
 - The mix library has a separate "Trance Classics CD Pack" section and filter button, straight after Trance Classics. Any mix titled "Trance Classics CD..." goes there; Trance Classics Vol 1 to 5 stay where they are.
