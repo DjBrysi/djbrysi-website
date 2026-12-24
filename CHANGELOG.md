@@ -2,10 +2,15 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - Trance Classics CD Pack section (issue #46, Claude)
+## Unreleased - move tracks up and down (issue #46, Claude)
+- Each row in the tracklist editor has up and down buttons. Swapping two tracks keeps the start times in order: the earlier time stays on the upper row. Moves go into the local draft and are only published by Save tracklist.
+- Remove asks "Are you sure" and names the track first.
+- Not yet approved or deployed.
+
+## 24 December - Trance Classics CD Pack section (issue #46, PR #76, Claude)
 - The mix library has a separate "Trance Classics CD Pack" section and filter button, straight after Trance Classics. Any mix titled "Trance Classics CD..." goes there; Trance Classics Vol 1 to 5 stay where they are.
 - The owner uploaded CD1 to CD10. All ten are published and their file sizes match the originals. Tracklists and back covers are still to be added.
-- Not yet approved or deployed.
+- Released with owner approval as a388df5. Section, order and covers checked on the live site.
 
 ## 23 December - "Get the app" at the top (issue #52, PR #75, Claude)
 - A "Get the app" button now sits at the top left of the homepage header and replaces the menu link. One tap installs where the browser allows it; otherwise it leads to the steps in the card. It hides inside the installed app.
