@@ -2,9 +2,16 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - tidier tracklist download (issue #46, Claude)
-- "Export TXT backup" is now "Download tracklist (TXT)". It lists the rows as they stand in the editor, one per line, as [H:MM:SS] Artist - Title, and can be imported again.
+## Unreleased - covers that stay blank (issue #46, Claude)
+- The owner reported covers sometimes not loading in the mix library, shown as empty boxes. Not reproduced: the stored images and the live server responses are sound.
+- A cover that fails or stalls is now asked for again, up to three times. Before, one failure showed the logo and a stalled cover stayed blank until a refresh.
+- Enlarging a cover shows the small copy at once and swaps in the full-size one when it arrives.
+- Cover and audio requests no longer run three table-creation statements each time, and a storage error is retried once.
 - Not yet approved or deployed.
+
+## 24 December - tidier tracklist download (issue #46, PR #78, Claude)
+- "Export TXT backup" is now "Download tracklist (TXT)". It lists the rows as they stand in the editor, one per line, as [H:MM:SS] Artist - Title, and can be imported again.
+- Released with owner approval as 3935853. New script confirmed on the live site; the signed-in page was not checked by Claude.
 
 ## 24 December - move tracks up and down (issue #46, PR #77, Claude)
 - Each row in the tracklist editor has up and down buttons. Swapping two tracks keeps the start times in order: the earlier time stays on the upper row. Moves go into the local draft and are only published by Save tracklist.
