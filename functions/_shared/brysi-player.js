@@ -2,7 +2,7 @@ import {stream,MAX_BYTES as SINGLE_MAX_BYTES,json,validId} from './pier-cds.js';
 export {SINGLE_MAX_BYTES,json,validId};
 export const MAX_BYTES=500000000, CHUNK_BYTES=10*1024*1024;
 export const artworks=['logo','pier-1','favourites'];
-export const genres=['Trance','Bounce','Classics','Other'];
+export const genres=['Trance','Bounce','Old Skool','House','Techno','Classics','Other'];
 export const key=id=>'brysi-mixes/'+id+'.mp3';
 export const setup=env=>env.CLUB_DB.prepare(`CREATE TABLE IF NOT EXISTS brysi_mixes (id TEXT PRIMARY KEY,title TEXT NOT NULL,genre TEXT NOT NULL,artwork TEXT NOT NULL,bytes INTEGER NOT NULL,approved INTEGER NOT NULL DEFAULT 0,evidence TEXT NOT NULL DEFAULT '',created_at INTEGER NOT NULL DEFAULT (unixepoch()))`).run();
 export function metadata(url){const title=(url.searchParams.get('title')||'').trim(),genre=url.searchParams.get('genre'),artwork=url.searchParams.get('artwork');return title&&title.length<=140&&genres.includes(genre)&&artworks.includes(artwork)?{title,genre,artwork}:null;}
@@ -15,7 +15,7 @@ export function validParts(parts,size){return Array.isArray(parts)&&size>0&&size
 export const setupRecordingTypes=env=>env.CLUB_DB.prepare("CREATE TABLE IF NOT EXISTS brysi_recording_types (id TEXT PRIMARY KEY,kind TEXT NOT NULL DEFAULT 'mix')").run();
 export const setupBackCovers=env=>env.CLUB_DB.prepare('CREATE TABLE IF NOT EXISTS brysi_back_covers (id TEXT PRIMARY KEY)').run();
 export const artworkKey=(id,side='front')=>'brysi-artwork/'+id+(side==='back'?'/back':'');
-// Small display copies live beside the originals, which are never altered or deleted.
+// Small display copies live beside the originals, which are only removed when the owner deletes the recording.
 export const SMALL_MAX_BYTES=600000;
 export const smallArtworkKey=(id,side='front')=>'brysi-artwork-small/'+id+(side==='back'?'/back':'');
 export function imageType(bytes){
@@ -48,6 +48,15 @@ export async function getArtwork(request,env,id,side='front',{small=false,cache=
  return new Response(request.method==='HEAD'?null:obj.body,{headers});
 }
 const waveKey=id=>'brysi-waveforms/'+id+'.json';
+// Removes everything stored for one recording. Files go first and its row last, so a failure part-way can be tried again.
+export async function deleteRecording(env,id){
+ if(!validId(id))throw Error('Invalid recording');
+ const files=[key(id),waveKey(id)];for(const side of ['front','back'])files.push(artworkKey(id,side),smallArtworkKey(id,side));
+ for(;;){const {objects,truncated}=await env.PIER_CD_AUDIO.list({prefix:'brysi-artwork-previous/'+id+'/'});if(objects.length)await env.PIER_CD_AUDIO.delete(objects.map(o=>o.key));if(!truncated||!objects.length)break;}
+ await env.PIER_CD_AUDIO.delete(files);
+ await env.CLUB_DB.prepare('CREATE TABLE IF NOT EXISTS brysi_tracklist_history (id TEXT NOT NULL,tracks TEXT NOT NULL,replaced_at INTEGER NOT NULL DEFAULT (unixepoch()))').run();
+ await env.CLUB_DB.batch(['brysi_mix_tracklists','brysi_tracklist_history','brysi_back_covers','brysi_recording_types','brysi_mixes'].map(table=>env.CLUB_DB.prepare('DELETE FROM '+table+' WHERE id=?').bind(id)));
+}
 // Small, non-audio visualisation only. The public route checks recording approval first.
 export function validWaveform(w){
  if(!w||![1,2].includes(w.version)||!Number.isFinite(w.duration)||w.duration<=0||w.duration>86400||!Number.isInteger(w.bins)||w.bins<1||w.bins>(w.version===1?4096:100000))return false;
