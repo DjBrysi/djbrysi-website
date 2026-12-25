@@ -9,4 +9,5 @@ test('every genre has a section that the library shows',()=>{
  for(const genre of server)assert.ok(seriesOrder.includes(seriesFor({title:'Test',genre})),genre);
  assert.deepEqual(['Old Skool','House','Techno','Classics','Unknown'].map(genre=>seriesFor({title:'Test',genre})),['Old Skool Mixes','House Mixes','Techno Mixes','Classic Mixes','Other Mixes']);
 });
-test('the edit form takes its genres from the upload form, not a list of its own',async()=>assert.doesNotMatch(await read('brysi-player-admin.js'),/'Classics'/));
+test('the edit form takes its genres from the upload form, not a list of its own',async()=>assert.match(await read('brysi-player-admin.js'),/for\(const value of \[\.\.\.\$\('genre'\)\.options\]/));
+test('the upload centre groups recordings exactly as the website does',async()=>assert.ok((await read('brysi-player-admin.js')).includes(part)));
