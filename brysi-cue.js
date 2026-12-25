@@ -8,6 +8,24 @@ function tidy(s){
  s=s.replace(/_/g,' ').replace(/\.(?:mp3|wav|aiff?|flac|m4a)$/i,'').replace(/[\s-]*[([]?\b\d{3}\s*kb(?:\s?ps|\s?s)?\b[)\]]?(?:\s*mp3)?\s*$/i,'');
  return s.replace(/\s+/g,' ').replace(/^[-\s]+|\s+-\s*$/g,'').trim();
 }
+// Capitals: SHOUTED and all-lower-case words become Title Case. Initials such as DJ, BCD and NPG, and words already
+// in mixed case, are left alone. "feat" and "vs" are joining words, so they stay small.
+const INITIALS=new Set('DJ DJS MC MCS UK US USA EU EP LP CD TV FM AM VIP BPM ID OK II III IV VI VII VIII IX ATB ABBA INXS OMD ELO EMF KLF LMC BBE PPK FPI NRG YMCA UFO AC DC UB40'.split(' ')),SMALL=/^(?:feat|ft|featuring|vs)$/i,SPOKEN=/^(?:MR|MRS|DR|ST|JR|SR|TH|ND|RD)$/;
+const WORD=/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu,upper=w=>/\p{Lu}/u.test(w)&&!/\p{Ll}/u.test(w);
+const capital=w=>w.toLowerCase().replace(/^\p{L}/u,c=>c.toUpperCase());
+// Without a vowel a word cannot be said aloud, so it is initials.
+const initials=w=>INITIALS.has(w)||w.length===1||!/[AEIOUYÀ-ÖØ-Þ]/u.test(w)&&!SPOKEN.test(w);
+function tidyCase(s){
+ const words=[...s.matchAll(WORD)].map(m=>{const w=m[0],end=m.index+w.length;return {w,at:m.index,dotted:s[m.index-1]==='.'&&/[\p{L}\p{N}]/u.test(s[m.index-2]||'')||s[end]==='.'&&/[\p{L}\p{N}]/u.test(s[end+1]||'')};});
+ const shout=words.map(x=>!x.dotted&&!SMALL.test(x.w)&&upper(x.w)),quiet=!/\p{Ll}/u.test(s),loud=words.map(()=>false);
+ // Short capitals are only shouting when their neighbours are, as in VAN DAHL.
+ for(let i=0;i<words.length;){if(!shout[i]){i++;continue;}let j=i;while(j<words.length&&shout[j])j++;const run=words.slice(i,j),yes=run.some(x=>x.w.length>3&&!initials(x.w))||quiet&&run.filter(x=>!initials(x.w)).length>1;for(let k=i;k<j;k++)loud[k]=yes;i=j;}
+ // Armin van Buuren, or Artist x Artist: small as typed between two capitalised names.
+ const big=x=>!!x&&/^[\p{Lu}\p{N}]/u.test(x.w),nameJoin=i=>/^(?:van|von|de|der|den|del|x)$/.test(words[i].w)&&big(words[i-1])&&(big(words[i+1])||/^(?:der|den|de)$/.test(words[i+1]?.w||''));
+ let out='',from=0;
+ words.forEach(({w,at,dotted},i)=>{let to=w;if(!dotted){if(SMALL.test(w))to=i?w.toLowerCase():w;else if(loud[i])to=initials(w)?w:capital(w);else if(/^\p{Ll}/u.test(w)&&!/\p{Lu}/u.test(w)&&w!=='deadmau5'&&!nameJoin(i))to=capital(w);}out+=s.slice(from,at)+to;from=at+w.length;});
+ return out+s.slice(from);
+}
 // Some files have no artist tag and carry "Artist - Title", often with a track number, in the title or file name.
 function splitName(s){
  s=tidy(s).replace(/^\d{1,2}(?:\s*[.)]\s*|\s*-+\s*)|^0\d\s+/,'');
@@ -32,7 +50,7 @@ function parse(text){
   let artist=tidy(t.artist),title=tidy(t.title);
   if(!artist){const split=splitName(t.title)||splitName(t.file);if(split)({artist,title}=split);}
   if(artist&&title.toLowerCase().startsWith(artist.toLowerCase()+' - '))title=title.slice(artist.length+3).trim();
-  artist=artist.slice(0,200);title=title.slice(0,250);
+  artist=tidyCase(artist).slice(0,200);title=tidyCase(title).slice(0,250);
   const track={artist,title,time:toSeconds(t.time)},key=squash(artist+title);
   // A track is logged again when it is cued back or its fader moves. Keep the first time it was played.
   if(key&&tracks.some(x=>x.key===key||x.file===t.file&&t.file)){repeats.push(track);continue;}
@@ -91,5 +109,5 @@ function refine(times,bass,duration,genre){
 }
 // Used when the browser cannot listen to the mix: the logged times plus the usual gap, all needing a check.
 function estimate(times,genre){let previous=-1;return times.map((time,i)=>{const start=i?Math.max(previous+1,time+expectedGap(genre)):0;previous=start;return {start,sure:!i};});}
-root.BrysiCue={parse,refine,estimate,createBassMeter};
+root.BrysiCue={parse,refine,estimate,createBassMeter,tidyCase};
 })(globalThis);

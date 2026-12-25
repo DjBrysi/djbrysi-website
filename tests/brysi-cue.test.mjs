@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import '../brysi-cue.js';
-const {parse,refine,estimate,createBassMeter}=globalThis.BrysiCue;
+const {parse,refine,estimate,createBassMeter,tidyCase}=globalThis.BrysiCue;
 const track=(n,title,artist,time,file='C:/Private Folder/'+n+'.mp3')=>`\tTRACK ${String(n).padStart(2,'0')} AUDIO\n\t\tTITLE "${title}"\n${artist===null?'':`\t\tPERFORMER "${artist}"\n`}\t\tFILE "${file}" WAVE\n\t\tINDEX 01 ${time}\n`;
 const cue=(...tracks)=>'REM DATE 2026-01-01 08:00 PM\nREM RECORDED_BY "rekordbox-dj"\nTITLE "Mix"\nPERFORMER "Brysi"\nFILE "01 Mix.wav" WAVE\n'+tracks.join('');
 test('reads rekordbox H:MM:SS times and never returns PC folder names',()=>{
@@ -18,7 +18,7 @@ test('keeps only the first play of a track that rekordbox logs again',()=>{
 });
 test('recovers names from untagged files without changing numeric artist names',()=>{
  const names=parse(cue(track(1,'DJ Foggy - Come Into My Dreams','','00:00:00'),track(2,'20-Jonah_-_Ssst_Listen_(original_mix)-320kb_s_MP3',null,'00:05:00'),track(3,'Take Me Away','4 Strings','00:10:00'),track(4,'Unknown Tune','','00:15:00','D:/x/07 Artist - Real Name.mp3'),track(5,'4 Clubbers - Children','4 CLUBBERS','00:20:00'),track(6,'Mystery','','00:25:00','D:/x/mystery.mp3'))).tracks.map(t=>[t.artist,t.title]);
- assert.deepEqual(names,[['DJ Foggy','Come Into My Dreams'],['Jonah','Ssst Listen (original mix)'],['4 Strings','Take Me Away'],['Artist','Real Name'],['4 CLUBBERS','Children'],['','Mystery']]);
+ assert.deepEqual(names,[['DJ Foggy','Come Into My Dreams'],['Jonah','Ssst Listen (Original Mix)'],['4 Strings','Take Me Away'],['Artist','Real Name'],['4 Clubbers','Children'],['','Mystery']]);
 });
 test('rejects a file with no track times',()=>assert.throws(()=>parse('hello'),/No track times/));
 // Pretend mix: the bass note changes 40 seconds after each logged start.
@@ -36,4 +36,8 @@ test('silence gives estimates that all need a check',()=>{
  const {points}=refine([0,100,200],{bands:6,step:.25,values:new Float32Array(6*1600)},400,'Trance');
  assert.deepEqual(points,[{start:0,sure:true},{start:142,sure:false},{start:242,sure:false}]);
  assert.deepEqual(estimate([0,100,200],'Trance'),points);
+});
+test('capitals are tidied without touching initials, joining words or mixed-case names',()=>{
+ for(const [from,to] of [['MILK INC','Milk Inc'],['DEE DEE','Dee Dee'],['APOLLO','Apollo'],['VAN DAHL, Ian feat MARSHA','Van Dahl, Ian feat Marsha'],['GOOD LIFE (Dancin Divas Club Mix)','Good Life (Dancin Divas Club Mix)'],['days like that quake remix','Days Like That Quake Remix'],["DON'T STOP","Don't Stop"],['TIËSTO','Tiësto'],['Porn Kings Vs. Flip & Fill Feat. 740 Boyz','Porn Kings vs. Flip & Fill feat. 740 Boyz'],['DJ TIESTO','DJ Tiesto'],['BCD PROJECT','BCD Project']])assert.equal(tidyCase(from),to);
+ for(const same of ['BCD Project','NPG','ATB','666','D.E.V.I.L. (Club Caviar Extended Mix)','E (DJ Boozy Woozy Remix)','Talla 2XLC','Paul McCartney','Armin van Buuren','Lock & Load x NRG Trax','Alex M.O.R.P.H.','Forgiven (140 BPM)','Tune [site.blogspot.com]','deadmau5',''])assert.equal(tidyCase(same),same);
 });
