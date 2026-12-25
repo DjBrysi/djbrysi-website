@@ -119,7 +119,7 @@ audio.addEventListener('play',()=>{active=true;mini();paintOverview();stopWave()
 audio.addEventListener('pause',stopWave);audio.addEventListener('ended',()=>{if(index+1<rows.length)select(index+1,true);else{active=false;mini();}});audio.addEventListener('error',()=>{$('bp-status').textContent='Recording unavailable. Please try another mix or SoundCloud.';});
 $('bp-prev').onclick=()=>select(index-1,true);$('bp-next').onclick=()=>select(index+1,true);$('bp-close').onclick=()=>{audio.pause();active=false;mini();};
 // The searchable catalogue is the single recording picker for DJ mixes.
-const seriesOrder=['Pier Mixes','Trance Classics','Trance Classics CD Pack','Put Me In A Trance','Wigan Pier Classics','Trance Mixes','Bounce Mixes','Classic Mixes','Other Mixes'];
+const seriesOrder=['Pier Mixes','Trance Classics','Trance Classics CD Pack','Put Me In A Trance','Wigan Pier Classics','Trance Mixes','Bounce Mixes','Old Skool Mixes','House Mixes','Techno Mixes','Classic Mixes','Other Mixes'];
 function seriesFor(row){
  const name=String(row.title||'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
  if(/wigan\s+pier\s+classics/.test(name))return 'Wigan Pier Classics';
@@ -127,7 +127,7 @@ function seriesFor(row){
  if(/trance\s+classics?\s+cd/.test(name))return 'Trance Classics CD Pack';
  if(/trance\s+classics|trance\s+classic/.test(name))return 'Trance Classics';
  if(/put\s+me\s+in\s+a\s+trance/.test(name))return 'Put Me In A Trance';
- if(row.genre==='Trance')return 'Trance Mixes';if(row.genre==='Bounce')return 'Bounce Mixes';if(row.genre==='Classics')return 'Classic Mixes';return 'Other Mixes';
+ if(row.genre==='Classics')return 'Classic Mixes';return ['Trance','Bounce','Old Skool','House','Techno'].includes(row.genre)?row.genre+' Mixes':'Other Mixes';
 }
 const normaliseMix=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const libraryGroup=$('bp-mix-groups'),librarySearch=$('mix-search'),seriesFilters=$('bp-series-filters'),libraryDialog=$('bp-library-cover-dialog'),libraryImage=$('bp-library-cover-image');

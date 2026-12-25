@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres,storeWaveform,SMALL_MAX_BYTES,storeSmallArtwork} from '../../_shared/brysi-player.js';
+import {setup,json,MAX_BYTES,SINGLE_MAX_BYTES,CHUNK_BYTES,validId,key,metadata,play,setupUploads,expectedPart,validParts,setupRecordingTypes,setupBackCovers,artworkKey,imageType,getArtwork,artworks,genres,storeWaveform,SMALL_MAX_BYTES,storeSmallArtwork,deleteRecording} from '../../_shared/brysi-player.js';
 import {setupTracklists,withTracks,validateTracks} from '../../_shared/brysi-tracklists.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
@@ -85,6 +85,13 @@ export async function onRequest({request,env}){
  }
  if(d.action==='tracklist'){const tracks=validateTracks(d.tracks);if(!tracks)return json({error:'Check names and ensure start times increase in track order'},400);await setupTracklists(env);await env.CLUB_DB.prepare('INSERT INTO brysi_mix_tracklists(id,tracks) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET tracks=excluded.tracks').bind(row.id,JSON.stringify(tracks)).run();return json({saved:true,tracks});}
  if(d.action==='disable'){await env.CLUB_DB.prepare('UPDATE brysi_mixes SET approved=0 WHERE id=?').bind(row.id).run();return json({approved:false});}
+ if(d.action==='delete'){
+  // Only a private recording can go, and the title must match, so a stale page cannot delete the wrong one.
+  const mix=await env.CLUB_DB.prepare('SELECT title,approved FROM brysi_mixes WHERE id=?').bind(row.id).first();if(!mix)return json({error:'Not found'},404);
+  if(mix.approved)return json({error:'Unpublish this recording before deleting it'},409);
+  if(d.confirm!==true||d.title!==mix.title)return json({error:'Refresh the page and confirm the recording to delete'},400);
+  await setupTracklists(env);await deleteRecording(env,row.id);return json({deleted:true});
+ }
  if(d.action==='publish'){
   if(d.confirm!==true||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return json({error:'Confirm public streaming rights and record evidence'},400);
   const obj=await env.PIER_CD_AUDIO.head(key(row.id));if(!obj||obj.size!==row.bytes)return json({error:'Audio unavailable'},409);
