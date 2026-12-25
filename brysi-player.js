@@ -1,25 +1,41 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),shell=$('brysi-player-anchor'),panel=$('brysi-player'),audio=$('bp-audio');if(!shell||!panel||!audio)return;
 const art={logo:'/brysi-logo.png','pier-1':'/brysi-pier-mixes-1-front.jpg',favourites:'/favourites.png'},api='/api/brysi-player';const customArt=(row,side,small)=>api+'?id='+encodeURIComponent(row.id)+'&artwork='+side+(small?'&size=small':'');const cover=(row,small)=>row.comingSoon?'/pier-mixes-2-front.webp':row.artwork==='custom'?customArt(row,'1',small):art[row.artwork]||art.logo;let pendingSeek=null,rows=[],index=-1,active=false,visible=true,frame;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// A cover that fails, or stalls without an error, is asked for again. A newer request for the same image wins.
-const coverRequests=new WeakMap();
-function loadCover(img,src,{fallback,stall=8000}={}){
- const request={},current=()=>coverRequests.get(img)===request;let tries=0,timer;coverRequests.set(img,request);
- const again=()=>{if(!current())return;tries++;img.src=src+(src.includes('?')?'&':'?')+'retry='+tries;watch();};
- // Each wait is longer than the last, so a slow connection is given time to finish.
- const watch=()=>{clearTimeout(timer);if(stall&&tries<3)timer=setTimeout(again,stall*(tries+1));};
- img.onload=()=>{clearTimeout(timer);if(current())img.onload=img.onerror=null;};
- img.onerror=()=>{clearTimeout(timer);if(!current())return;if(tries<3)timer=setTimeout(again,600*2**tries);else{img.onload=img.onerror=null;if(fallback)img.src=fallback;}};
- img.src=src;watch();
+// A cover keeps being asked for until it arrives. A slow copy is never thrown away: a second copy is asked for
+// alongside it and whichever arrives first is shown. A newer request for the same image wins.
+const coverRequests=new WeakMap(),coverWaits=[6000,8000,10000,15000],coverPending=new Set();
+function loadCover(img,src,{fallback,stall=true,done,shown}={}){
+ const request={},current=()=>coverRequests.get(img)===request;let tries=0,errors=0,timer,finished=false;coverRequests.set(img,request);img.dataset.cover='loading';
+ const release=()=>{const f=done;done=null;f?.();};
+ const finish=()=>{finished=true;clearTimeout(timer);coverPending.delete(retryNow);release();};
+ const show=()=>{if(finished)return;finish();if(!current())return;img.onload=img.onerror=null;delete img.dataset.cover;shown?.();};
+ const watch=()=>{clearTimeout(timer);if(stall)timer=setTimeout(another,coverWaits[Math.min(tries,coverWaits.length-1)]);};
+ const failed=()=>{if(finished)return;if(!current())return finish();errors++;
+  if(errors===3&&fallback){img.onload=img.onerror=null;img.src=fallback;delete img.dataset.cover;}
+  release();clearTimeout(timer);if(errors<6)timer=setTimeout(another,Math.min(30000,600*2**errors));};
+ function another(){if(finished)return;if(!current()||stall&&img.isConnected===false)return finish();release();
+  if(tries>=10)return;tries++;const copy=new Image();
+  copy.onload=()=>{if(finished)return;if(!current())return finish();img.onload=img.onerror=null;img.src=copy.src;show();};copy.onerror=failed;
+  copy.src=src+(src.includes('?')?'&':'?')+'retry='+tries;watch();}
+ const retryNow=()=>{tries=Math.min(tries,7);errors=Math.min(errors,3);another();};
+ if(stall)coverPending.add(retryNow);
+ img.onload=show;img.onerror=failed;img.src=src;watch();
 }
-// Library covers start loading shortly before they scroll into view.
-const coverStarts=new WeakMap(),coverObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){coverObserver.unobserve(e.target);coverStarts.get(e.target)?.();coverStarts.delete(e.target);}},{rootMargin:'800px 0px'}):null;
-function loadCoverWhenNear(img,src){const start=()=>loadCover(img,src,{fallback:art.logo});if(!coverObserver)return start();coverStarts.set(img,start);coverObserver.observe(img);}
+// Covers still missing are asked for again when the connection returns or the visitor comes back to the page.
+const retryCovers=()=>{for(const retry of [...coverPending])retry();};
+window.addEventListener('online',retryCovers);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')retryCovers();});
+// Library covers start shortly before they scroll into view, a few at a time so each one finishes sooner.
+const coverQueue=[];let coversLoading=0,coversSeen=false;
+// The recording's length is fetched once the first covers are in, so audio does not compete with them.
+function audioDetails(){const audio=$('bp-audio');if(audio&&audio.preload==='none')audio.preload='metadata';}
+setTimeout(audioDetails,10000);
+function nextCovers(){while(coversLoading<6&&coverQueue.length){const {img,src}=coverQueue.shift();if(img.isConnected===false)continue;coversLoading++;coversSeen=true;loadCover(img,src,{fallback:art.logo,done:()=>{coversLoading--;nextCovers();}});}if(!coversLoading&&coversSeen)audioDetails();}
+const coverStarts=new WeakMap(),coverObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){coverObserver.unobserve(e.target);const src=coverStarts.get(e.target);coverStarts.delete(e.target);if(src)coverQueue.push({img:e.target,src});}nextCovers();},{rootMargin:'800px 0px'}):null;
+function loadCoverWhenNear(img,src){img.dataset.cover='loading';if(!coverObserver)return loadCover(img,src,{fallback:art.logo});coverStarts.set(img,src);coverObserver.observe(img);}
 // Shows the small copy straight away, then swaps in the full-size cover once it has arrived.
 function loadLargeCover(img,small,full){
  loadCover(img,small);if(full===small)return;
  const request=coverRequests.get(img),loader=new Image();
- loadCover(loader,full,{stall:0});
- loader.onload=()=>{if(coverRequests.get(img)!==request)return;coverRequests.set(img,{});img.onload=img.onerror=null;img.src=loader.src;};
+ loadCover(loader,full,{stall:false,shown:()=>{if(coverRequests.get(img)!==request)return;coverRequests.set(img,{});img.onload=img.onerror=null;delete img.dataset.cover;img.src=loader.src;}});
 }
 let backShowing=false;const coverDialog=$('bp-cover-dialog'),coverImage=$('bp-art'),largeCover=$('bp-cover-large');
 function displayCover(animate=false){
@@ -119,7 +135,7 @@ let librarySeries='All Mixes';
 const knownBack={'65fbe2db-65d4-46a8-9d12-3f7b79afcde8':'/brysi-pier-mixes-1-back-dec2026.jpg','17ddd2ce-5ade-4a79-a547-c39b4f6b8fd8':'/tracklist.png?v=20261014-15'};
 function libraryNode(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e;}
 function artworkButton(row,kind,url,small=url){
- const b=libraryNode('button',null,'bp-library-art'),img=libraryNode('img'),label=libraryNode('span',kind+' cover');b.type='button';b.setAttribute('aria-label','Enlarge '+kind.toLowerCase()+' cover: '+row.title);img.alt=kind+' cover for '+row.title;img.decoding='async';loadCoverWhenNear(img,small);b.append(img,label);
+ const b=libraryNode('button',null,'bp-library-art'),img=libraryNode('img'),label=libraryNode('span',kind+' cover');b.type='button';b.setAttribute('aria-label','Enlarge '+kind.toLowerCase()+' cover: '+row.title);img.alt=kind+' cover for '+row.title;loadCoverWhenNear(img,small);b.append(img,label);
  b.onclick=()=>{if(libraryDialog&&typeof libraryDialog.showModal==='function'){loadLargeCover(libraryImage,small,url);libraryImage.alt=kind+' cover — '+row.title;$('bp-library-cover-title').textContent=row.title+' — '+kind+' cover';libraryDialog.showModal();}else window.open(url,'_blank','noopener');};return b;
 }
 $('bp-library-cover-close').onclick=()=>libraryDialog.close();libraryDialog.addEventListener('click',e=>{if(e.target===libraryDialog)libraryDialog.close();});
@@ -142,7 +158,7 @@ function renderIndividualTracks(){
  const list=$('bp-individual-tracks'),status=$('bp-track-status');if(!list||!status)return;
  const tracks=rows.filter(r=>r.kind==='track');list.replaceChildren();list.hidden=!tracks.length;status.hidden=!!tracks.length;status.textContent=tracks.length?'':'No tracks published yet.';
  for(const row of tracks){const button=libraryNode('button',null,'bp-production-card'),image=libraryNode('img'),title=libraryNode('span',row.title,'bp-production-title'),genre=libraryNode('span',row.genre||'','bp-production-genre'),action=libraryNode('span','▶ PLAY TRACK','bp-production-action');
- button.type='button';button.dataset.recordingId=row.id;button.setAttribute('aria-label','Play '+row.title+' on Brysi Player');image.alt='';image.decoding='async';loadCoverWhenNear(image,cover(row,true));button.append(image,title,genre,action);button.onclick=()=>playFromLibrary(row);list.append(button);}
+ button.type='button';button.dataset.recordingId=row.id;button.setAttribute('aria-label','Play '+row.title+' on Brysi Player');image.alt='';loadCoverWhenNear(image,cover(row,true));button.append(image,title,genre,action);button.onclick=()=>playFromLibrary(row);list.append(button);}
  syncLibraryPlaying();
 }
 librarySearch.addEventListener('input',renderMixLibrary);for(const ev of ['play','pause','ended','emptied'])audio.addEventListener(ev,syncLibraryPlaying);

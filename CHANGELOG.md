@@ -2,6 +2,13 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased - covers that still stay blank, and a website link in the upload centre (issue #46, Claude)
+- The owner reported an empty back cover again after PR #79. Two faults in that fix were reproduced: a slow cover was thrown away and restarted after 8 seconds, and a cover that hung four times stayed blank until a refresh.
+- A slow cover is now left to finish while a second copy is asked for alongside it. Missing covers are asked for up to ten more times, and again when the connection returns or the visitor comes back to the page.
+- Library covers load six at a time and show a moving shimmer while they wait. The recording's length is fetched after the first covers, or after 10 seconds, instead of competing with them.
+- The Brysi Player upload centre has a "View website" link. It opens a new tab so an upload in progress is not interrupted.
+- Not yet approved or deployed.
+
 ## 24 December - limited key for covers and tracklists (issue #46, PR #80, Claude)
 - A new endpoint, /api/brysi-covers, lets an assistant holding a separate key replace covers and tracklists on recordings that already exist. It cannot upload, publish, rename or delete recordings, and does not read member data. It can list recording titles, including unpublished ones.
 - Off until the owner saves BRYSI_COVERS_KEY as a Cloudflare secret (32 characters or more) and the site is redeployed. Deleting the secret and redeploying turns it off. The owner sign-in and upload centre are unchanged.
