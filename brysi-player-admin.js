@@ -196,6 +196,16 @@ $('make-small').onclick=async()=>{
   status.textContent='Finished: '+made+' created, '+ready+' already done'+(failed?', '+failed+' failed. Press the button again to retry.':'.');
  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
 };
+function savePicture(blob,name){
+ const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=(name.replace(/[\\/:*?"<>|\x00-\x1f]+/g,' ').trim()||'Cover')+'.'+(blob.type.slice(6).replace('jpeg','jpg')||'jpg');
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+// Downloads the full-size cover as it is stored, not the small display copy.
+function coverDownload(row,side,name,status){
+ const button=node('button','Download '+side+' cover');button.type='button';
+ button.onclick=async()=>{button.disabled=true;status.textContent='Getting the '+side+' cover…';try{const r=await fetch(api+'?'+new URLSearchParams({id:row.id,artwork:name}),{cache:'no-store'});if(!r.ok)throw Error();const blob=await r.blob();if(!blob.type.startsWith('image/'))throw Error();savePicture(blob,row.title+' '+side+' cover');status.textContent='Downloaded the '+side+' cover.';}catch{status.textContent='The '+side+' cover could not be downloaded. Refresh the page and try again.';}finally{button.disabled=false;}};
+ return button;
+}
 function artEditor(row){
  const details=document.createElement('details'),summary=node('summary','Edit recording details'),form=document.createElement('form'),recordingTitle=document.createElement('input'),genre=document.createElement('select'),kind=document.createElement('select'),choice=document.createElement('select'),file=document.createElement('input'),img=document.createElement('img'),save=node('button','Save details'),status=node('p','');
  details.className='bp-track-editor';img.alt='Current front cover';img.style.cssText='width:160px;height:160px;object-fit:contain;display:block';img.src=row.artwork==='custom'?api+'?id='+encodeURIComponent(row.id)+'&artwork=1&size=small':artworkSources[row.artwork]||artworkSources.logo;
@@ -209,7 +219,7 @@ function artEditor(row){
  backFile.onchange=()=>{if(backUrl)URL.revokeObjectURL(backUrl);try{validateImage(backFile.files[0]);if(backFile.files[0]){backUrl=URL.createObjectURL(backFile.files[0]);backImg.src=backUrl;backImg.hidden=false;}else{backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back&size=small';}}catch(e){status.textContent=e.message;backFile.value='';backImg.hidden=!row.has_back;if(row.has_back)backImg.src=api+'?id='+encodeURIComponent(row.id)+'&artwork=back&size=small';}};
  const label=(text,input)=>{const l=node('label',text);l.append(input);return l;};save.type='submit';status.setAttribute('role','status');
  form.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{const image=file.files[0],back=backFile.files[0];validateImage(image);validateImage(back);const title=recordingTitle.value.trim();if(!title)throw Error('Enter a recording title.');await put({id:row.id,action:'details',title,genre:genre.value,kind:kind.value,artwork:image?null:choice.value||null});if(image)await uploadArt(row.id,image);if(back)await uploadArt(row.id,back,'back');if(backUrl)URL.revokeObjectURL(backUrl);if(objectUrl)URL.revokeObjectURL(objectUrl);await load();$('status').textContent='Recording details saved: '+recordingTitle.value.trim();}catch(e){status.textContent=e.message;save.disabled=false;}};
- form.append(label('Recording title',recordingTitle),label('Genre',genre),label('Recording type',kind),img,label('Choose existing front cover',choice),label('Upload new front cover (up to 5 MB)',file),label('Upload or replace back cover (up to 5 MB)',backFile),backImg,save,status);details.append(summary,form);return details;
+ form.append(label('Recording title',recordingTitle),label('Genre',genre),label('Recording type',kind),img,...(row.artwork==='custom'?[coverDownload(row,'front','1',status)]:[]),label('Choose existing front cover',choice),label('Upload new front cover (up to 5 MB)',file),label('Upload or replace back cover (up to 5 MB)',backFile),backImg,...(row.has_back?[coverDownload(row,'back','back',status)]:[]),save,status);details.append(summary,form);return details;
 }
 let artPreviewUrl,backPreviewUrl;
 // The picture inside the chosen MP3 becomes the front cover, unless a cover was chosen by hand.
@@ -230,8 +240,7 @@ async function useMp3Cover(mp3){
 // Saves the exact picture from the MP3, named after the MP3.
 $('cover-save').onclick=()=>{
  const cover=$('art-file').files[0],mp3=$('file').files[0];if(!coverFromMp3||!cover)return;
- const link=document.createElement('a'),url=URL.createObjectURL(cover),name=(mp3?.name||'').replace(/\.mp3$/i,'').trim()||'Mix';
- link.href=url;link.download=name+' front cover.'+cover.name.split('.').pop();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ savePicture(cover,((mp3?.name||'').replace(/\.mp3$/i,'').trim()||'Mix')+' front cover');
 };
 $('cover-remove').onclick=()=>{if(!busy&&!pending)setCover(null);};
 $('art-file').onchange=()=>{const file=$('art-file').files[0],img=$('art-preview');if(artPreviewUrl)URL.revokeObjectURL(artPreviewUrl);img.hidden=true;try{validateImage(file);if(file){artPreviewUrl=URL.createObjectURL(file);img.src=artPreviewUrl;img.hidden=false;}}catch(e){$('msg').textContent=e.message;$('art-file').value='';}coverFromMp3=settingCover&&!!$('art-file').files[0];$('cover-source').hidden=!coverFromMp3;};
