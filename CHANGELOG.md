@@ -2,12 +2,17 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - covers that still stay blank, and a website link in the upload centre (issue #46, Claude)
+## Unreleased - website link stays in the app (issue #46, Claude)
+- "View website" in the Brysi Player upload centre now opens in the same window, because the installed app showed the new tab outside itself.
+- Leaving the upload centre during an upload, or with one waiting to be resumed, now asks first.
+- Not yet approved or deployed.
+
+## 25 December - covers that still stay blank, and a website link in the upload centre (issue #46, PR #82, Claude)
 - The owner reported an empty back cover again after PR #79. Two faults in that fix were reproduced: a slow cover was thrown away and restarted after 8 seconds, and a cover that hung four times stayed blank until a refresh.
 - A slow cover is now left to finish while a second copy is asked for alongside it. Missing covers are asked for up to ten more times, and again when the connection returns or the visitor comes back to the page.
 - Library covers load six at a time and show a moving shimmer while they wait. The recording's length is fetched after the first covers, or after 10 seconds, instead of competing with them.
 - The Brysi Player upload centre has a "View website" link. It opens a new tab so an upload in progress is not interrupted.
-- Not yet approved or deployed.
+- Released with owner approval as 0c6d820. The same tests on the live site passed. Not tested on an iPhone.
 
 ## 24 December - limited key for covers and tracklists (issue #46, PR #80, Claude)
 - A new endpoint, /api/brysi-covers, lets an assistant holding a separate key replace covers and tracklists on recordings that already exist. It cannot upload, publish, rename or delete recordings, and does not read member data. It can list recording titles, including unpublished ones.

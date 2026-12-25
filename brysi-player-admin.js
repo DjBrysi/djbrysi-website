@@ -46,6 +46,8 @@ const trackDrafts=new Map(),draftPrefix='brysi-tracklist-draft-v1:';
 const rawTracks=tracks=>tracks.map(t=>({artist:t.artist,title:t.title,start:fmt(t.start)}));
 const equalRaw=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function warnUnsaved(e){e.preventDefault();e.returnValue='';}
+// Leaving the page would stop an upload part-way, so the browser asks first.
+window.addEventListener('beforeunload',e=>{if(busy||pending)warnUnsaved(e);});
 function updateDraftWarning(){if(trackDrafts.size)window.addEventListener('beforeunload',warnUnsaved);else window.removeEventListener('beforeunload',warnUnsaved);}
 function readDraft(id){
  if(trackDrafts.has(id))return trackDrafts.get(id);
