@@ -2,10 +2,15 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - grouped recordings and wider track names (issue #46, Claude)
+## Unreleased - remove the Artwork choice when uploading (issue #46, Claude)
+- The "Artwork" list is gone from the upload form. A recording uploaded without a front cover uses the Brysi logo. Existing recordings and "Edit details" are not changed.
+- Opening "Edit details" or "Edit tracklist" closes whichever of them was open, on any recording. Unsaved typing is kept in the closed panel.
+- Not yet approved or deployed.
+
+## 25 December - grouped recordings and wider track names (issue #46, PR #89, Claude)
 - Stored recordings in the upload centre are grouped by series, as on the website, with a count and how many are not published. Groups open and close, and stay that way when the list reloads.
 - "Edit details" and "Edit tracklist" are buttons beside the others. The page is wider, and in the tracklist editor the row buttons sit under the names, so long names fit.
-- Not yet approved or deployed.
+- Released with owner approval as 484f1c1.
 
 ## 25 December - download stored covers (issue #46, PR #88, Claude)
 - "Edit recording details" has buttons to download the full-size front and back covers of any stored recording, published or private.
