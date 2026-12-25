@@ -52,3 +52,4 @@
 
 /* Match the upload-centre deck at compact viewport heights. */
 @media(max-height:600px){#bp-detail-wave{height:88px}#bp-wave.bp-overview-ready,#bp-wave.bp-wave-pending{height:46px}}
+.bp-library-art img[data-cover=loading]{background:linear-gradient(100deg,#10091a 30%,#3b2352 50%,#10091a 70%) 0 0/250% 100%;animation:bp-cover-wait 1.6s linear infinite}@keyframes bp-cover-wait{from{background-position:125% 0}to{background-position:-125% 0}}@media(prefers-reduced-motion:reduce){.bp-library-art img[data-cover=loading]{animation:none}}
