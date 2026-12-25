@@ -227,6 +227,12 @@ async function useMp3Cover(mp3){
  }catch{note='The cover inside this MP3 could not be read. You can choose one yourself.';}
  finally{if(token===coverRead){readingCover=false;$('cover-status').textContent=note;update();}}
 }
+// Saves the exact picture from the MP3, named after the MP3.
+$('cover-save').onclick=()=>{
+ const cover=$('art-file').files[0],mp3=$('file').files[0];if(!coverFromMp3||!cover)return;
+ const link=document.createElement('a'),url=URL.createObjectURL(cover),name=(mp3?.name||'').replace(/\.mp3$/i,'').trim()||'Mix';
+ link.href=url;link.download=name+' front cover.'+cover.name.split('.').pop();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
 $('cover-remove').onclick=()=>{if(!busy&&!pending)setCover(null);};
 $('art-file').onchange=()=>{const file=$('art-file').files[0],img=$('art-preview');if(artPreviewUrl)URL.revokeObjectURL(artPreviewUrl);img.hidden=true;try{validateImage(file);if(file){artPreviewUrl=URL.createObjectURL(file);img.src=artPreviewUrl;img.hidden=false;}}catch(e){$('msg').textContent=e.message;$('art-file').value='';}coverFromMp3=settingCover&&!!$('art-file').files[0];$('cover-source').hidden=!coverFromMp3;};
 $('back-file').onchange=()=>{const file=$('back-file').files[0],img=$('back-preview');if(backPreviewUrl)URL.revokeObjectURL(backPreviewUrl);img.hidden=true;try{validateImage(file);if(file){backPreviewUrl=URL.createObjectURL(file);img.src=backPreviewUrl;img.hidden=false;}}catch(e){$('msg').textContent=e.message;$('back-file').value='';}};
