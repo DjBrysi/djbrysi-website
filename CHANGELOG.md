@@ -4,6 +4,7 @@ Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 
 
 ## Unreleased - remove the Artwork choice when uploading (issue #46, Claude)
 - The "Artwork" list is gone from the upload form. A recording uploaded without a front cover uses the Brysi logo. Existing recordings and "Edit details" are not changed.
+- Opening "Edit details" or "Edit tracklist" closes whichever of them was open, on any recording. Unsaved typing is kept in the closed panel.
 - Not yet approved or deployed.
 
 ## 25 December - grouped recordings and wider track names (issue #46, PR #89, Claude)
