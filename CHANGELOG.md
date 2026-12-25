@@ -2,10 +2,15 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased - front cover from inside the MP3 (issue #46, Claude)
+## Unreleased - tidy capitals from a .cue file (issue #46, Claude)
+- Importing a .cue file now turns SHOUTED and all-lower-case artists and titles into Title Case. Initials such as DJ, BCD and NPG, mixed-case names and "feat"/"vs" are respected.
+- Applies to new .cue imports only. Saved tracklists, typed rows and TXT imports are not changed.
+- Not yet approved or deployed.
+
+## 25 December - front cover from inside the MP3 (issue #46, PR #84, Claude)
 - Choosing an MP3 in the upload centre now finds the cover stored inside it, shows it and uses it as the front cover. A cover chosen by hand always wins, and "Don't use it" removes it.
 - The picture is read in the browser from the start of the file. Covers over 5 MB are not used, and the page says so. Existing recordings and back covers are not changed.
-- Not yet approved or deployed.
+- Released with owner approval as e88a723.
 
 ## 25 December - website link stays in the app (issue #46, PR #83, Claude)
 - "View website" in the Brysi Player upload centre now opens in the same window, because the installed app showed the new tab outside itself.
