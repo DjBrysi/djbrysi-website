@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — private Cloudflare traffic reporting (issue #51, draft PR #95, ChatGPT)
+- Add a separate Cloudflare traffic panel to the Analytics Centre: rolling 7/30-day visits and page views, daily UTC breakdown, top public pages, country, device and referrer domain counts. Auto-refresh while visible every 15 minutes; short isolate-local cache. Excludes known bots, development hostnames and known admin/private paths; cannot identify the owner’s own public-site visits. Arbitrary page paths grouped as Other public pages, never returned verbatim.
+- Server-only read token and property configuration, existing owner JWT authentication and production gate; responses private/no-store. No new tracking or database changes. Missing credentials, upstream errors or capped group results show unavailable rather than fabricated zero counts.
+- Seven targeted tests and JS syntax checks passed locally. Real Cloudflare GraphQL/API coverage and signed-in desktop/mobile checks outstanding. Production-only configuration prevents live figures in previews. Release requires owner approval.
+
 ## 28 December — Brysi Analytics Centre phase 1 (issue #51, PR #93, ChatGPT)
 - Consolidate the protected SoundCloud performance dashboard with an adjacent website/Club activity section, navigation shortcuts and Control Centre label. Preserve existing SoundCloud, supporter and live-set views and branding.
 - Read existing homepage loads and member/request/session aggregates for 7, 30 or 90 UTC calendar dates (including partial today); active members are a current total. Missing daily rows are not zero-filled, and retained sessions are not historical sign-in counts or unique visitors.
