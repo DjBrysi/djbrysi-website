@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {aggregate,cloudflareReport,onRequestGet,excludedPath} from '../functions/api/mix-admin/cloudflare-analytics.js';
+import {aggregate,cloudflareReport,onRequestGet,excludedPath,errorCode,unavailableReport,graphqlErrorCode} from '../functions/api/mix-admin/cloudflare-analytics.js';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const now=new Date('2026-12-28T23:00:00Z');
@@ -13,9 +13,12 @@ test('uses fixed endpoint, private read token, exact site, bot/host filters and 
  const result=await cloudflareReport(env,7,now,async(url,options)=>{
   assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(options.method,'POST');assert.equal(options.redirect,'error');
   assert.equal(options.headers.Authorization,'Bearer '+env.CF_WEB_ANALYTICS_TOKEN);
-  const {query,variables}=JSON.parse(options.body);
+  const {query}=JSON.parse(options.body);
   assert.match(query,/\{bot:0\}/);assert.match(query,/requestHost:"www\.djbrysi\.co\.uk"/);assert.match(query,/requestHost:"djbrysi\.co\.uk"/);
-  assert.deepEqual(variables,{account:env.CF_WEB_ANALYTICS_ACCOUNT_ID,site:env.CF_WEB_ANALYTICS_SITE_TAG,start:'2026-12-21T23:00:00Z',end:'2026-12-28T23:00:00Z'});
+  assert.ok(query.includes('accountTag:'+JSON.stringify(env.CF_WEB_ANALYTICS_ACCOUNT_ID)));
+  assert.ok(query.includes('siteTag:'+JSON.stringify(env.CF_WEB_ANALYTICS_SITE_TAG)));
+  assert.ok(query.includes('datetime_geq:"2026-12-21T23:00:00Z"'));
+  assert.ok(query.includes('datetime_lt:"2026-12-28T23:00:00Z"'));
   return wrap([row()]);
  });
  assert.equal(result.pageViews,4);assert.equal(result.visits,2);assert.equal(result.period,7);
@@ -53,9 +56,9 @@ test('dashboard shows genuine totals, loads on open and handles unavailable stat
  }
  const elements=new Map();
  const doc={hidden:false,getElementById(id){if(!elements.has(id))elements.set(id,new El());return elements.get(id)},createElement(){return new El()}};
- let timer,delay,requests=0,good=true;
+ let timer,delay,requests=0,good=true,diagnostic=false;
  let data=await cloudflareReport(env,7,now,async()=>wrap([row()]));
- const scope={document:doc,Intl,Date,Number,Map,Error,Math,fetch:async()=>{requests++;return good?Response.json(data):Response.json({status:'not_configured'},{status:503})},setInterval(fn,ms){timer=fn;delay=ms}};
+ const scope={document:doc,Intl,Date,Number,Map,Error,Math,fetch:async()=>{requests++;return good?Response.json(data):diagnostic?Response.json({status:'unavailable',code:'query_schema'}):Response.json({status:'not_configured'},{status:503})},setInterval(fn,ms){timer=fn;delay=ms}};
  vm.runInNewContext(readFileSync(new URL('../cloudflare-analytics.js',import.meta.url),'utf8'),scope);
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(delay,900000);assert.equal(requests,1);
@@ -64,9 +67,43 @@ test('dashboard shows genuine totals, loads on open and handles unavailable stat
  doc.hidden=true;timer();assert.equal(requests,1);
  doc.hidden=false;good=false;timer();await new Promise(resolve=>setImmediate(resolve));
  assert.equal(requests,2);assert.equal(elements.get('cf-details').hidden,true);assert.equal(elements.get('cf-metrics').children.length,0);assert.match(elements.get('cf-status').textContent,/not connected/);
+ diagnostic=true;timer();await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(requests,3);assert.equal(elements.get('cf-details').hidden,true);assert.equal(elements.get('cf-metrics').children.length,0);assert.match(elements.get('cf-status').textContent,/query_schema/);
 });
 test('HTML includes private traffic panel and versioned script without replacing original website or SoundCloud sources',()=>{
  const h=readFileSync(new URL('../soundcloud-analytics.html',import.meta.url),'utf8');
  for(const id of ['cf-web-analytics','cf-period','cf-refresh','cf-metrics','cf-details','cf-chart','cf-days','cf-pages','cf-countries','cf-devices','cf-sources','website','wa-period','mix-performance','fan-dashboard'])assert.ok(h.includes('id="'+id+'"'),id);
- assert.match(h,/src="\/cloudflare-analytics\.js\?v=1"/);assert.match(h,/src="\/website-analytics\.js\?v=1"/);
+ assert.match(h,/src="\/cloudflare-analytics\.js\?v=2"/);assert.match(h,/src="\/website-analytics\.js\?v=1"/);
+});
+
+test('sanitised diagnostics distinguish HTTP, GraphQL, invalid payload and network failure',async()=>{
+ const cases=[
+  [async()=>new Response('',{status:401}),'upstream_auth'],
+  [async()=>new Response('',{status:429}),'upstream_rate_limit'],
+  [async()=>new Response('',{status:500}),'upstream_http'],
+  [async()=>new Response('<html>Gateway</html>'),'upstream_json'],
+  [async()=>Response.json({data:null,errors:[{message:'does not have access to the path '+env.CF_WEB_ANALYTICS_TOKEN}]}),'query_permission'],
+  [async()=>Response.json({errors:[{message:'cannot request data older than 2678400s'}]}),'query_limit'],
+  [async()=>Response.json({errors:[{message:'Unknown field XYZ'}]}),'query_schema'],
+  [async()=>Response.json({errors:[{message:env.CF_WEB_ANALYTICS_TOKEN}]}),'query_rejected'],
+  [async()=>Response.json({data:{viewer:{accounts:[]}}}),'account_missing'],
+  [async()=>wrap([row({},null)]),'data_invalid'],
+  [async()=>{throw Error(env.CF_WEB_ANALYTICS_TOKEN)},'upstream_network']
+ ];
+ for(const [fetcher,code] of cases){
+  await assert.rejects(cloudflareReport(env,7,now,fetcher),e=>{
+   assert.equal(errorCode(e),code);
+   assert.deepEqual(unavailableReport(e),{status:'unavailable',code});
+   assert.ok(!JSON.stringify(unavailableReport(e)).includes(env.CF_WEB_ANALYTICS_TOKEN));
+   return true;
+  });
+ }
+ assert.equal(graphqlErrorCode([{message:'unknown field foo'}]),'query_schema');
+ assert.deepEqual(unavailableReport(Error(env.CF_WEB_ANALYTICS_TOKEN)),{status:'unavailable',code:'internal_error'});
+});
+test('diagnostic endpoint returns structured failures rather than a 502 gateway response after auth',()=>{
+ const h=readFileSync(new URL('../functions/api/mix-admin/cloudflare-analytics.js',import.meta.url),'utf8');
+ assert.match(h,/return reply\(200,unavailableReport\(error\)\)/);
+ assert.ok(h.indexOf('await authorized(request,env)')<h.indexOf('return reply(200,unavailableReport'));
+ assert.ok(!h.includes('reply(502'));
 });

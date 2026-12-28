@@ -7,6 +7,22 @@ const fmt=n=>Number.isSafeInteger(n)&&n>=0?n.toLocaleString('en-GB'):'—';
 const when=v=>new Date(v).toLocaleString('en-GB',{timeZone:'Europe/London',dateStyle:'medium',timeStyle:'short'});
 const region=new Intl.DisplayNames(['en-GB'],{type:'region'});
 let serial=0,busy=false;
+const diagnostics={
+  upstream_auth:'Cloudflare rejected the API token or its permissions.',
+  upstream_rate_limit:'Cloudflare is rate limiting requests.',
+  upstream_http:'Cloudflare returned an upstream HTTP error.',
+  upstream_timeout:'Cloudflare did not respond in time.',
+  upstream_network:'The server could not reach Cloudflare.',
+  upstream_json:'Cloudflare returned an unexpected response format.',
+  query_permission:'Cloudflare denied access to the analytics query.',
+  query_limit:'Cloudflare rejected the reporting range or query limits.',
+  query_schema:'Cloudflare rejected the query fields or syntax.',
+  query_rejected:'Cloudflare rejected the analytics query.',
+  account_missing:'Cloudflare did not return the requested account.',
+  data_incomplete:'The report exceeded the safe result limit.',
+  data_invalid:'Cloudflare returned incomplete or invalid analytics rows.',
+  internal_error:'An unexpected server error occurred.'
+};
 function card(label,value,note){
   const c=make('div',null,'card');c.append(make('span',label),make('strong',fmt(value)),make('small',note));$('cf-metrics').append(c);
 }
@@ -44,10 +60,15 @@ async function load(){
   $('cf-status').textContent='Loading Cloudflare website traffic…';$('cf-metrics').replaceChildren();$('cf-details').hidden=true;
   try{
     const res=await fetch('/api/mix-admin/cloudflare-analytics?period='+period,{cache:'no-store'});
-    const data=await res.json();
+    let data;
+    try{data=await res.json();}catch{
+      if(id===serial)$('cf-status').textContent='Cloudflare reporting unavailable (HTTP '+res.status+'; unexpected response). Try refreshing or open Cloudflare.';
+      return;
+    }
     if(id!==serial)return;
     if(!res.ok||data.status!=='ok'){
-      $('cf-status').textContent=data.status==='not_configured'?'Cloudflare reporting is not connected in this environment.':'Cloudflare reporting is temporarily unavailable. Try the 7-day period or open Cloudflare.';
+      const code=Object.hasOwn(diagnostics,data?.code)?data.code:null;
+      $('cf-status').textContent=data?.status==='not_configured'?'Cloudflare reporting is not connected in this environment.':code?diagnostics[code]+' ('+code+')':'Cloudflare reporting unavailable (HTTP '+res.status+'). Try refreshing or open Cloudflare.';
       return;
     }
     if(data.period!==period||!Array.isArray(data.daily)||!Number.isFinite(data.pageViews)||!Number.isFinite(data.visits)||!Number.isFinite(Date.parse(data.start))||!Number.isFinite(Date.parse(data.end))||Date.parse(data.end)-Date.parse(data.start)>31*86400000||Date.parse(data.end)<Date.parse(data.start))throw Error('Invalid data');
