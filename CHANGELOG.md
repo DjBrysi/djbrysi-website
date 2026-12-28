@@ -2,6 +2,12 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased - undo for Mark time (issue #46, Claude)
+- In "Edit tracklist", pressing Mark time shows an "Undo time" button on that row. It puts back the previous start time, or blank, along with any "check this" marker. Press it again to step back through several presses.
+- Typing a start time, or a move that swaps times between rows, clears the undo for the rows affected, so undo never overwrites newer work.
+- Nothing is saved to the website until Save tracklist is pressed. Tests: tests/mark-time-undo.test.mjs added.
+- Owner approved the release on 28 December. Live check to be recorded on issue #46.
+
 ## Unreleased - remove the Artwork choice when uploading (issue #46, Claude)
 - The "Artwork" list is gone from the upload form. A recording uploaded without a front cover uses the Brysi logo. Existing recordings and "Edit details" are not changed.
 - Opening "Edit details" or "Edit tracklist" closes whichever of them was open, on any recording. Unsaved typing is kept in the closed panel.
