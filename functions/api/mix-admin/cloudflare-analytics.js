@@ -7,10 +7,12 @@ const idPattern=/^[a-f0-9]{32}$/i;
 const hosts=['www.djbrysi.co.uk','djbrysi.co.uk'];
 const cache=new Map();
 const reply=(status,body)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
-const QUERY=`query BrysiWebAnalytics($account:String!, $site:String!, $start:Time!, $end:Time!) {
- viewer { accounts(filter:{accountTag:$account}) {
-  rows:rumPageloadEventsAdaptiveGroups(limit:5000,filter:{AND:[
-   {siteTag:$site},{datetime_geq:$start},{datetime_lt:$end},{bot:0},
+// IDs are validated hex and timestamps are locally generated; JSON quoting avoids
+// differences in the provider's GraphQL variable scalar names.
+const query=(account,site,start,end)=>`query BrysiWebAnalytics {
+ viewer { accounts(filter:{accountTag:${JSON.stringify(account)}}) {
+  rows:rumPageloadEventsAdaptiveGroups(limit:5000,orderBy:[count_DESC],filter:{AND:[
+   {siteTag:${JSON.stringify(site)}},{datetime_geq:${JSON.stringify(start)}},{datetime_lt:${JSON.stringify(end)}},{bot:0},
    {OR:[{requestHost:"www.djbrysi.co.uk"},{requestHost:"djbrysi.co.uk"}]}
   ]}) {
    count sum { visits } avg { sampleInterval }
@@ -18,6 +20,20 @@ const QUERY=`query BrysiWebAnalytics($account:String!, $site:String!, $start:Tim
   }
  } }
 }`;
+class ReportError extends Error {
+  constructor(code){super(code);this.code=code;}
+}
+const fail=code=>{throw new ReportError(code)};
+const allowedCodes=new Set(['upstream_auth','upstream_rate_limit','upstream_http','upstream_timeout','upstream_network','upstream_json','query_permission','query_limit','query_schema','query_rejected','account_missing','data_incomplete','data_invalid','internal_error']);
+export function errorCode(error){return error instanceof ReportError&&allowedCodes.has(error.code)?error.code:'internal_error';}
+export function graphqlErrorCode(errors){
+  const message=(Array.isArray(errors)?errors:[]).map(e=>typeof e?.message==='string'?e.message:'').join(' ').toLowerCase();
+  if(/permission|not authori[sz]ed|unauthori[sz]ed|not have access|access denied|forbidden|authentication/.test(message))return 'query_permission';
+  if(/older than|duration|time range|time interval|limit|too many|maximum|maxpage|maxnumber|quota/.test(message))return 'query_limit';
+  if(/unknown (?:field|argument|type)|cannot query field|not defined|invalid (?:field|argument|type)|syntax|expected type|validation|variable|does not exist/.test(message))return 'query_schema';
+  return 'query_rejected';
+}
+export function unavailableReport(error){return {status:'unavailable',code:errorCode(error)};}
 const safeNumber=n=>Number.isFinite(n)&&n>=0&&n<=Number.MAX_SAFE_INTEGER;
 const add=(map,key,n)=>map.set(key,(map.get(key)||0)+n);
 const breakdown=(map,max=10)=>[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,max).map(([label,value])=>({label,value:Math.round(value)}));
@@ -39,20 +55,21 @@ function sourceLabel(value){
   return hosts.includes(value.toLowerCase())?'Internal navigation':value.toLowerCase();
 }
 export function aggregate(rows,start,end){
-  if(!Array.isArray(rows)||rows.length>=LIMIT)throw Error('incomplete');
+  if(!Array.isArray(rows))fail('data_invalid');
+  if(rows.length>=LIMIT)fail('data_incomplete');
   let views=0,visits=0,sampled=false;
   const days=new Map(),pages=new Map(),countries=new Map(),devices=new Map(),sources=new Map();
   for(const row of rows){
     const d=row?.dimensions;
     if(!d||!hosts.includes(d.requestHost)||excludedPath(d.requestPath))continue;
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||d.date<start.slice(0,10)||d.date>end.slice(0,10)||!safeNumber(row.count)||!safeNumber(row.sum?.visits)||!Number.isFinite(row.avg?.sampleInterval))throw Error('invalid row');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||d.date<start.slice(0,10)||d.date>end.slice(0,10)||!safeNumber(row.count)||!safeNumber(row.sum?.visits)||!Number.isFinite(row.avg?.sampleInterval))fail('data_invalid');
     views+=row.count;visits+=row.sum.visits;sampled||=row.avg.sampleInterval>1;
     add(days,d.date,row.count);add(pages,pageLabel(d.requestPath),row.count);
     add(countries,/^[A-Z]{2}$/i.test(d.countryName||'')?d.countryName.toUpperCase():'Unknown',row.count);
     add(devices,typeof d.deviceType==='string'&&/^[a-z0-9 -]{1,40}$/i.test(d.deviceType)?d.deviceType:'Unknown',row.count);
     add(sources,sourceLabel(d.refererHost),row.count);
   }
-  if(!safeNumber(views)||!safeNumber(visits))throw Error('invalid total');
+  if(!safeNumber(views)||!safeNumber(visits))fail('data_invalid');
   return {visits:Math.round(visits),pageViews:Math.round(views),sampled,daily:[...days].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value:Math.round(value)})),pages:breakdown(pages),countries:breakdown(countries),devices:breakdown(devices),sources:breakdown(sources)};
 }
 export async function cloudflareReport(env,period,now=new Date(),fetcher=fetch){
@@ -60,30 +77,47 @@ export async function cloudflareReport(env,period,now=new Date(),fetcher=fetch){
   if(!token||!idPattern.test(account||'')||!idPattern.test(site||''))return {status:'not_configured'};
   if(![7,30].includes(period))throw Error('invalid period');
   const end=now.toISOString().replace(/\.\d{3}Z$/,'Z'),start=new Date(now.valueOf()-period*DAY).toISOString().replace(/\.\d{3}Z$/,'Z');
-  const response=await fetcher(API,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:QUERY,variables:{account,site,start,end}}),redirect:'error',signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw Error('upstream response');
-  const payload=await response.json();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),15000);
+  let payload;
+  try{
+    let response;
+    try{
+      response=await fetcher(API,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:query(account,site,start,end)}),redirect:'error',signal:controller.signal});
+    }catch{fail(controller.signal.aborted?'upstream_timeout':'upstream_network');}
+    if(!response.ok){
+      if(response.status===401||response.status===403)fail('upstream_auth');
+      if(response.status===429)fail('upstream_rate_limit');
+      fail('upstream_http');
+    }
+    try{payload=await response.json();}catch{fail(controller.signal.aborted?'upstream_timeout':'upstream_json');}
+  }finally{clearTimeout(timer);}
+  if(payload?.errors?.length)fail(graphqlErrorCode(payload.errors));
   const accounts=payload?.data?.viewer?.accounts;
-  if(payload?.errors?.length||!Array.isArray(accounts)||accounts.length!==1)throw Error('upstream data');
+  if(!Array.isArray(accounts)||accounts.length!==1)fail('account_missing');
   return {status:'ok',period,start,end,updated:now.toISOString(),...aggregate(accounts[0].rows,start,end)};
 }
 export async function onRequestGet({request,env}){
   // Always check owner authentication before any cache lookup or API request.
   if(!await authorized(request,env))return reply(403,{error:'Admin only'});
-  if(deployment(request,env)!=='production')return reply(503,{status:'not_configured'});
+  if(deployment(request,env)!=='production')return reply(200,{status:'not_configured'});
   const period=Number(new URL(request.url).searchParams.get('period')||'7');
   if(![7,30].includes(period))return reply(400,{error:'Invalid reporting period'});
   const now=new Date();
   const key=period+':'+env.CF_WEB_ANALYTICS_ACCOUNT_ID+':'+env.CF_WEB_ANALYTICS_SITE_TAG;
   try{
-    if(!env.CF_WEB_ANALYTICS_TOKEN)return reply(503,{status:'not_configured'});
+    if(!env.CF_WEB_ANALYTICS_TOKEN)return reply(200,{status:'not_configured'});
     const existing=cache.get(key);
     if(existing&&now.valueOf()-Date.parse(existing.updated)<TTL)return reply(200,existing);
     const data=await cloudflareReport(env,period,now);
-    if(data.status!=='ok')return reply(503,data);
+    if(data.status!=='ok')return reply(200,data);
     // Isolate-local, best-effort cache; never persisted or placed in a shared HTTP cache.
     if(cache.size>=4)cache.clear();
     cache.set(key,data);
     return reply(200,data);
-  }catch{return reply(502,{status:'unavailable'});}
+  }catch(error){
+    // Report retrieval succeeded, but upstream data is unavailable. Do not use a 5xx
+    // response that the edge may replace with an HTML gateway page. Never return raw errors.
+    return reply(200,unavailableReport(error));
+  }
 }
