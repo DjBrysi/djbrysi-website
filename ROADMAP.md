@@ -29,7 +29,7 @@ Baseline: 23 December 2026, main at 736c13b01c2a0b444a1f9c33988ed2abf0a6d925 bef
 | P2 | [#51](https://github.com/DjBrysi/djbrysi-website/issues/51) | Brysi in Numbers: supported public music stats, cached refresh, popular/trending discovery where data supports it; keep private analytics protected. |
 | P3 | [#52](https://github.com/DjBrysi/djbrysi-website/issues/52) | Owner chose an installable website over app stores (no new fees). First version released (PRs #74 and #75): install card, header button, icons, offline page and lock-screen controls, confirmed working on the owner’s phone. Next: test on an iPhone. Later, if wanted: "Brysi is live" notifications and music that carries on between pages. |
 
-| P2 | [#68](https://github.com/DjBrysi/djbrysi-website/issues/68) | About Me and Friends refresh released in PR #69 with tribute to Madjicman; standard homepage verified. Owner-supplied logos released in PR #71 and verified live; mobile visual checks remain outstanding. |
+| P2 | [#68](https://github.com/DjBrysi/djbrysi-website/issues/68) | About Me and Friends refresh released in PR #69 with tribute to Madjicman; standard homepage verified. Owner-supplied logos released in PR #71 and verified live; consistent cards merged in PR #73. Full-width About layout prepared in PR #92; preview and production approval pending. Mobile visual checks remain outstanding. |
 
 ### Owner content tasks
 
