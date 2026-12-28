@@ -24,7 +24,7 @@ class ReportError extends Error {
   constructor(code){super(code);this.code=code;}
 }
 const fail=code=>{throw new ReportError(code)};
-const allowedCodes=new Set(['upstream_auth','upstream_rate_limit','upstream_http','upstream_timeout','upstream_network','upstream_json','query_permission','query_limit','query_schema','query_rejected','account_missing','data_incomplete','data_invalid','internal_error']);
+const allowedCodes=new Set(['upstream_auth','upstream_rate_limit','upstream_http','upstream_redirect','upstream_request','upstream_timeout','upstream_network','upstream_json','query_permission','query_limit','query_schema','query_rejected','account_missing','data_incomplete','data_invalid','internal_error']);
 export function errorCode(error){return error instanceof ReportError&&allowedCodes.has(error.code)?error.code:'internal_error';}
 export function graphqlErrorCode(errors){
   const message=(Array.isArray(errors)?errors:[]).map(e=>typeof e?.message==='string'?e.message:'').join(' ').toLowerCase();
@@ -72,7 +72,10 @@ export function aggregate(rows,start,end){
   if(!safeNumber(views)||!safeNumber(visits))fail('data_invalid');
   return {visits:Math.round(visits),pageViews:Math.round(views),sampled,daily:[...days].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,value])=>({date,value:Math.round(value)})),pages:breakdown(pages),countries:breakdown(countries),devices:breakdown(devices),sources:breakdown(sources)};
 }
-export async function cloudflareReport(env,period,now=new Date(),fetcher=fetch){
+// Invoke fetch on the Workers global scope; passing the native function detached
+// can fail with Illegal invocation even though Node's fetch accepts that call.
+const workerFetch=(url,options)=>globalThis.fetch(url,options);
+export async function cloudflareReport(env,period,now=new Date(),fetcher=workerFetch){
   const token=env.CF_WEB_ANALYTICS_TOKEN,account=env.CF_WEB_ANALYTICS_ACCOUNT_ID,site=env.CF_WEB_ANALYTICS_SITE_TAG;
   if(!token||!idPattern.test(account||'')||!idPattern.test(site||''))return {status:'not_configured'};
   if(![7,30].includes(period))throw Error('invalid period');
@@ -83,8 +86,16 @@ export async function cloudflareReport(env,period,now=new Date(),fetcher=fetch){
   try{
     let response;
     try{
-      response=await fetcher(API,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:query(account,site,start,end)}),redirect:'error',signal:controller.signal});
-    }catch{fail(controller.signal.aborted?'upstream_timeout':'upstream_network');}
+      response=await fetcher(API,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:query(account,site,start,end)}),redirect:'manual',signal:controller.signal});
+    }catch(error){
+      if(controller.signal.aborted)fail('upstream_timeout');
+      // Classify only fixed patterns, never expose the raw exception or headers.
+      if(/illegal invocation|incorrect this|invalid.{0,30}(?:header|redirect)|header.{0,30}invalid|bytestring|not a valid.*redirect/i.test(String(error?.message||'')))fail('upstream_request');
+      fail('upstream_network');
+    }
+    // manual mode also works on older Workers compatibility dates. Never follow
+    // a redirect or send the Authorization header to a redirect destination.
+    if(response.status>=300&&response.status<400)fail('upstream_redirect');
     if(!response.ok){
       if(response.status===401||response.status===403)fail('upstream_auth');
       if(response.status===429)fail('upstream_rate_limit');
