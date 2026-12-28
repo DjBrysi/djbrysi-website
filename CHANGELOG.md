@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 28 December — About Me full-width layout (issue #68, PR #92, ChatGPT)
+- Match the homepage graffiti section banners, centre the original uncropped DJ image, expand biography to the full content width and give the existing Madjicman tribute its own panel.
+- Place Friends of Brysi directly after About, preserving all eight cards, artwork, links and biographies.
+- Owner confirmed the preview looks good on mobile and desktop and explicitly approved release on 28 December 2026. Five targeted tests and pre-release CI passed; production merge and live verification evidence tracked in #68 and PR #92.
+
 ## Unreleased - undo for Mark time (issue #46, Claude)
 - In "Edit tracklist", pressing Mark time shows an "Undo time" button on that row. It puts back the previous start time, or blank, along with any "check this" marker. Press it again to step back through several presses.
 - Typing a start time, or a move that swaps times between rows, clears the undo for the rows affected, so undo never overwrites newer work.

@@ -36,3 +36,13 @@ test('all eight cards share a consistent image format and owner-supplied descrip
  assert.match(html,/#friends \.friend-logo img\{[^}]*object-fit:contain/);
  assert.equal((friends.match(/data-soundcloud-profile=/g)||[]).length,5);
 });
+
+test('About uses the standard full-width heading and keeps the original photograph centred and uncropped',()=>{
+ assert.match(about,/<header class="section-heading">[\s\S]*?<\/header>\s*<div class="about-copy"><img[^>]+class="dj-photo"[^>]+src="brysi-dj\.png\?v=20261014-15"[^>]*>/);
+ assert.match(html,/#about\.about-section\{display:block\}/);
+ assert.match(html,/#about \.dj-photo\{[^}]*width:min\(100%,420px\)[^}]*height:auto[^}]*object-fit:contain[^}]*margin:0 auto/);
+ assert.match(about,/<aside class="about-tribute" aria-labelledby="madjicman-tribute"><h3 id="madjicman-tribute">In memory of Madjicman<\/h3>[\s\S]*?Jay Stevens \(Madjicman\)[\s\S]*?<\/aside>/);
+ assert.ok(html.indexOf(about)<html.indexOf(friends));
+ assert.match(about,/05 \/ BEHIND THE DECKS/);
+ assert.match(friends,/06 \/ THE CREW/);
+});
