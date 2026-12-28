@@ -42,3 +42,31 @@ test('protected route and overview links are preserved; no public analytics endp
  assert.match(html,/noindex,nofollow/);assert.match(html,/https:\/\/dash\.cloudflare\.com\//);assert.match(script,/\/api\/mix-admin\/website-analytics\?period=/);
  assert.doesNotMatch(script,/innerHTML/);
 });
+
+test('website browser script renders actual fixture values and ignores stale responses',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ class Node {
+  constructor(tag){this.tag=tag;this.textContent='';this.children=[];this.style={};this.events={};this.classList={add(){}};}
+  append(...nodes){this.children.push(...nodes)}
+  replaceChildren(...nodes){this.children=nodes}
+  addEventListener(name,fn){this.events[name]=fn}
+ }
+ const nodes=new Map();
+ const get=id=>{if(!nodes.has(id))nodes.set(id,new Node(id));return nodes.get(id)};
+ get('wa-period').value='7';
+ const bridge={data:{},publish(k,v){this.data[k]=v}};
+ const pending=[];
+ const ctx={document:{getElementById:get,createElement:tag=>new Node(tag),dispatchEvent(){}},window:{brysiPerformance:bridge},Event:class{},fetch:url=>new Promise(resolve=>pending.push({url,resolve}))};
+ runInNewContext(readFileSync(new URL('../website-analytics.js',import.meta.url),'utf8'),ctx);
+ const result=(period,start)=>({period,start,end:'2026-12-28',updated:'2026-12-28T12:00:00Z',homepageLoads:5,daily:[{day:start,n:5}],members:2,joined:1,mixes:0,sessions:1,listeners:1});
+ const respond=(i,data,status=200)=>pending[i].resolve({ok:status===200,json:async()=>data});
+ const tick=()=>new Promise(resolve=>setImmediate(resolve));
+ assert.match(pending[0].url,/period=7$/);
+ get('wa-period').value='30';get('wa-period').events.change();assert.match(pending[1].url,/period=30$/);
+ respond(1,result(30,'2026-11-29'));await tick();
+ assert.equal(bridge.data.website.period,30);assert.equal(get('website').children.length,6);assert.equal(get('wa-rows').children.length,30);assert.match(get('wa-coverage').textContent,/1 of 30/);
+ respond(0,result(7,'2026-12-22'));await tick();assert.equal(bridge.data.website.period,30);
+ get('wa-refresh').events.click();respond(2,{},503);await tick();
+ assert.equal(bridge.data.website,null);assert.equal(get('website').children.length,0);assert.match(get('website-status').textContent,/unavailable/);
+ get('wa-period').value='90';get('wa-period').events.change();respond(3,result(90,'2026-09-30'));await tick();assert.equal(get('wa-rows').children.length,90);assert.equal(bridge.data.website.period,90);
+});
