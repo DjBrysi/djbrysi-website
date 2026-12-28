@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — Cloudflare reporting diagnostics (issue #51)
+- Owner screenshot confirmed the authenticated traffic endpoint returned HTTP 502 after Phase 2 deployment. Exact upstream cause remains unverified.
+- Prepare validated GraphQL literal arguments, explicit group order, bounded timeout, and safe error classifications. Return structured unavailable states rather than gateway errors; retain owner-only access, secret isolation, production gate and no-store responses. Do not display fake zeros.
+- Nine targeted Node tests and changed JS syntax checks passed locally. Await review, explicit production approval, deployment and owner-side live verification.
+
 ## 28 December — private Cloudflare traffic reporting (issue #51, PR #95, ChatGPT)
 - Add a separate Cloudflare traffic panel to the Analytics Centre: rolling 7/30-day visits and page views, daily UTC breakdown, top public pages, country, device and referrer domain counts. Auto-refresh while visible every 15 minutes; short isolate-local cache. Excludes known bots, development hostnames and known admin/private paths; cannot identify the owner’s own public-site visits. Arbitrary page paths grouped as Other public pages, never returned verbatim.
 - Server-only read token and property configuration, existing owner JWT authentication and production gate; responses private/no-store. No new tracking or database changes. Missing credentials, upstream errors or capped group results show unavailable rather than fabricated zero counts.
