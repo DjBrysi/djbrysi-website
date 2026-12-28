@@ -2,6 +2,12 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — Brysi Analytics Centre phase 1 (issue #51, draft PR #93, ChatGPT)
+- Consolidate the protected SoundCloud performance dashboard with an adjacent website/Club activity section, navigation shortcuts and Control Centre label. Preserve existing SoundCloud, supporter and live-set views and branding.
+- Read existing homepage loads and member/request/session aggregates for 7, 30 or 90 UTC calendar dates (including partial today); active members are a current total. Missing daily rows are not zero-filled, and retained sessions are not historical sign-in counts or unique visitors.
+- Cloudflare reporting remains a separate signed-in dashboard; no Cloudflare credential/configuration, new telemetry, schema changes, public stats or access changes. Native player listening and Search Console are later work.
+- Six targeted Node tests and changed JS syntax checks passed locally, including SQLite-boundary/coverage tests, unauthenticated access rejection and a mocked DOM period/refresh/error test. Chromium executable unavailable locally, so desktop/mobile visual and signed-in preview checks remain outstanding. Not merged or deployed.
+
 ## 28 December — About Me full-width layout (issue #68, PR #92, ChatGPT)
 - Match the homepage graffiti section banners, centre the original uncropped DJ image, expand biography to the full content width and give the existing Madjicman tribute its own panel.
 - Place Friends of Brysi directly after About, preserving all eight cards, artwork, links and biographies.
