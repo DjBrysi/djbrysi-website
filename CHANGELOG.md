@@ -2,8 +2,8 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
-## Unreleased — Workers fetch compatibility (issue #51)
-- Owner confirmed the deployed dashboard reports upstream_network. Use a global-receiver-preserving fetch wrapper and manual redirect handling for older Workers compatibility dates; reject redirects without forwarding credentials. Add sanitized request/redirect states and regression fixtures modelling Workers runtime requirements. Eleven targeted Node tests and changed JS syntax checks passed locally; tests model the runtime receiver and redirect requirements but do not call the live API. Actual production data remains unverified; release awaits explicit approval.
+## 29 December — Workers fetch compatibility (issue #51, PR #98)
+- Owner confirmed the deployed dashboard reports upstream_network. Use a global-receiver-preserving fetch wrapper and manual redirect handling for older Workers compatibility dates; reject redirects without forwarding credentials. Add sanitized request/redirect states and regression fixtures modelling Workers runtime requirements. Eleven targeted Node tests and changed JS syntax checks passed locally; tests model the runtime receiver and redirect requirements but do not call the live API. Owner explicitly approved PR #98; merged as 231fdd4. Pre/post-merge CI passed, Cloudflare Pages production deployment succeeded at 00:01 UTC. Owner screenshot at 00:02 UK confirmed real 7-day sampled traffic totals, daily chart and page/country breakdowns on protected production dashboard. Private figures omitted. 30-day and mobile acceptance checks remain outstanding.
 
 ## 28 December — Cloudflare reporting diagnostics (issue #51, PR #97)
 - Owner screenshot confirmed the authenticated traffic endpoint returned HTTP 502 after Phase 2 deployment. Exact upstream cause remains unverified.
