@@ -10,6 +10,8 @@ let serial=0,busy=false;
 const diagnostics={
   upstream_auth:'Cloudflare rejected the API token or its permissions.',
   upstream_rate_limit:'Cloudflare is rate limiting requests.',
+  upstream_redirect:'Cloudflare unexpectedly redirected the API request.',
+  upstream_request:'The server could not construct the Cloudflare API request.',
   upstream_http:'Cloudflare returned an upstream HTTP error.',
   upstream_timeout:'Cloudflare did not respond in time.',
   upstream_network:'The server could not reach Cloudflare.',
