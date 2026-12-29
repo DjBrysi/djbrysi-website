@@ -1,0 +1,78 @@
+name: Analytics Operator connection test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: analytics-operator-test
+    steps:
+      - name: Read-only authenticated connection check
+        env:
+          OPERATOR_CLIENT_ID: ${{ secrets.ANALYTICS_OPERATOR_CLIENT_ID }}
+          OPERATOR_CLIENT_SECRET: ${{ secrets.ANALYTICS_OPERATOR_CLIENT_SECRET }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.error
+          import urllib.request
+          
+          URL = "https://www.djbrysi.co.uk/api/analytics-operator/soundcloud-insights"
+          MAX_BODY = 2 * 1024 * 1024
+          
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          
+          def request(opener, headers):
+              req = urllib.request.Request(URL, headers=headers, method="GET")
+              try:
+                  with opener.open(req, timeout=20) as response:
+                      status = response.status
+                      if status != 200:
+                          return status, None
+                      body = response.read(MAX_BODY + 1)
+                      if len(body) > MAX_BODY:
+                          return status, None
+                      return status, json.loads(body)
+              except urllib.error.HTTPError as error:
+                  status = error.code
+                  error.close()
+                  return status, None
+              except Exception:
+                  return None, None
+          
+          def main():
+              client_id = os.environ.get("OPERATOR_CLIENT_ID", "")
+              client_secret = os.environ.get("OPERATOR_CLIENT_SECRET", "")
+              if not client_id or not client_secret:
+                  print("FAIL: approved environment credentials are not configured.")
+                  return 1
+              opener = urllib.request.build_opener(NoRedirect())
+              status, _ = request(opener, {})
+              if status not in (302, 401, 403):
+                  print("FAIL: unauthenticated denial not established; authenticated request not attempted.")
+                  return 1
+              print("PASS: unauthenticated request denied.")
+              status, result = request(opener, {
+                  "CF-Access-Client-Id": client_id,
+                  "CF-Access-Client-Secret": client_secret,
+                  "Accept": "application/json",
+              })
+              if status != 200:
+                  print("FAIL: authenticated request did not return HTTP 200.")
+                  return 1
+              if not isinstance(result, dict) or not isinstance(result.get("imports"), list):
+                  print("FAIL: authenticated response was not an Insights report envelope.")
+                  return 1
+              print("PASS: authenticated read succeeded. No report content or credentials logged; no write performed.")
+              return 0
+          
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY
