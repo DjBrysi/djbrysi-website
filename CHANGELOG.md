@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — Analytics Operator connection diagnostics (issue #51, PR #103)
+- Owner-approved 29 December test passed anonymous denial but authenticated read did not return HTTP 200. No report content logged or writes attempted. Operator flag reset to 0 and production redeployed successfully on the same revision.
+- Align dedicated JWT certificate fetch with previously proven Workers manual redirect mode, rejecting redirects without following. Keep all signature and service identity checks; provide numeric HTTP status and bounded fixed error classifications only in runner logs. Five local Node tests and eight mocked runner scenarios passed; full CI pending. Exact live cause unverified. Release and another temporary live check require owner approval.
+
 ## 29 December — one-off Analytics Operator connection test (issue #51, PR #102)
 - Manual GitHub Actions workflow restricted to main and dedicated environment; exact HTTPS GET only, redirect rejection, verifies unauthenticated denial before authenticated read, pass/fail only with no report data or secrets logged. Local YAML/Python validation and mock checks passed; pre/post CI and preview deploy passed. Owner approved workflow release; merged 134cd0c and Pages production deployment succeeded at 01:04 UTC. Workflow not run; environment secrets and activation not configured. Dedicated Access application/policy and short-lived service token created with owner approval. No flag change, no read/write performed, authorised source remains unavailable.
 
