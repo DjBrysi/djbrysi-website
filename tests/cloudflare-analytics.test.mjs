@@ -11,7 +11,7 @@ function row(overrides={},count=4,visits=2,sampleInterval=1){
 const wrap=rows=>Response.json({data:{viewer:{accounts:[{rows}]}}});
 test('uses fixed endpoint, private read token, exact site, bot/host filters and rolling time range',async()=>{
  const result=await cloudflareReport(env,7,now,async(url,options)=>{
-  assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(options.method,'POST');assert.equal(options.redirect,'error');
+  assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');assert.equal(options.method,'POST');assert.equal(options.redirect,'manual');
   assert.equal(options.headers.Authorization,'Bearer '+env.CF_WEB_ANALYTICS_TOKEN);
   const {query}=JSON.parse(options.body);
   assert.match(query,/\{bot:0\}/);assert.match(query,/requestHost:"www\.djbrysi\.co\.uk"/);assert.match(query,/requestHost:"djbrysi\.co\.uk"/);
@@ -73,7 +73,7 @@ test('dashboard shows genuine totals, loads on open and handles unavailable stat
 test('HTML includes private traffic panel and versioned script without replacing original website or SoundCloud sources',()=>{
  const h=readFileSync(new URL('../soundcloud-analytics.html',import.meta.url),'utf8');
  for(const id of ['cf-web-analytics','cf-period','cf-refresh','cf-metrics','cf-details','cf-chart','cf-days','cf-pages','cf-countries','cf-devices','cf-sources','website','wa-period','mix-performance','fan-dashboard'])assert.ok(h.includes('id="'+id+'"'),id);
- assert.match(h,/src="\/cloudflare-analytics\.js\?v=2"/);assert.match(h,/src="\/website-analytics\.js\?v=1"/);
+ assert.match(h,/src="\/cloudflare-analytics\.js\?v=3"/);assert.match(h,/src="\/website-analytics\.js\?v=1"/);
 });
 
 test('sanitised diagnostics distinguish HTTP, GraphQL, invalid payload and network failure',async()=>{
@@ -106,4 +106,28 @@ test('diagnostic endpoint returns structured failures rather than a 502 gateway 
  assert.match(h,/return reply\(200,unavailableReport\(error\)\)/);
  assert.ok(h.indexOf('await authorized(request,env)')<h.indexOf('return reply(200,unavailableReport'));
  assert.ok(!h.includes('reply(502'));
+});
+
+// Model the Workers runtime's strict native fetch receiver and older redirect support.
+test('default request retains global fetch receiver and uses legacy-compatible manual redirect policy',async()=>{
+ const original=globalThis.fetch;
+ let calls=0;
+ try{
+  globalThis.fetch=function(url,opts){
+   assert.equal(this,globalThis,'Workers requires the global receiver');
+   assert.equal(opts.redirect,'manual','older Workers do not support redirect:error');
+   calls++;return Promise.resolve(wrap([row()]));
+  };
+  assert.equal((await cloudflareReport(env,7,now)).pageViews,4);
+  assert.equal(calls,1);
+ }finally{globalThis.fetch=original;}
+});
+test('redirects fail closed without following or leaking authorization',async()=>{
+ let calls=0;
+ await assert.rejects(cloudflareReport(env,7,now,async(url,opts)=>{
+  calls++;assert.equal(opts.redirect,'manual');assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');
+  return new Response(null,{status:302,headers:{Location:'https://example.invalid/'+env.CF_WEB_ANALYTICS_TOKEN}});
+ }),e=>{assert.deepEqual(unavailableReport(e),{status:'unavailable',code:'upstream_redirect'});return true;});
+ assert.equal(calls,1);
+ await assert.rejects(cloudflareReport(env,7,now,async()=>{throw new TypeError('Illegal invocation: '+env.CF_WEB_ANALYTICS_TOKEN)}),e=>{assert.deepEqual(unavailableReport(e),{status:'unavailable',code:'upstream_request'});return true;});
 });
