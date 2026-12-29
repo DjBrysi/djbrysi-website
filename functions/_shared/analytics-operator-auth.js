@@ -20,7 +20,9 @@ export async function analyticsOperatorAuthorized(request,env={}){
     claims.common_name!==client||claims.sub!==''||claims.email!==undefined||
     !Number.isFinite(claims.exp)||claims.exp<=now||!Number.isFinite(claims.iat)||claims.iat>now+60||
     claims.exp<=claims.iat||(claims.nbf!==undefined&&(!Number.isFinite(claims.nbf)||claims.nbf>now)))return false;
-  const response=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error'});if(!response.ok)return false;
+  // Older Workers compatibility dates reject redirect:'error'. Never follow redirects.
+  const response=await globalThis.fetch(issuer+'/cdn-cgi/access/certs',{redirect:'manual'});
+  if(response.status>=300&&response.status<400||!response.ok)return false;
   const keys=await response.json(),jwk=keys.keys?.find(k=>k.kid===header.kid&&k.kty==='RSA');if(!jwk)return false;
   const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
   return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,decode(s),new TextEncoder().encode(h+'.'+p));

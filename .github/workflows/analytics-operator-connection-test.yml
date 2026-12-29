@@ -39,11 +39,27 @@ jobs:
                       body = response.read(MAX_BODY + 1)
                       if len(body) > MAX_BODY:
                           return status, None
-                      return status, json.loads(body)
+                      try:
+                          return status, json.loads(body)
+                      except (ValueError, UnicodeError):
+                          return status, None
               except urllib.error.HTTPError as error:
                   status = error.code
-                  error.close()
-                  return status, None
+                  category = "http_error"
+                  try:
+                      # Only compare bounded, known error envelopes; never log the body.
+                      body = error.read(1025)
+                      if len(body) <= 1024:
+                          payload = json.loads(body)
+                          if payload == {"error": "Analytics operator authentication required"}:
+                              category = "operator_auth_denied"
+                          elif payload == {"error": "Insights import unavailable"}:
+                              category = "report_storage_unavailable"
+                  except Exception:
+                      pass
+                  finally:
+                      error.close()
+                  return status, category
               except Exception:
                   return None, None
           
@@ -65,7 +81,12 @@ jobs:
                   "Accept": "application/json",
               })
               if status != 200:
-                  print("FAIL: authenticated request did not return HTTP 200.")
+                  if status is None:
+                      print("FAIL: authenticated request had no HTTP response (network or timeout).")
+                  else:
+                      # Status is numeric; category is one of the fixed values above, not a response field.
+                      category = result if result in ("operator_auth_denied", "report_storage_unavailable", "http_error") else "http_error"
+                      print(f"FAIL: authenticated request returned HTTP {status}; stage={category}.")
                   return 1
               if not isinstance(result, dict) or not isinstance(result.get("imports"), list):
                   print("FAIL: authenticated response was not an Insights report envelope.")
