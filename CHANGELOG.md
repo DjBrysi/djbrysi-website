@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Pier tracklists from USB file names (issue #48, Claude)
+- Add 84 tracks for 5 releases: Battle of the DJ's (Round 1), Future Anthems 2 and 3, Mikey B 39 disc 1 and Ben T 67 (order from file tags, which have no track 17). Names come from the USB audio files, not a printed sleeve.
+- The 16 other back covers without tracklists were checked by eye; none prints one. Data only.
+
 ## 30 December 2026 — Mikey B 25 cover and Danny Walsh editions joined (issue #48, Claude)
 - Add the correct Mikey B Volume 25 front cover supplied by Bryan, trimmed of black borders. The USB folder held the Ben T 25 sleeve by mistake.
 - Join eight split Danny Walsh tracklists (A7, A8, B1–B6) and the Donk Monkz B4 bonus disc to their A Series / B Series releases, so sleeve and tracks share one entry. A8, B3, B4 and B5 were checked against their sleeves; B4 numbering now follows the sleeve, which skips 11.
