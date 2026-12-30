@@ -1,5 +1,5 @@
 import {authorized} from '../../_shared/admin-auth.js';
-import {MAX_BYTES,json,validId,storageKey,setup,edition,validateTimes,stream,partKey,validPart,partsFor,audioRow,validateManifest,withParts} from '../../_shared/pier-cds.js';
+import {MAX_BYTES,json,validId,storageKey,setup,edition,validateTimes,stream,partKey,validPart,partsFor,audioRow,validateManifest,withParts,privateCover} from '../../_shared/pier-cds.js';
 export async function onRequest({request,env}){
  if(!await authorized(request,env))return json({error:'Administrator authentication required'},403);
  const url=new URL(request.url),id=url.searchParams.get('id');
@@ -8,6 +8,12 @@ export async function onRequest({request,env}){
  if(['POST','PUT'].includes(request.method)&&request.headers.get('Origin')!==url.origin)return json({error:'Invalid origin'},403);
  try{
  await setup(env);
+ const side=url.searchParams.get('cover');
+ if(side!==null){
+  if(!validId(id))return json({error:'Unknown stored CD'},404);
+  const row=await env.CLUB_DB.prepare('SELECT id,dj,volume FROM pier_cd_audio WHERE id=?').bind(id).first();
+  return row?await privateCover(request,env,row,side):json({error:'Unknown stored CD'},404);
+ }
  if(request.method==='GET'||request.method==='HEAD'){
   if(id!==null){if(!validId(id))return json({error:'Not found'},404);const row=await env.CLUB_DB.prepare('SELECT id,bytes FROM pier_cd_audio WHERE id=?').bind(id).first();const audio=row&&await audioRow(env,row,url.searchParams.get('part'));return audio?stream(request,env,audio):json({error:'Not found'},404);}
   if(request.method==='HEAD')return json({error:'Not found'},404);

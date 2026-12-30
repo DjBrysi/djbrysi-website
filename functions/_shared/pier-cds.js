@@ -70,3 +70,42 @@ export function validateManifest(input,tracks){
  return {parts,bytes,timestamps:JSON.stringify(times)};
 }
 export async function withParts(env,rows){const {results}=await env.CLUB_DB.prepare('SELECT cd_id,position,bytes,duration,track_number FROM pier_cd_parts ORDER BY position').all();const map=new Map();for(const {cd_id,...part} of results){if(!map.has(cd_id))map.set(cd_id,[]);map.get(cd_id).push(part);}return rows.map(row=>({...row,parts:map.get(row.id)||[]}));}
+
+// Artwork is release-scoped, owner-only, immutable until an explicit replacement workflow exists.
+export const MAX_COVER_BYTES=10000000;
+export const validCover=side=>side==='front'||side==='back';
+export async function coverKey(row,side){
+ if(!validCover(side))throw Error('Invalid cover side');
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([row.dj,row.volume])));
+ return 'pier-covers/'+Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')+'/'+side;
+}
+export function coverMime(bytes){
+ if(bytes.length>=8&&[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n))return 'image/png';
+ if(bytes.length>=3&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255)return 'image/jpeg';
+ if(bytes.length>=12&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP')return 'image/webp';
+ return null;
+}
+export async function privateCover(request,env,row,side){
+ if(!validCover(side))return json({error:'Invalid cover side'},400);
+ const key=await coverKey(row,side);
+ if(request.method==='GET'||request.method==='HEAD'){
+  const meta=await env.PIER_CD_AUDIO.head(key);
+  if(!meta||meta.size<1||meta.size>MAX_COVER_BYTES||!['image/jpeg','image/png','image/webp'].includes(meta.httpMetadata?.contentType))return json({error:'Cover not stored'},404);
+  const headers={'Content-Type':meta.httpMetadata.contentType,'Content-Length':String(meta.size),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Content-Disposition':'inline'};
+  if(request.method==='HEAD')return new Response(null,{headers});
+  const obj=await env.PIER_CD_AUDIO.get(key,{onlyIf:{etagMatches:meta.etag}});
+  return obj?.body?new Response(obj.body,{headers}):json({error:'Cover unavailable'},404);
+ }
+ if(request.method!=='POST')return json({error:'Method not allowed'},405);
+ const type=request.headers.get('Content-Type'),size=Number(request.headers.get('Content-Length'));
+ if(!['image/jpeg','image/png','image/webp'].includes(type))return json({error:'Choose JPG, PNG or WebP artwork'},415);
+ if(!Number.isSafeInteger(size)||size<1||size>MAX_COVER_BYTES||!request.body)return json({error:'Cover must be between 1 byte and 10 MB'},413);
+ // Read only a bounded amount even if the request length is misleading.
+ const reader=request.body.getReader(),chunks=[];let count=0;
+ try{while(true){const {value,done}=await reader.read();if(done)break;count+=value.byteLength;if(count>size||count>MAX_COVER_BYTES){await reader.cancel();return json({error:'Cover size mismatch'},413);}chunks.push(value);}}finally{reader.releaseLock();}
+ if(count!==size)return json({error:'Cover size mismatch'},400);
+ const bytes=new Uint8Array(count);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+ if(coverMime(bytes)!==type)return json({error:'File signature does not match image type'},415);
+ const obj=await env.PIER_CD_AUDIO.put(key,bytes,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:type},customMetadata:{purpose:'private-pier-release-artwork'}});
+ return obj?json({saved:true,side,visibility:'owner-only'},201):json({error:'Cover already stored; existing original preserved'},409);
+}
