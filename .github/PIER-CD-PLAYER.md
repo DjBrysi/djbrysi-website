@@ -10,3 +10,8 @@
 ## Split import
 - Select release and disc, select up to 40 separate MP3s (90 MB per file), verify filename order and suggested positional tracklist matches. Durations read locally. Tracks retain original files and can play individually or advance sequentially. Gaps may occur at file boundaries; true gapless playback not yet verified.
 - Each upload is staged privately under a batch UUID. The finalise operation verifies all part metadata and creates the CD and track manifest atomically in D1. Failed imports attempt to discard staging objects; interrupted browser sessions may leave private orphan objects for later cleanup. Rights approval and release flag remain mandatory.
+
+## Series import
+- Choose the folder that holds the CD folders. Each folder is matched to an archive release by its USB title. Only single-disc releases with the expected file count are queued; CDs already stored are skipped.
+- Tracks match by position when the counts agree, otherwise by the number in the file name. Unmatched files are stored without a track match.
+- Every CD is stored as a private draft through the existing split-import API. Series import never records permission or enables member playback.
