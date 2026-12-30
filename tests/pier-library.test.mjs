@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,stat} from 'node:fs/promises';
 import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
 const context=vm.createContext({});
@@ -11,6 +11,7 @@ test('series separated without changing edition keys',()=>{
  const result=lib.group(rows);
  assert.equal(result[0].name,'Future Anthems — DJ Welly');
  assert.equal(result.find(g=>g.name==='Ben Trengove').items[0],rows[0]);
+ assert.equal(result.find(g=>g.name==='Klub Klassics — Ben Trengove').items[0],rows[2]);
  assert.equal(result.find(g=>g.name==='Live & special events').items.length,2);
  assert.equal(result.flatMap(g=>Array.from(g.items)).length,rows.length);
 });
@@ -40,4 +41,18 @@ test('USB inventory includes all 195 releases and 264 disc groups without changi
  assert.equal(rows.filter(r=>r.dj==='Ben T').length,70);
  assert.equal(rows.filter(r=>r.usbId==='WP-M039')[0].status.includes('PUBLICATION BLOCKER'),true);
  assert.ok(!JSON.stringify(rows).includes('E:\\\\'));
+});
+
+test('covers are marked lazy before their address is set, so they load on scroll',async()=>{
+ const html=await readFile(new URL('pier-archive.html',root),'utf8'),start=html.indexOf('function coverFrame('),body=html.slice(start,html.indexOf('function sleeveArtwork(',start));
+ const lazy=body.indexOf("img.loading='lazy'"),src=body.indexOf('img.src=small||src');
+ assert.ok(start>=0&&lazy>=0&&src>=0);assert.ok(lazy<src);
+});
+
+test('every archive grid cover has a small version no larger than the original',async()=>{
+ const html=await readFile(new URL('pier-archive.html',root),'utf8'),data=JSON.parse(await readFile(new URL('pier-archive.json',root),'utf8'));
+ const sleeves=JSON.parse(/const sleeveFiles=(\{.*?\})/.exec(html)[1]);let checked=0;
+ for(const r of data.releases){const file=r.frontArtwork||r.backArtwork||sleeves[r.dj+'|'+r.volume];if(!file)continue;
+ const small=await stat(new URL('pier-archive/small/'+file,root)),full=await stat(new URL('pier-archive/artwork/'+file,root));assert.ok(small.size>0&&small.size<=full.size,file);checked++;}
+ assert.ok(checked>=155);assert.ok(html.includes("replace('/artwork/','/small/')"));
 });
