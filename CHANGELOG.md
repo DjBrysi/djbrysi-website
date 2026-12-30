@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Open and close each stored Pier series (issue #48, Claude)
+- Make each series under Stored CDs in the owner-only Upload Centre open and close, with its CD count, plus "Open all" and "Close all".
+- Remember which series are open on this device, and open a series when a new CD is stored in it. Add a test.
+
 ## 30 December 2026 — Remove a stored private Pier CD (issue #48, Claude)
 - Add "Remove CD" to each stored CD in the owner-only Upload Centre. It asks first, names the exact copy, and deletes that copy's audio and track list from private storage.
 - Refuse CDs approved for members until playback is disabled. Keep release artwork. Show when each copy was stored, so duplicates can be told apart. Add tests.
