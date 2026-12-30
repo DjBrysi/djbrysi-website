@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Owner-only test of the Pier member player (issue #48, Claude)
+- Add /mix-admin/pier-test: the live archive page and member player, for the owner only. It plays CDs with a recorded permission while member playback stays off.
+- Reuse the member playback code behind owner sign-in. No change to the public page, public player, member API or streaming switch. Add tests.
+
 ## 30 December 2026 — Bulk import for private Pier CDs (issue #48, Claude)
 - Add "Import a whole series" to the owner-only Pier CD Upload Centre: choose one series folder, check the matches, and store each CD as a private draft.
 - Skip stored, multi-disc, incomplete and blocked releases. Retry short outages, clean up an unfinished CD, and carry on where it stopped.
