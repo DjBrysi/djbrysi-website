@@ -67,6 +67,14 @@ export async function onRequest({request,env}){
   await env.CLUB_DB.prepare('UPDATE pier_cd_audio SET timestamps=? WHERE id=?').bind(ts,row.id).run();return json({saved:true});
  }
  if(d.action==='disable'){await env.CLUB_DB.prepare('UPDATE pier_cd_audio SET approved=0 WHERE id=?').bind(row.id).run();return json({approved:false});}
+ if(d.action==='remove'){
+  if(d.confirm!==true)return json({error:'Confirm the removal'},400);
+  if(row.approved)return json({error:'Disable member playback before removing this CD'},409);
+  // Audio goes first: if anything fails, the CD stays listed and can be removed again. Release artwork is kept.
+  await env.PIER_CD_AUDIO.delete([storageKey(row.id),...(await partsFor(env,row.id)).map(p=>partKey(row.id,p.position))]);
+  await env.CLUB_DB.batch([env.CLUB_DB.prepare('DELETE FROM pier_cd_parts WHERE cd_id=?').bind(row.id),env.CLUB_DB.prepare('DELETE FROM pier_cd_audio WHERE id=?').bind(row.id)]);
+  return json({removed:true});
+ }
  if(d.action==='approve'){
   if(d.confirm!==true||typeof d.evidence!=='string'||!d.evidence.trim()||d.evidence.length>2000)return json({error:'Rights evidence required'},400);
   const parts=await partsFor(env,row.id);
