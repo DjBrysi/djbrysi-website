@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — Pier archive library layout (issue #48, ChatGPT)
+- Group archive release cards by collection, including Future Anthems, Klub Klassics and live/special events. Separate front/back cover frames; existing rear-only artwork stays labelled, missing sides stay unavailable. Add disc-specific tracklist controls without altering catalogue edition keys.
+- Existing member-gated CD player gains disc selection, track names, elapsed CD position and +/-15-second controls. Existing private uploader prioritises split import, shows cumulative track positions and grouped stored drafts, and previews local front/back files without uploading them.
+- No new media, storage/API/database/auth or streaming configuration changes. Owner-reported existing private pilot succeeded; 10 targeted Node tests passed (including seven existing access/manifest tests). Changed scripts parse. Local browser launch failed because Chromium executable is missing; desktop/mobile preview acceptance, real playback regression, separate artwork persistence/import and full CI remain outstanding. Await owner approval before production release.
+
 ## 29 December — full Build Your Own Mix catalogue (issue #47, PR #104)
 - Remove the 100-result cap for all collections and searches; preserve the default duplicate grouping and the Show alternative versions / playable-only options. Batch DOM insertion and reset the results scroll on filter changes. The 30-track mix limit, member preview eligibility and permissions remain unchanged.
 - Four targeted Node tests passed with a 4,976-track synthetic catalogue and mocked DOM; all page inline scripts parse. Full pre-merge CI passed (run 52612730315). Owner explicitly approved production release. Cloudflare preview deployment succeeded; signed-in desktop/mobile and production verification are tracked in #47.
