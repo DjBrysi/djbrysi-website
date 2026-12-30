@@ -124,7 +124,9 @@
           "files": 10,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m050-sleeve.webp",
+      "backArtwork": "wp-m050-sleeve.webp"
     },
     {
       "volume": "8",
@@ -382,7 +384,8 @@
           "files": 18,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m064-front.webp"
     },
     {
       "volume": "22",
@@ -582,7 +585,8 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m160-front.webp"
     },
     {
       "volume": "31",
@@ -676,7 +680,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m163-sleeve.webp",
+      "backArtwork": "wp-m163-sleeve.webp"
     },
     {
       "volume": "34",
@@ -986,7 +992,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m091-sleeve.webp",
+      "backArtwork": "wp-m091-sleeve.webp"
     },
     {
       "volume": "49",
@@ -1011,7 +1019,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m092-sleeve.webp",
+      "backArtwork": "wp-m092-sleeve.webp"
     },
     {
       "volume": "50",
@@ -1036,7 +1046,9 @@
           "files": 16,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m093-sleeve.webp",
+      "backArtwork": "wp-m093-sleeve.webp"
     },
     {
       "volume": "51",
@@ -1061,7 +1073,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m094-sleeve.webp",
+      "backArtwork": "wp-m094-sleeve.webp"
     },
     {
       "volume": "52",
@@ -1207,7 +1221,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m100-sleeve.webp",
+      "backArtwork": "wp-m100-sleeve.webp"
     },
     {
       "volume": "58",
@@ -1468,7 +1484,8 @@
           "files": 17,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m110-front.webp"
     },
     {
       "volume": "68",
@@ -1486,7 +1503,8 @@
           "files": 1,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m111-front.webp"
     },
     {
       "volume": "69",
@@ -1540,7 +1558,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m142-front.webp"
     },
     {
       "volume": "13",
@@ -1558,7 +1577,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m143-front.webp"
     },
     {
       "volume": "9",
@@ -1595,7 +1615,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m140-front.webp"
     },
     {
       "volume": "16",
@@ -1613,7 +1634,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m146-front.webp"
     },
     {
       "volume": "19",
@@ -1628,12 +1650,15 @@
     {
       "volume": "3",
       "dj": "DJ Welly (Live)",
-      "status": "Original rear sleeve supplied"
+      "status": "Original rear sleeve supplied",
+      "frontArtwork": "welly-live-3-front.webp"
     },
     {
       "volume": "1",
       "dj": "DJ Welly (Live)",
-      "status": "13 mix segments from original rear sleeve"
+      "status": "13 mix segments from original rear sleeve",
+      "frontArtwork": "welly-live-1-front.webp",
+      "backArtwork": "welly-live-1-back.webp"
     },
     {
       "volume": "2",
@@ -1656,7 +1681,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m021-front.webp"
     },
     {
       "volume": "2",
@@ -1674,7 +1700,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m022-front.webp"
     },
     {
       "volume": "3",
@@ -1692,7 +1719,8 @@
           "files": 18,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m023-front.webp"
     },
     {
       "volume": "4",
@@ -1710,7 +1738,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m024-front.webp"
     },
     {
       "volume": "5",
@@ -1728,7 +1757,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m025-front.webp"
     },
     {
       "volume": "6",
@@ -1746,7 +1776,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m026-front.webp"
     },
     {
       "volume": "1",
@@ -1784,7 +1815,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m174-front.webp"
     },
     {
       "volume": "6",
@@ -2038,7 +2070,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m118-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -2056,7 +2089,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m156-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -2081,7 +2115,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m157-sleeve.webp",
+      "backArtwork": "wp-m157-sleeve.webp"
     },
     {
       "dj": "Mikey B",
@@ -2401,7 +2437,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m011-front.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2608,7 +2645,9 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m019-sleeve.webp",
+      "backArtwork": "wp-m019-sleeve.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2633,7 +2672,8 @@
           "files": 19,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m020-front.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2737,7 +2777,8 @@
           "files": 20,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m030-front.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2775,7 +2816,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m032-front.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -3005,7 +3047,8 @@
           "files": 1,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m042-front.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -3171,7 +3214,9 @@
           "files": 10,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m123-sleeve.webp",
+      "backArtwork": "wp-m123-sleeve.webp"
     },
     {
       "dj": "B Series / Danny Walsh",
@@ -3239,7 +3284,9 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m126-sleeve.webp",
+      "backArtwork": "wp-m126-sleeve.webp"
     },
     {
       "dj": "B Series / Danny Walsh",
@@ -3264,7 +3311,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m127-sleeve.webp",
+      "backArtwork": "wp-m127-sleeve.webp"
     },
     {
       "dj": "B Series / Danny Walsh",
@@ -3289,7 +3338,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m128-sleeve.webp",
+      "backArtwork": "wp-m128-sleeve.webp"
     },
     {
       "dj": "B Series / Danny Walsh",
@@ -3339,7 +3390,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m130-sleeve.webp",
+      "backArtwork": "wp-m130-sleeve.webp"
     },
     {
       "dj": "Mikey B",
@@ -3501,7 +3554,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m141-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3519,7 +3573,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m144-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3537,7 +3592,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m145-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3555,7 +3611,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m147-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3573,7 +3630,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m148-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3591,7 +3649,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m149-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3609,7 +3668,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m150-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3627,7 +3687,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m151-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3645,7 +3706,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m152-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3663,7 +3725,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m153-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3681,7 +3744,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m154-front.webp"
     },
     {
       "dj": "Mikey B",
@@ -3724,7 +3788,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m164-sleeve.webp",
+      "backArtwork": "wp-m164-sleeve.webp"
     },
     {
       "dj": "Mikey B",
@@ -3749,7 +3815,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m165-sleeve.webp",
+      "backArtwork": "wp-m165-sleeve.webp"
     },
     {
       "dj": "Mikey B",
@@ -3774,7 +3842,9 @@
           "files": 16,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m166-sleeve.webp",
+      "backArtwork": "wp-m166-sleeve.webp"
     },
     {
       "dj": "Mikey B",
@@ -3849,7 +3919,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-m169-sleeve.webp",
+      "backArtwork": "wp-m169-sleeve.webp"
     },
     {
       "dj": "Mikey B",
@@ -3892,7 +3964,8 @@
           "files": 13,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m172-front.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -3910,7 +3983,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m173-front.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4048,7 +4122,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m188-front.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4066,7 +4141,9 @@
           "files": 13,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m189-sleeve.webp",
+      "backArtwork": "wp-m189-sleeve.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4084,7 +4161,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m190-sleeve.webp",
+      "backArtwork": "wp-m190-sleeve.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4102,7 +4181,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m191-sleeve.webp",
+      "backArtwork": "wp-m191-sleeve.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4120,7 +4201,9 @@
           "files": 17,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m192-sleeve.webp",
+      "backArtwork": "wp-m192-sleeve.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4138,7 +4221,9 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m193-sleeve.webp",
+      "backArtwork": "wp-m193-sleeve.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4156,7 +4241,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m194-sleeve.webp",
+      "backArtwork": "wp-m194-sleeve.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -4174,7 +4261,9 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-m195-front.webp",
+      "backArtwork": "wp-m195-back.webp"
     }
   ],
   "tracks": [
