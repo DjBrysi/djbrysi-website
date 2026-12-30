@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Pier tracklists found online (issue #48, Claude)
+- Add 1,162 tracks for 51 releases that had no tracklist. Each is labelled "Found online; not checked against a sleeve".
+- Source: tracklists in the video descriptions of the YouTube channel hardcoreboyish2. Six of its other lists were compared with releases already in the archive and matched apart from small spelling and naming differences.
+- 166 tracks the source could not name are shown as "Not identified". Nine discs whose track count differs from the USB are labelled. Data only; no audio.
+
 ## 30 December 2026 — Pier tracklists from USB file names (issue #48, Claude)
 - Add 84 tracks for 5 releases: Battle of the DJ's (Round 1), Future Anthems 2 and 3, Mikey B 39 disc 1 and Ben T 67 (order from file tags, which have no track 17). Names come from the USB audio files, not a printed sleeve.
 - The 16 other back covers without tracklists were checked by eye; none prints one. Data only.
