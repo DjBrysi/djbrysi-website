@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Mikey B 25 cover and Danny Walsh editions joined (issue #48, Claude)
+- Add the correct Mikey B Volume 25 front cover supplied by Bryan, trimmed of black borders. The USB folder held the Ben T 25 sleeve by mistake.
+- Join eight split Danny Walsh tracklists (A7, A8, B1–B6) and the Donk Monkz B4 bonus disc to their A Series / B Series releases, so sleeve and tracks share one entry. A8, B3, B4 and B5 were checked against their sleeves; B4 numbering now follows the sleeve, which skips 11.
+- Any CD audio previously stored under the dj name "Danny Walsh" or "Donk Monkz!" would need re-linking to the new names; the owner-only store was not inspected.
+
 ## 30 December 2026 — Tracklists from the new Pier sleeves (issue #48, Claude)
 - Add 224 tracks for 14 releases: Future Anthems 19–25, Mikey B 34, 35 and 40, Ben T 7, A10, B7 and Bouncy Anthems Volume 2. Read from the sleeves; Mikey B 34 comes from its USB file tags because the sleeve is too small to read.
 - Sleeve misprints are corrected only where USB file names confirm them. Bonus discs with no printed list stay blank. Data only.
