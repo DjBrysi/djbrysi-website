@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — USB release inventory (issue #48, ChatGPT)
+- Add all 195 USB inventory release groups (264 disc groups, 3,811 audio files), using existing edition keys where possible and appending 92 releases. Retain five previous release rows not matched to USB and all existing tracklist rows. USB-derived edition and disc mappings remain inferred unless explicitly labelled. No filenames, local paths, hashes, new artwork, audio or rights changes committed.
+- Upload centre groups USB releases, displays expected disc counts and file counts, supports four-CD editions and uses labelled CD1/CD2 order even where folder order differs. Older entries are retained separately; Ben T Volume 56 CD 1 retains its production key. Warn on source file-count mismatch. Spanish special no-internet-upload warning retained.
+- Four targeted inventory/layout tests and changed script syntax checks passed. Existing tracklists preserved, not replaced or expanded by this inventory-only change; review and owner release approval pending.
+
 ## Unreleased — private Pier release artwork (issue #48, ChatGPT)
 - Owner can select and permanently save original front/back images against any stored CD of the release. Release-scoped private R2 keys are separate from audio, use validated JPEG/PNG/WebP signatures and 10 MB bounds, and reject overwriting existing original covers. Images remain owner-only: no member or public cover delivery, even with CD streaming enabled. No D1 schema change, rights setting change or media upload performed by the assistant.
 - 13 targeted tests passed, including release-key isolation, authenticated storage/read, immutable original and anonymous/member/foreign-origin rejection. GitHub full CI, deployed-preview interaction and real private storage test still required. Cover replacement and approved member/public artwork delivery remain separate future work. Production release not authorised.

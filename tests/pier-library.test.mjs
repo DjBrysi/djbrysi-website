@@ -26,3 +26,18 @@ test('both pages preserve private/public endpoint boundaries and owner-only stor
  assert.ok(player.includes("api='/api/members/pier-cds'"));assert.ok(!player.includes('/api/mix-admin/'));
  for(const html of [archive,admin])for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
 });
+
+test('USB inventory includes all 195 releases and 264 disc groups without changing pilot keys',async()=>{
+ const data=JSON.parse(await readFile(new URL('pier-archive.json',root),'utf8'));
+ const rows=data.releases.filter(r=>r.usbId);
+ assert.equal(rows.length,195);assert.equal(new Set(rows.map(r=>r.usbId)).size,195);
+ const all=rows.flatMap(r=>r.usbDiscs);assert.equal(all.length,264);assert.equal(new Set(all.map(d=>d.id)).size,264);assert.equal(all.reduce((n,d)=>n+d.files,0),3811);
+ const pilot=rows.find(r=>r.dj==='Ben T'&&r.volume==='56');assert.equal(pilot.usbId,'WP-M099');assert.equal(pilot.usbDiscs.find(d=>d.number==='1').id,'WP-D136');assert.equal(pilot.usbDiscs[0].files,14);
+ assert.equal(rows.find(r=>r.usbId==='WP-M002').usbDiscs.length,4);
+ for(const id of ['WP-M097','WP-M123','WP-M157']){const d=rows.find(r=>r.usbId===id).usbDiscs;assert.equal(d[0].number,'1');assert.equal(d[1].number,'2');assert.equal(d[1].numberInferred,true);}
+ assert.equal(rows.filter(r=>r.dj==='Future Anthems / DJ Welly').length,25);
+ assert.equal(rows.filter(r=>r.dj==='Mikey B'&&/^\d+$/.test(r.volume)).length,40);
+ assert.equal(rows.filter(r=>r.dj==='Ben T').length,70);
+ assert.equal(rows.filter(r=>r.usbId==='WP-M039')[0].status.includes('PUBLICATION BLOCKER'),true);
+ assert.ok(!JSON.stringify(rows).includes('E:\\\\'));
+});
