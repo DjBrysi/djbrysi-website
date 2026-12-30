@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Faster Pier archive covers (issue #48, Claude)
+- Show 155 small covers in the archive grid. Full-size artwork still loads when a release is opened, and is used if a small cover is missing.
+- Name Ben Trengove in the Klub Klassics heading, as printed on the sleeves.
+- Mark covers as lazy before setting their address. Add tests for both changes.
+
 ## 30 December 2026 — Remove two blank Pier entries (issue #48, Claude)
 - Remove the empty "Edition unconfirmed" 19 and 22 placeholders. They had no tracks, artwork or USB copy; Ben T and Mikey B 19 and 22 are unchanged.
 
