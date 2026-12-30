@@ -15,3 +15,7 @@
 - Choose the folder that holds the CD folders. Each folder is matched to an archive release by its USB title. Only single-disc releases with the expected file count are queued; CDs already stored are skipped.
 - Tracks match by position when the counts agree, otherwise by the number in the file name. Unmatched files are stored without a track match.
 - Every CD is stored as a private draft through the existing split-import API. Series import never records permission or enables member playback.
+
+## Owner test
+- /mix-admin/pier-test shows the live archive page and member player to the owner only, using /api/mix-admin/pier-test. Both check the owner Access sign-in.
+- It follows the member rules: only CDs with recorded permission appear. BRYSI_PIER_STREAMING_ENABLED stays off and members still get nothing. A recorded entry is not proof that rights are cleared.
