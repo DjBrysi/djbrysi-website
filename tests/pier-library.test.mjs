@@ -19,10 +19,10 @@ test('numeric CD sorting and cumulative timestamp format',()=>{
  assert.equal(lib.time(3998.54),'66:38');
  assert.equal(lib.time(NaN),'—');
 });
-test('both pages preserve private/public endpoint boundaries and local-only covers',async()=>{
+test('both pages preserve private/public endpoint boundaries and owner-only stored covers',async()=>{
  const archive=await readFile(new URL('pier-archive.html',root),'utf8'),admin=await readFile(new URL('mix-admin/pier-cds.html',root),'utf8'),player=await readFile(new URL('pier-cd-player.js',root),'utf8');
  assert.ok(archive.includes('PierLibrary.group(found)'));assert.ok(archive.includes('Front cover'));assert.ok(archive.includes('Back cover'));assert.ok(archive.includes('aria-pressed'));
- assert.ok(admin.includes("api='/api/mix-admin/pier-cds'"));assert.ok(admin.includes('Artwork selections are previews on this device only'));assert.ok(admin.includes("action:'finalise'"));
+ assert.ok(admin.includes("api='/api/mix-admin/pier-cds'"));assert.ok(admin.includes('Save selected artwork privately'));assert.ok(admin.includes("action:'finalise'"));
  assert.ok(player.includes("api='/api/members/pier-cds'"));assert.ok(!player.includes('/api/mix-admin/'));
  for(const html of [archive,admin])for(const match of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
 });

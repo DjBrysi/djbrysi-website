@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## Unreleased — private Pier release artwork (issue #48, ChatGPT)
+- Owner can select and permanently save original front/back images against any stored CD of the release. Release-scoped private R2 keys are separate from audio, use validated JPEG/PNG/WebP signatures and 10 MB bounds, and reject overwriting existing original covers. Images remain owner-only: no member or public cover delivery, even with CD streaming enabled. No D1 schema change, rights setting change or media upload performed by the assistant.
+- 13 targeted tests passed, including release-key isolation, authenticated storage/read, immutable original and anonymous/member/foreign-origin rejection. GitHub full CI, deployed-preview interaction and real private storage test still required. Cover replacement and approved member/public artwork delivery remain separate future work. Production release not authorised.
+
 ## Unreleased — Pier archive library layout (issue #48, ChatGPT)
 - Group archive release cards by collection, including Future Anthems, Klub Klassics and live/special events. Separate front/back cover frames; existing rear-only artwork stays labelled, missing sides stay unavailable. Add disc-specific tracklist controls without altering catalogue edition keys.
 - Existing member-gated CD player gains disc selection, track names, elapsed CD position and +/-15-second controls. Existing private uploader prioritises split import, shows cumulative track positions and grouped stored drafts, and previews local front/back files without uploading them.
