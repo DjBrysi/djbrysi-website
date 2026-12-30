@@ -129,7 +129,7 @@
     {
       "volume": "8",
       "dj": "Ben T",
-      "status": "Not yet transcribed / audit needed",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M051",
       "usbTitle": "Ben Trengove volume 08",
       "usbCollection": "Ben Trengove",
@@ -142,7 +142,9 @@
           "files": 10,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0235.webp",
+      "backArtwork": "wp-a0235.webp"
     },
     {
       "volume": "9",
@@ -183,7 +185,7 @@
     {
       "volume": "11",
       "dj": "Ben T",
-      "status": "Not yet transcribed / audit needed",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M054",
       "usbTitle": "Ben Trengove volume 11",
       "usbCollection": "Ben Trengove",
@@ -196,7 +198,9 @@
           "files": 1,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0236.webp",
+      "backArtwork": "wp-a0236.webp"
     },
     {
       "volume": "12",
@@ -327,7 +331,7 @@
     {
       "volume": "19",
       "dj": "Ben T",
-      "status": "Not yet transcribed / audit needed",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M062",
       "usbTitle": "Ben Trengove volume 19",
       "usbCollection": "Ben Trengove",
@@ -340,12 +344,13 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0238.webp"
     },
     {
       "volume": "20",
       "dj": "Ben T",
-      "status": "Not yet transcribed / audit needed",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M063",
       "usbTitle": "Ben Trengove volume 20",
       "usbCollection": "Ben Trengove",
@@ -358,7 +363,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0241.webp"
     },
     {
       "volume": "21",
@@ -394,7 +400,8 @@
           "files": 13,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0247.webp"
     },
     {
       "volume": "23",
@@ -412,7 +419,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0249.webp"
     },
     {
       "volume": "24",
@@ -430,7 +438,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0251.webp"
     },
     {
       "volume": "25",
@@ -448,7 +457,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0253.webp"
     },
     {
       "volume": "26",
@@ -466,7 +476,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0255.webp"
     },
     {
       "volume": "27",
@@ -484,7 +495,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0261.webp",
+      "backArtwork": "wp-a0259.webp"
     },
     {
       "volume": "28",
@@ -502,7 +515,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0263.webp",
+      "backArtwork": "wp-a0262.webp"
     },
     {
       "volume": "29",
@@ -520,7 +535,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0269.webp",
+      "backArtwork": "wp-a0267.webp"
     },
     {
       "volume": "30",
@@ -538,7 +555,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0271.webp",
+      "backArtwork": "wp-a0270.webp"
     },
     {
       "volume": "30",
@@ -581,7 +600,8 @@
           "files": 19,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0273.webp"
     },
     {
       "volume": "31",
@@ -674,7 +694,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0279.webp"
     },
     {
       "volume": "35",
@@ -692,7 +713,9 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0281.webp",
+      "backArtwork": "wp-a0280.webp"
     },
     {
       "volume": "36",
@@ -710,7 +733,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0283.webp"
     },
     {
       "volume": "37",
@@ -728,7 +752,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0285.webp",
+      "backArtwork": "wp-a0284.webp"
     },
     {
       "volume": "38",
@@ -746,7 +772,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0287.webp",
+      "backArtwork": "wp-a0286.webp"
     },
     {
       "volume": "39",
@@ -764,7 +792,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0293.webp",
+      "backArtwork": "wp-a0292.webp"
     },
     {
       "volume": "40",
@@ -782,7 +812,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0295.webp",
+      "backArtwork": "wp-a0294.webp"
     },
     {
       "volume": "41",
@@ -800,7 +832,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0297.webp",
+      "backArtwork": "wp-a0296.webp"
     },
     {
       "volume": "42",
@@ -818,7 +852,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0303.webp",
+      "backArtwork": "wp-a0302.webp"
     },
     {
       "volume": "43",
@@ -836,7 +872,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0311.webp",
+      "backArtwork": "wp-a0310.webp"
     },
     {
       "volume": "44",
@@ -854,7 +892,9 @@
           "files": 17,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0313.webp",
+      "backArtwork": "wp-a0312.webp"
     },
     {
       "volume": "45",
@@ -872,7 +912,9 @@
           "files": 18,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0315.webp",
+      "backArtwork": "wp-a0314.webp"
     },
     {
       "volume": "46",
@@ -890,7 +932,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0317.webp",
+      "backArtwork": "wp-a0316.webp"
     },
     {
       "volume": "47",
@@ -915,7 +959,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0319.webp",
+      "backArtwork": "wp-a0318.webp"
     },
     {
       "volume": "48",
@@ -1033,7 +1079,9 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0340.webp",
+      "backArtwork": "wp-a0340.webp"
     },
     {
       "volume": "53",
@@ -1051,7 +1099,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0349.webp",
+      "backArtwork": "wp-a0349.webp"
     },
     {
       "volume": "54",
@@ -1076,7 +1126,9 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0350.webp",
+      "backArtwork": "wp-a0350.webp"
     },
     {
       "volume": "55",
@@ -1101,7 +1153,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0355.webp",
+      "backArtwork": "wp-a0355.webp"
     },
     {
       "volume": "56",
@@ -1126,7 +1180,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0364.webp",
+      "backArtwork": "wp-a0364.webp"
     },
     {
       "volume": "57",
@@ -1176,7 +1232,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0383.webp",
+      "backArtwork": "wp-a0383.webp"
     },
     {
       "volume": "59",
@@ -1201,7 +1259,9 @@
           "files": 11,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0388.webp",
+      "backArtwork": "wp-a0388.webp"
     },
     {
       "volume": "60",
@@ -1226,7 +1286,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0423.webp",
+      "backArtwork": "wp-a0423.webp"
     },
     {
       "volume": "61",
@@ -1251,7 +1313,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0432.webp",
+      "backArtwork": "wp-a0433.webp"
     },
     {
       "volume": "62",
@@ -1276,7 +1340,9 @@
           "files": 16,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0442.webp",
+      "backArtwork": "wp-a0442.webp"
     },
     {
       "volume": "63",
@@ -1301,7 +1367,9 @@
           "files": 16,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0451.webp",
+      "backArtwork": "wp-a0451.webp"
     },
     {
       "volume": "64",
@@ -1326,7 +1394,9 @@
           "files": 16,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0460.webp",
+      "backArtwork": "wp-a0460.webp"
     },
     {
       "volume": "65",
@@ -1351,7 +1421,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0463.webp",
+      "backArtwork": "wp-a0463.webp"
     },
     {
       "volume": "66",
@@ -1376,7 +1448,9 @@
           "files": 18,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0464.webp",
+      "backArtwork": "wp-a0464.webp"
     },
     {
       "volume": "67",
@@ -1502,7 +1576,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0649.webp"
     },
     {
       "volume": "10",
@@ -1676,7 +1751,7 @@
     {
       "volume": "1",
       "dj": "Future Anthems / DJ Welly",
-      "status": "User-supplied sample tracklist",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M171",
       "usbTitle": "wigan pier future anthems 1",
       "usbCollection": "Welly",
@@ -1689,7 +1764,9 @@
           "files": 13,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0657.webp",
+      "backArtwork": "wp-a0655.webp"
     },
     {
       "volume": "4",
@@ -1725,7 +1802,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0751.webp"
     },
     {
       "volume": "8",
@@ -1743,7 +1821,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0772.webp"
     },
     {
       "volume": "9",
@@ -1761,7 +1840,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0778.webp"
     },
     {
       "volume": "11",
@@ -1779,7 +1859,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0669.webp"
     },
     {
       "volume": "12th Birthday 2002",
@@ -1804,7 +1885,9 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0028.webp",
+      "backArtwork": "wp-a0029.webp"
     },
     {
       "volume": "7",
@@ -1822,7 +1905,8 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0762.webp"
     },
     {
       "volume": "12",
@@ -1840,7 +1924,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0675.webp"
     },
     {
       "volume": "13",
@@ -1858,7 +1943,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0679.webp"
     },
     {
       "volume": "A1",
@@ -1876,7 +1962,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0480.webp"
     },
     {
       "volume": "A2",
@@ -1894,7 +1981,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0483.webp"
     },
     {
       "volume": "A3",
@@ -1912,7 +2000,8 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0492.webp"
     },
     {
       "volume": "A4",
@@ -1930,7 +2019,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0498.webp"
     },
     {
       "volume": "A5",
@@ -2046,7 +2136,7 @@
     {
       "dj": "Mikey B",
       "volume": "Rewound Part 1 (1998)",
-      "status": "Partial tracklist from online source.",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M038",
       "usbTitle": "Wigan Pier Rewound Part 1",
       "usbCollection": "Bonus Mixes",
@@ -2059,7 +2149,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0198.webp",
+      "backArtwork": "wp-a0197.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2098,7 +2190,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0040.webp",
+      "backArtwork": "wp-a0040.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2141,12 +2235,14 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0001.webp",
+      "backArtwork": "wp-a0002.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "(Christmas Floor fillas)",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M005",
       "usbTitle": "Wigan Pier (Christmas Floor fillas)",
       "usbCollection": "Bonus Mixes",
@@ -2159,7 +2255,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0006.webp",
+      "backArtwork": "wp-a0005.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2184,7 +2282,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0009.webp",
+      "backArtwork": "wp-a0009.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2227,7 +2327,9 @@
           "files": 14,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0013.webp",
+      "backArtwork": "wp-a0012.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2252,7 +2354,9 @@
           "files": 17,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0014.webp",
+      "backArtwork": "wp-a0014.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2277,7 +2381,9 @@
           "files": 17,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0017.webp",
+      "backArtwork": "wp-a0017.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2300,7 +2406,7 @@
     {
       "dj": "Bonus Mixes",
       "volume": "Battle Of The DJs (Ben T vs Mikey B)",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M012",
       "usbTitle": "Wigan Pier Battle Of The DJs (Ben T vs Mikey B)",
       "usbCollection": "Bonus Mixes",
@@ -2320,12 +2426,14 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0055.webp",
+      "backArtwork": "wp-a0054.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Best Of 2001",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M013",
       "usbTitle": "Wigan Pier Best Of 2001",
       "usbCollection": "Bonus Mixes",
@@ -2345,12 +2453,14 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0065.webp",
+      "backArtwork": "wp-a0062.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Best Of 2002",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M014",
       "usbTitle": "Wigan Pier Best Of 2002",
       "usbCollection": "Bonus Mixes",
@@ -2370,12 +2480,14 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0066.webp",
+      "backArtwork": "wp-a0067.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Best Of 2003",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M015",
       "usbTitle": "Wigan Pier Best Of 2003",
       "usbCollection": "Bonus Mixes",
@@ -2395,12 +2507,14 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0073.webp",
+      "backArtwork": "wp-a0074.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Best Of 2006",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M016",
       "usbTitle": "Wigan Pier Best Of 2006",
       "usbCollection": "Bonus Mixes",
@@ -2420,12 +2534,14 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0085.webp",
+      "backArtwork": "wp-a0085.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Bouncin",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M017",
       "usbTitle": "Wigan Pier Bouncin",
       "usbCollection": "Bonus Mixes",
@@ -2438,12 +2554,14 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0095.webp",
+      "backArtwork": "wp-a0094.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Bouncy Anthems Volume 1",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M018",
       "usbTitle": "Wigan Pier Bouncy Anthems Volume 1",
       "usbCollection": "Bonus Mixes",
@@ -2463,7 +2581,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0101.webp",
+      "backArtwork": "wp-a0100.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2518,7 +2638,7 @@
     {
       "dj": "Bonus Mixes",
       "volume": "Live (13-07-02) Mikey B",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M027",
       "usbTitle": "Wigan Pier Live (13-07-02) Mikey B",
       "usbCollection": "Bonus Mixes",
@@ -2538,7 +2658,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0126.webp",
+      "backArtwork": "wp-a0127.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2581,7 +2703,9 @@
           "files": 13,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0138.webp",
+      "backArtwork": "wp-a0138.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2618,7 +2742,7 @@
     {
       "dj": "Bonus Mixes",
       "volume": "MC Battle Vol 1",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M031",
       "usbTitle": "Wigan Pier MC Battle Vol 1",
       "usbCollection": "Bonus Mixes",
@@ -2631,7 +2755,9 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0159.webp",
+      "backArtwork": "wp-a0159.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2654,7 +2780,7 @@
     {
       "dj": "Bonus Mixes",
       "volume": "NYE 2001",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M033",
       "usbTitle": "Wigan Pier NYE 2001",
       "usbCollection": "Bonus Mixes",
@@ -2674,12 +2800,14 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0162.webp",
+      "backArtwork": "wp-a0161.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "NYE 2002",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M034",
       "usbTitle": "Wigan Pier NYE 2002",
       "usbCollection": "Bonus Mixes",
@@ -2699,12 +2827,14 @@
           "files": 11,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0171.webp",
+      "backArtwork": "wp-a0172.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "NYE 2003",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M035",
       "usbTitle": "Wigan Pier NYE 2003",
       "usbCollection": "Bonus Mixes",
@@ -2724,7 +2854,9 @@
           "files": 12,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0184.webp",
+      "backArtwork": "wp-a0181.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2767,7 +2899,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0194.webp",
+      "backArtwork": "wp-a0194.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2797,7 +2931,7 @@
     {
       "dj": "Bonus Mixes",
       "volume": "Vocal Anthems Vol 1",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M040",
       "usbTitle": "Wigan Pier Vocal Anthems Vol 1",
       "usbCollection": "Bonus Mixes",
@@ -2817,12 +2951,14 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0203.webp",
+      "backArtwork": "wp-a0202.webp"
     },
     {
       "dj": "Bonus Mixes",
       "volume": "Vocal Anthems Vol 2",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M041",
       "usbTitle": "Wigan Pier Vocal Anthems Vol 2",
       "usbCollection": "Bonus Mixes",
@@ -2842,7 +2978,9 @@
           "files": 15,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0207.webp",
+      "backArtwork": "wp-a0204.webp"
     },
     {
       "dj": "Bonus Mixes",
@@ -2892,7 +3030,9 @@
           "files": 18,
           "numberInferred": false
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0224.webp",
+      "backArtwork": "wp-a0224.webp"
     },
     {
       "dj": "Ben T",
@@ -2910,7 +3050,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0275.webp"
     },
     {
       "dj": "Ben T",
@@ -2928,7 +3069,8 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0277.webp"
     },
     {
       "dj": "A Series / Danny Walsh",
@@ -2982,12 +3124,14 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0507.webp",
+      "backArtwork": "wp-a0506.webp"
     },
     {
       "dj": "A Series / Danny Walsh",
       "volume": "A9",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M122",
       "usbTitle": "Wigan pier A9",
       "usbCollection": "Danny Walsh",
@@ -3000,7 +3144,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0513.webp",
+      "backArtwork": "wp-a0512.webp"
     },
     {
       "dj": "A Series / Danny Walsh",
@@ -3782,7 +3928,9 @@
           "files": 13,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0741.webp",
+      "backArtwork": "wp-a0739.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -3800,12 +3948,14 @@
           "files": 14,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0663.webp",
+      "backArtwork": "wp-a0661.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
       "volume": "14",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M184",
       "usbTitle": "wigan pier future anthems 14",
       "usbCollection": "Welly",
@@ -3818,12 +3968,14 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0684.webp",
+      "backArtwork": "wp-a0683.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
       "volume": "15",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M185",
       "usbTitle": "wigan pier future anthems 15",
       "usbCollection": "Welly",
@@ -3836,12 +3988,14 @@
           "files": 16,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0691.webp",
+      "backArtwork": "wp-a0690.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
       "volume": "16",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M186",
       "usbTitle": "wigan pier future anthems 16",
       "usbCollection": "Welly",
@@ -3854,12 +4008,14 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0693.webp",
+      "backArtwork": "wp-a0692.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
       "volume": "17",
-      "status": "USB inventory — release title from folder; tracklist and edition review pending",
+      "status": "Transcribed from original sleeve",
       "usbId": "WP-M187",
       "usbTitle": "wigan pier Future Anthems 17",
       "usbCollection": "Welly",
@@ -3872,7 +4028,9 @@
           "files": 15,
           "numberInferred": true
         }
-      ]
+      ],
+      "frontArtwork": "wp-a0695.webp",
+      "backArtwork": "wp-a0694.webp"
     },
     {
       "dj": "Future Anthems / DJ Welly",
@@ -12823,105 +12981,6 @@
       "verification": "Original rear sleeve; spelling as printed (check ambiguous titles)"
     },
     {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "1",
-      "artist": "Orienta Rhythm",
-      "title": "Pump The Rhythm",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "2",
-      "artist": "Play-Thing",
-      "title": "Into Space",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "3",
-      "artist": "Voltswagon",
-      "title": "Feelin’ Alright",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "4",
-      "artist": "Hi-Gate",
-      "title": "Brother Gonna Work It Out",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "5",
-      "artist": "JDS",
-      "title": "9 Ways",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "6",
-      "artist": "Tall Paul",
-      "title": "Rock Tha House (Fergiemix)",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "7",
-      "artist": "Anjunabeats",
-      "title": "Volume 1",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "8",
-      "artist": "CJ Stone",
-      "title": "Infinity",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "9",
-      "artist": "Sound DeZign",
-      "title": "Happiness",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "10",
-      "artist": "Pamela Fernandez",
-      "title": "Kickin’ In The Beat (2001)",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
-      "volume": "1",
-      "dj": "Future Anthems / DJ Welly",
-      "disc": "1",
-      "number": "11",
-      "artist": "Paul van Dyk",
-      "title": "We Are Alive",
-      "verification": "User-supplied text tracklist; no sleeve verified"
-    },
-    {
       "volume": "4",
       "dj": "Future Anthems / DJ Welly",
       "disc": "1",
@@ -17019,136 +17078,6 @@
       "source": "https://musicbase.net/wigan-pier-volume-29-2rxz475"
     },
     {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "1",
-      "artist": "Klubheads",
-      "title": "Kickin Hard",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "2",
-      "artist": "Invisible Man",
-      "title": "Give A Little Love",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "3",
-      "artist": "Venga Boys",
-      "title": "We Like To Party (Klubbheads Remix)",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "4",
-      "artist": "Boom Boys",
-      "title": "Gunsmoke",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "5",
-      "artist": "DJ Surpreme",
-      "title": "Horns Of Jericho",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "6",
-      "artist": "Loop Da Loop",
-      "title": "Go With The Flow",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "7",
-      "artist": "Pinball",
-      "title": "Party",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "8",
-      "artist": "Phunky Phantom",
-      "title": "Get Up Stand Up",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "9",
-      "artist": "Bad Habit Boys",
-      "title": "Drop The Bass",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "10",
-      "artist": "Funky Choad",
-      "title": "The Ultimate",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "11",
-      "artist": "Black And White Brothers",
-      "title": "Put Your Hands Up In The Air",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "12",
-      "artist": "Future Breeze",
-      "title": "Why Don't You Dance With Me",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
-      "dj": "Mikey B",
-      "volume": "Rewound Part 1 (1998)",
-      "disc": "1",
-      "number": "13",
-      "artist": "Orange + Mercury",
-      "title": "Get On Up",
-      "verification": "Online tracklist; not independently audio-verified",
-      "source": "https://ukbouncehouse.com/viewtopic.php?p=8266"
-    },
-    {
       "dj": "Ben T",
       "volume": "63",
       "disc": "2",
@@ -17237,6 +17166,4758 @@
       "title": "Imagine",
       "verification": "Online tracklist; not independently audio-verified",
       "source": "https://musicbrainz.org/release/1d48c81f-aeee-4d31-b2ab-eeb9edf9daeb"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Mango Maniax",
+      "title": "Hit the Floor",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "DJ Mashup",
+      "title": "Lover 2002",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Noemi",
+      "title": "In My Dreams",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Mark Van Dale",
+      "title": "Something Going On",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "DJ Schwede",
+      "title": "Let the Bass Drum Go",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Unit 5",
+      "title": "Feel the Stars",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Rezonance Q",
+      "title": "Bass Is Bangin'",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Madeline",
+      "title": "Beautiful Child",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Kate Ryan",
+      "title": "Scream for More",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Q Tex",
+      "title": "Power of Love 2002",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Adrima",
+      "title": "I Can't Stand It",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Jesse",
+      "title": "Look at Me Now",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Nick Skitz",
+      "title": "More & More",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "14",
+      "artist": "Quest",
+      "title": "Trying to Get Out",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "(Christmas Floor fillas)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "15",
+      "artist": "DJ Kim",
+      "title": "Jet Lag",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "DJ Schwede",
+      "title": "Here We Go Again",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Bass Heavy",
+      "title": "I Take You to Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Klubbheads",
+      "title": "Big Bass Bomb",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Le Club",
+      "title": "Bang Nine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Warp Brothers",
+      "title": "Phatt Base (Ariel Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Sound De-Zine",
+      "title": "Happiness (Sing a Song Of)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Tall Paul",
+      "title": "Free Base",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Monsoon & Dreamwork",
+      "title": "If I Make You Mine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Bliss Inc.",
+      "title": "Faith 2000",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Pro Tech",
+      "title": "Let the Music Take Control",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Push",
+      "title": "Strange World",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Mauro Picotto",
+      "title": "Lizard",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "O.T. Quartet",
+      "title": "Hold That Sucker Down",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Love Child",
+      "title": "In My Dreams",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Loop 35",
+      "title": "On the Floor",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Groove Coverage",
+      "title": "Hit Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Hani",
+      "title": "Baby Wants a Ride",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Clubstars",
+      "title": "Let the Bass Kick",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "La Rocca",
+      "title": "Bien Venido",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "London Fiesta",
+      "title": "La La",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Rachel Auburn",
+      "title": "Bass Keeps Pumpin",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Fergie",
+      "title": "Deception",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Apollo 440 V's Soul Searcher",
+      "title": "Can't Get Enough",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Battle Of The DJs (Ben T vs Mikey B)",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "De Jure",
+      "title": "Sanctuary",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Flip 'N' Fhil",
+      "title": "Shooting Star",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Bliss Inc.",
+      "title": "Faith",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Sound De-Zine",
+      "title": "Sing a Song of Happiness",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Clubstation",
+      "title": "Pull Over",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Cut Masters",
+      "title": "Front to the Back",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Bass Heavy",
+      "title": "I Take You to Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Barthezz",
+      "title": "On the Move",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Forever",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Rachel Auburn",
+      "title": "Bass Keeps Pumpin'",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Interactive",
+      "title": "Forever Young 2001",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Kumara",
+      "title": "Crash the Party",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "DJ Schwede",
+      "title": "Here We Go Again",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "De-Ja Vu",
+      "title": "Face Down",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "N-Trance",
+      "title": "Set You Free 2001",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Appollo",
+      "title": "Dance (With Me 2Nite)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Junkfood Junkies",
+      "title": "The Journey",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Phlash",
+      "title": "Get a Life",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Groove Collective",
+      "title": "Hit Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Loop 35",
+      "title": "On the Floor",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Ian Van Dhal",
+      "title": "Castles in the Sky",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Paul Van Dyk",
+      "title": "Members of Mayday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Monsoon & Dreamwurx",
+      "title": "If I Make You Mine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "2 Funky 2",
+      "title": "Brothers & Sisters 2001",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "DJ Boozy Woozy",
+      "title": "Jump Around",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "One Long Sausage",
+      "title": "Horny Tape",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Cooper",
+      "title": "Believe in Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Cisco Kid",
+      "title": "Pizzaman",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Sax Brothers",
+      "title": "Careless Whisper",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Stuart",
+      "title": "Free",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Love Inc.",
+      "title": "Superstar",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Rezonance Q",
+      "title": "Someday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Lasgo",
+      "title": "Something",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Shelly",
+      "title": "I Will Follow You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Quest",
+      "title": "On Top",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "DJ Sammy",
+      "title": "Heaven",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Dee Dee",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Porn Kings",
+      "title": "Shake Ya Shimmy",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Lasgo",
+      "title": "Alone",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "La Luna",
+      "title": "Here I Am",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Solid Solution",
+      "title": "The Logical Song",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Milk Inc.",
+      "title": "Walk on Water",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Rozalla",
+      "title": "Everybody's Free",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Ian Van Dahl",
+      "title": "Reason",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Alex 'C'",
+      "title": "Rhythm of the Night",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Divine Inspiration",
+      "title": "The Way",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Agnelli & Nelson",
+      "title": "Everyday 2002",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Nu-NRG",
+      "title": "Dreamland",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Klubheads",
+      "title": "Somebody Scream",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Eyeopener",
+      "title": "Open Your Eyes",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Superstars of Bounce",
+      "title": "Beat Goes Boom",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "QFX",
+      "title": "Freedom",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Maximum Hustler",
+      "title": "Module One",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Piano Pirates",
+      "title": "Make It on My Own",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Space Brothers",
+      "title": "One More Chance",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Quango & Zunie",
+      "title": "Music Is My Life",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Char",
+      "title": "Funkiness of You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Ultrabeat",
+      "title": "Feelin' Fine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Dee Dee",
+      "title": "The One",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Brass Disc",
+      "title": "Make the Beat Pound",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Serio Torcal",
+      "title": "Dee Da Dee",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Monsoon & Dreamwurx",
+      "title": "Get on the Source",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Ultrabeat",
+      "title": "Pretty Green Eyes",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Sosumi",
+      "title": "Feel the Tribute",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Klubrockers",
+      "title": "Feel the Heat",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Northstarz",
+      "title": "What's Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Rezonance Q",
+      "title": "Sweetheart",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Special Dee",
+      "title": "Come With Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Monsoon & Dreamwurx",
+      "title": "Shine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Big Ang",
+      "title": "It's Over Now",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Cheeky Traxx 18",
+      "title": "Blow Ya Mind",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "The Residents",
+      "title": "Popcorn",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "I Got a Feeling",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "13",
+      "artist": "Maximum Spell",
+      "title": "Tell Me Why",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Unknown",
+      "title": "See the Light",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Unknown",
+      "title": "Without You",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Unknown",
+      "title": "Holding Me Kissing Me",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Unknown",
+      "title": "Elysium",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Unknown",
+      "title": "Save Me",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Unknown",
+      "title": "Boogie Tonight",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Unknown",
+      "title": "Crusin",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Unknown",
+      "title": "Shes Like the Wind",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Unknown",
+      "title": "I Adore",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Unknown",
+      "title": "Paradise and Dreams",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Unknown",
+      "title": "Getting Better",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Unknown",
+      "title": "Boken Wings",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Unknown",
+      "title": "Your My Angel",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "14",
+      "artist": "Unknown",
+      "title": "Eyeopener",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "15",
+      "artist": "Unknown",
+      "title": "Welcome to Tomorrow",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "16",
+      "artist": "Unknown",
+      "title": "Take Me Away",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Unknown",
+      "title": "Flowtation",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Unknown",
+      "title": "Soldier of Fortune v Bla",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Unknown",
+      "title": "Static Bounce",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Unknown",
+      "title": "How Long",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Unknown",
+      "title": "Hands Up 4 Detriot",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Unknown",
+      "title": "My Only",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Unknown",
+      "title": "Because of You",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Unknown",
+      "title": "Rock the Bass",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Unknown",
+      "title": "Insomnia",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Unknown",
+      "title": "Module 4",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Unknown",
+      "title": "Love Sensation",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Unknown",
+      "title": "I'm Gone",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "13",
+      "artist": "Unknown",
+      "title": "Mindblower",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "14",
+      "artist": "Unknown",
+      "title": "Inferno",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Best Of 2006",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "15",
+      "artist": "Unknown",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Alex K",
+      "title": "Shake It Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Cisco Kid",
+      "title": "Pizzaman",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Telltale Signs",
+      "title": "Party Pimp",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "One Long Sausage",
+      "title": "Horny Tape",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Orinoco",
+      "title": "Bang Nine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Mark Van Dale",
+      "title": "Something Going On",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "DJ Schwede",
+      "title": "Check One-Check Two",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Harry Hard On",
+      "title": "J-J Tribute 2002",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Kumara",
+      "title": "Crash the Party",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "La Rocca",
+      "title": "Bien Venido",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Alex K",
+      "title": "You Got It",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Rachel Auburn",
+      "title": "Bass Keeps Pumpin'",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Groove Buster",
+      "title": "Lay Down the Beats",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "14",
+      "artist": "Bliss Inc.",
+      "title": "Faith (Auburn Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncin",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "15",
+      "artist": "Phat Sunshine",
+      "title": "Forget About Dre",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Benny Benassi",
+      "title": "Satisfaction (Bouncy Mix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "The Rezidents",
+      "title": "Popcorn",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Cheeky Trax 23",
+      "title": "Zombie Nation Mash Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Head Horny",
+      "title": "I'm Horny 2003",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Northstarz",
+      "title": "What Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Cheeky Trax",
+      "title": "Miricale",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "DJ Sergi Val",
+      "title": "Frogging Beats",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Porn Kings",
+      "title": "Rock to the Rhythm 2003",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Space Brothers",
+      "title": "One More Chance",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Voodoo & Serrano",
+      "title": "Overload",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Friday Night Posse",
+      "title": "Take You There",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "XTM",
+      "title": "Fly on the Wings of Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "BCD Project",
+      "title": "Do You Know",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Rachel Auburn",
+      "title": "Bass Keeps Pumpin'",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Soraya",
+      "title": "Someday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Uproar",
+      "title": "Bam-Uchi",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Shara",
+      "title": "Funkyness of You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Krazy Kids",
+      "title": "Funky Rhythm",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Zunie & Quango",
+      "title": "Music Is My Life 2003",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Rez Q Special",
+      "title": "It's Not Over",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Telltale Signs",
+      "title": "Party Pimp",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Cheeky Trax 23",
+      "title": "Now I Feel Free",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "BCD Project",
+      "title": "Sweetheart (Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Femme Fatale",
+      "title": "Give Me Your Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Northstarz",
+      "title": "Feel So Real",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Bouncy Anthems Volume 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "13",
+      "artist": "Monsoon & Dreamwurx",
+      "title": "Feel So Alive",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Demand Remix",
+      "title": "Heart of Gold 2002",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Paffendorf",
+      "title": "Be Cool",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Agent X",
+      "title": "I Want Your Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "More & More",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "NRGize",
+      "title": "Crazy",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Dee Dee",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "La Luna",
+      "title": "Here I Am",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Rezonance Q",
+      "title": "Someday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Foggy",
+      "title": "Take the Future",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Rezonance Q",
+      "title": "Bass Bangin'",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Mark Van Dale",
+      "title": "Something Going On",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Madelyne",
+      "title": "Beautiful Child",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Porn Kings",
+      "title": "Shake Ya Shimmy",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "14",
+      "artist": "Alex C",
+      "title": "Rhythm of the Night",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "15",
+      "artist": "Rachel Auburn",
+      "title": "Faith",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Klea",
+      "title": "Tick-Tock",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "10 in 01",
+      "title": "Members of Mayday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Mauro Picotto",
+      "title": "Pulsar",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Seraque",
+      "title": "My Dreams",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Rank One",
+      "title": "Awakening",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Lange",
+      "title": "Drifting Away",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "DJ Rodd-Y-Ler",
+      "title": "Life Signs",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Nu Energy",
+      "title": "Dreamland",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Svenson & Gielen",
+      "title": "We Know What...",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Mark Aural",
+      "title": "Running",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Svenson & Gielen",
+      "title": "Twisted",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Cosmic Gate",
+      "title": "Exploration of Space",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Live (13-07-02) Mikey B",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "13",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "Mystery Track",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Alex K",
+      "title": "No More Jokin",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Club Enforcers",
+      "title": "Here to Chill",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Maximum Hustler",
+      "title": "Boom & Pound",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "KB Project",
+      "title": "3rd Coming",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Hit House",
+      "title": "Inferno",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Alex K",
+      "title": "Cruisin",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "BCD Project",
+      "title": "Flowtation",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Audio Rush",
+      "title": "My Only",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Nitra-M",
+      "title": "Revolution",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "AK Project",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Nelson Santos",
+      "title": "Gimmie More",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Donk Monks",
+      "title": "Insane",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "MC Battle Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Dougal & Gammer",
+      "title": "Underground",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Barthezz",
+      "title": "On the Move",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "[Not separated on sleeve]",
+      "title": "The Bongo Song v's Maddisson Avenue",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Spread Love",
+      "title": "Spread Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "London Fiesta",
+      "title": "Can You Feel It",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Phlash",
+      "title": "Get a Life (You Drug Addicts)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Project Bass",
+      "title": "You and Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Cut Masters",
+      "title": "Front to the Back",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "E-Wok",
+      "title": "Back to the Old Skool",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "N-Trance",
+      "title": "Set You Free",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "DJ Bailar Project",
+      "title": "Life Is a Game",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "[Not separated on sleeve]",
+      "title": "For an Angel v's Silence",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Lange",
+      "title": "Drifting Away",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Dirt Devils",
+      "title": "The Drill",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Telltale Signs",
+      "title": "Party Pimp",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Apollo",
+      "title": "Dance",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Forever",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Klubbheads",
+      "title": "Here We Go",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Club Crushers",
+      "title": "Hell Yeah",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "One Long Sausage",
+      "title": "Horny Tape",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Groove Buster",
+      "title": "Lay Down the Beats",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Milk Inc",
+      "title": "In My Eyes",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Samantha Mumba",
+      "title": "Gotta Tell You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Monster Jam",
+      "title": "Rock to the Rhythm",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "System F",
+      "title": "Cry",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2001",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Wand",
+      "title": "Happiness",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Monsoon & Dreamwruz",
+      "title": "Get on the Source",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Snap",
+      "title": "Rhythm Is a Dancer",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Jan Wayne",
+      "title": "Total Eclipse of the Heart",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Jesse",
+      "title": "Look at Me Now",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Dee Dee",
+      "title": "The One",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "The Original",
+      "title": "I Love U Baby",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "DJ Tanzin",
+      "title": "Bang Nine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "Pretty Green Eyes",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "DJ Mash Up",
+      "title": "Lover v Klubbheads",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Northstarz",
+      "title": "The Dreams",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Rez Special",
+      "title": "It's Not Over",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "DJ Angie",
+      "title": "Shake That Ass",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Ultra Beat",
+      "title": "Sonic Boom",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Uproar",
+      "title": "Groovy Decktician",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Cooper",
+      "title": "Believe in Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Stuart",
+      "title": "Free (let it be)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Rez Q Special",
+      "title": "Keep on Trying",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "DJ Welly Mash Up",
+      "title": "Soldier of Fortune v Bla Bla Bla",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "DJ Schwede",
+      "title": "The Party",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Dr Bounce",
+      "title": "Bounce",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Rezzonance Q",
+      "title": "Someday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Unit 5",
+      "title": "Feel the Stars",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2002",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "U Shine On",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Klubheads",
+      "title": "Somebody Scream",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Uproar",
+      "title": "Brass Disk",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Eyeopener",
+      "title": "Open Your Eyes",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "DJ DBC",
+      "title": "The New Beat",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "LMC",
+      "title": "Clouds Above",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Sven-R-G",
+      "title": "The Sign",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Monsoon & Dreamwurx",
+      "title": "Shine 2004",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Perfect Phase",
+      "title": "Horny Horns",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Ultrabeat",
+      "title": "Feeling Fine",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Kontakt",
+      "title": "Show Me a Sign",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Rez Q",
+      "title": "Sweetheart",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Ultrabeat",
+      "title": "Boom-Core",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "DJ Welly",
+      "title": "Can't Get Enough",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "One Long Sausage",
+      "title": "Give It to Me Baby",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Sosumi",
+      "title": "Feel the Tribute",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Module 1",
+      "title": "We Can Do This",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Rez Q",
+      "title": "Little Bird",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Big Ange",
+      "title": "It's Over Now",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Overdose",
+      "title": "I Want Bass",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Masta Blasta",
+      "title": "Don't You Want Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Feel Good Factor",
+      "title": "Funkiness of You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "FIN 005",
+      "title": "Roof Is on Fire",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Rez Q",
+      "title": "Someday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "NYE 2003",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Apollo",
+      "title": "Dance",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "1",
+      "artist": "Klubbheads",
+      "title": "Kickin' Hard",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "2",
+      "artist": "Invisible Man",
+      "title": "Give a Little Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "3",
+      "artist": "Venga Boys",
+      "title": "We Like to Party (Klubbheads Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "4",
+      "artist": "Boom Boys",
+      "title": "Gunsmoke",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "5",
+      "artist": "DJ Supreme",
+      "title": "Horns of Jericho",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "6",
+      "artist": "Loop Da Loop",
+      "title": "Go with the Flow",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "7",
+      "artist": "Pinball feat. Miker 'G'",
+      "title": "Party",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "8",
+      "artist": "Phunky Phantom",
+      "title": "Get Up Stand Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "9",
+      "artist": "Bad Habit Boys",
+      "title": "Drop the Bass",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "10",
+      "artist": "Funky Choad feat. Nick Skitz",
+      "title": "The Ultimate",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "11",
+      "artist": "Black and White Brothers",
+      "title": "Put Your Hands Up in the Air",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "12",
+      "artist": "Future Breeze",
+      "title": "Why Don't You Dance with Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "13",
+      "artist": "Orange + Mercury",
+      "title": "Get on Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "14",
+      "artist": "Slam Dunk Da Funk",
+      "title": "Candy Girls Remix",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Rewound Part 1 (1998)",
+      "dj": "Mikey B",
+      "disc": "1",
+      "number": "15",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "Mystery Track",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Dee Dee",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Ian Van Dahl",
+      "title": "Try",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Agnelli & Nelson",
+      "title": "Everyday (2002)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "N-Trance",
+      "title": "Forever",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "La Luna",
+      "title": "Here I Am",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Snap",
+      "title": "Rhythm Is a Dancer (C.J. Stone Mix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Alex C",
+      "title": "Rhythm of the Night",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Lasgo",
+      "title": "Alone",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "DJ Bailar Project",
+      "title": "Life Is a Game",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Q-Tex",
+      "title": "Power of Love (2002)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Jessy",
+      "title": "Look at Me Now",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Dee Dee",
+      "title": "The One",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Cooper",
+      "title": "I Believe in Love (Ultra Beat RMX)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "14",
+      "artist": "Ian Van Dahl",
+      "title": "Reason",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "15",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "Mystery Track",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Lasgo",
+      "title": "Something",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "DJ Sammy",
+      "title": "Heaven",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "4 Strings",
+      "title": "Take Me Away",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Kate Ryan",
+      "title": "Scream for More",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Unit 5",
+      "title": "Feel the Stars",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Divine Inspiration",
+      "title": "The Way",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Groove Coverage",
+      "title": "God Is a Girl",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Rozzala",
+      "title": "Everybody's Free",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Madeline",
+      "title": "Beautiful Child",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Rezonance Q",
+      "title": "Someday",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Jan Wayne",
+      "title": "Because the Night",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Matt Darey",
+      "title": "You Shine On (Rez Q Mix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "13",
+      "artist": "Aquagen",
+      "title": "Hard to Say I'm Sorry",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "14",
+      "artist": "Love Inc.",
+      "title": "Superstar",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 1",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "15",
+      "artist": "[Unknown: question marks on sleeve]",
+      "title": "Mystery Track",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "1",
+      "artist": "Unknown",
+      "title": "Look at Me Now",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "2",
+      "artist": "Unknown",
+      "title": "Dont Lie To Me",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "3",
+      "artist": "Unknown",
+      "title": "Passion 2003",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "4",
+      "artist": "Unknown",
+      "title": "Coco Vs Bit Machine",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "5",
+      "artist": "Unknown",
+      "title": "Eye Opener (RezQ mix)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "6",
+      "artist": "Unknown",
+      "title": "I Want Your Love",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "7",
+      "artist": "Unknown",
+      "title": "The Lover That Rocks You",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "8",
+      "artist": "Unknown",
+      "title": "Feel The Tribute",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "9",
+      "artist": "Unknown",
+      "title": "Love You More (RezQ Mix)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "10",
+      "artist": "Unknown",
+      "title": "You Make Me Feel Good",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "11",
+      "artist": "Unknown",
+      "title": "Faithless Vs Freak Like Me",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "12",
+      "artist": "Unknown",
+      "title": "So Emotional",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "13",
+      "artist": "Unknown",
+      "title": "Forever And A Day",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "14",
+      "artist": "Unknown",
+      "title": "Lonliness",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "1",
+      "number": "15",
+      "artist": "Unknown",
+      "title": "Mystery Track",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "1",
+      "artist": "Unknown",
+      "title": "Boys Of Summer",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "2",
+      "artist": "Unknown",
+      "title": "Make It On My Own",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "3",
+      "artist": "Unknown",
+      "title": "Pretty Green Eyes",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "4",
+      "artist": "Unknown",
+      "title": "Music Is My Life 2003",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "5",
+      "artist": "Unknown",
+      "title": "If You Leave Me Now",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "6",
+      "artist": "Unknown",
+      "title": "Sweetheart",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "7",
+      "artist": "Unknown",
+      "title": "Overload",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "8",
+      "artist": "Unknown",
+      "title": "Do You Know",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "9",
+      "artist": "Unknown",
+      "title": "Land Of The Living",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "10",
+      "artist": "Unknown",
+      "title": "Your Shining",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "11",
+      "artist": "Unknown",
+      "title": "Give Me Your Love",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "12",
+      "artist": "Unknown",
+      "title": "We Are Alive",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "13",
+      "artist": "Unknown",
+      "title": "Damaged",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "14",
+      "artist": "Unknown",
+      "title": "Let It Rain",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "Vocal Anthems Vol 2",
+      "dj": "Bonus Mixes",
+      "disc": "2",
+      "number": "15",
+      "artist": "Unknown",
+      "title": "Mystery Track",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Got the Groove",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Bang Nine (remix)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Feeling Good '98",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "I Got Da Feeling",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Pump Up the Jam '98",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "We Like to Party",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Minted",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Gonna Make You Move",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "No Good",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Kusadi",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Know How '98",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Get Up",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "What Yu Got 4 Me",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "La",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "For an Angel",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Binary Finary '98",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "? (Brave Heart Tune)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "8",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Day Mission",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Found an Angel",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Don't Stop",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Whatever",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Sinths & Strings",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Bangin",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Hands Up in the Air (Rmx)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Are You Ready",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Play This Sound",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Get Ready",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Comin' on Strong (Rmx)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Better Off Alone (Rmx)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "NE",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Take You There",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Love Stimulation",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Mantra",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Sanctuary",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "A Life So Changed (Titanic Tune)",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Liberta",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "11",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "",
+      "artist": "Unknown",
+      "title": "Everyday",
+      "verification": "Original rear sleeve; spelling as printed; artist not printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "1",
+      "artist": "Marc et Claude",
+      "title": "I Need Your Loving",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "2",
+      "artist": "Frankie Goes to Hollywood",
+      "title": "The Power of Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "3",
+      "artist": "DJ Jean",
+      "title": "The Launch 2000",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "4",
+      "artist": "Club Robbers",
+      "title": "Turn It Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "5",
+      "artist": "Samantha Mumba",
+      "title": "Gotta Tell You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "6",
+      "artist": "DJ Mash-Up",
+      "title": "Airwave v's Truelove",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "7",
+      "artist": "Taiko",
+      "title": "Die Blechtrommel",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "8",
+      "artist": "Beat Renegades",
+      "title": "Hold Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "9",
+      "artist": "Hani",
+      "title": "Baby Wants to Ride",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "10",
+      "artist": "Stargate",
+      "title": "Beams of Light",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "11",
+      "artist": "Sonique",
+      "title": "It Feels So Good (Trance Mix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "12",
+      "artist": "Lovechild",
+      "title": "In My Dreams",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "13",
+      "artist": "Sunburst",
+      "title": "Eyeball (Kevin & Perry Anthem)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "14",
+      "artist": "Blank & Jones",
+      "title": "The Night Fly",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "19",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "15",
+      "artist": "Du Monde",
+      "title": "See the Light",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "1",
+      "artist": "Bad Habit Boys",
+      "title": "Rock Ya",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "2",
+      "artist": "Perpetual Motion",
+      "title": "Romper Stomper",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "3",
+      "artist": "Vinylmasters",
+      "title": "Higates Bamboo",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "4",
+      "artist": "The Shrink",
+      "title": "R U Ready to Party",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "5",
+      "artist": "Cheeky Chaps",
+      "title": "Camisra V's Madison Ave",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "6",
+      "artist": "666",
+      "title": "D.E.V.I.L.",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "7",
+      "artist": "Warp Brothers",
+      "title": "Phatt Bass (Blade)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "8",
+      "artist": "Pulsedriver",
+      "title": "Your Spirit Is Shining",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "9",
+      "artist": "Baby D",
+      "title": "Let Me Be Your Fantasy 2000",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "10",
+      "artist": "Lange",
+      "title": "Follow Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "11",
+      "artist": "Agnelli & Nelson",
+      "title": "Hudson Street",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "12",
+      "artist": "Karen Di Ponti",
+      "title": "Hypnobounce",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "13",
+      "artist": "Bliss Inc.",
+      "title": "Faith 2000",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "14",
+      "artist": "Storm",
+      "title": "Time to Burn",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "20",
+      "dj": "Ben T",
+      "disc": "1",
+      "number": "15",
+      "artist": "O.T. Quartet",
+      "title": "U Sucker",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "1",
+      "artist": "Vicious Project",
+      "title": "Don't Look Back",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "2",
+      "artist": "! Z",
+      "title": "Floor Trouble",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "3",
+      "artist": "Nitra-M",
+      "title": "Burnin Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "4",
+      "artist": "Vortex",
+      "title": "In My Dreams",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "5",
+      "artist": "! Z",
+      "title": "Donkin",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "6",
+      "artist": "Wideboyz",
+      "title": "All I Want",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "7",
+      "artist": "Ultimate Control",
+      "title": "Get on Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "8",
+      "artist": "Nitra-M",
+      "title": "Revolution",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "9",
+      "artist": "Blue Xpress",
+      "title": "Real Thing",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "10",
+      "artist": "Steptonic",
+      "title": "Maybe",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "11",
+      "artist": "The Rezidents",
+      "title": "Comin on Strong",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "12",
+      "artist": "KB Project",
+      "title": "Your Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "13",
+      "artist": "A + H",
+      "title": "Every Time I See That Girl",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "14",
+      "artist": "Candee Jay",
+      "title": "Don't Loose This",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "A9",
+      "dj": "A Series / Danny Walsh",
+      "disc": "1",
+      "number": "15",
+      "artist": "Narcosis",
+      "title": "Wide Awake",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "1",
+      "artist": "Orienta Rhythm",
+      "title": "Pump the Rhythm",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "2",
+      "artist": "Plaything",
+      "title": "Into Space",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "3",
+      "artist": "Volts Wagon",
+      "title": "Feelin Alright",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "4",
+      "artist": "Hi-Gate",
+      "title": "Gonna Work It Out",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "5",
+      "artist": "JDS",
+      "title": "Nine Ways",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "6",
+      "artist": "Floorfilla",
+      "title": "Anthem #2",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "7",
+      "artist": "Tall Paul",
+      "title": "Rock Da House (Fergie Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "8",
+      "artist": "Anjunabeats",
+      "title": "Volume 1",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "9",
+      "artist": "CJ Stone",
+      "title": "Infinity",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "10",
+      "artist": "Sound De-Zign",
+      "title": "Happiness",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "11",
+      "artist": "Pamela Fernandez",
+      "title": "Kickin in the Beat (2001)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "12",
+      "artist": "Lexos",
+      "title": "The Key",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "1",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "13",
+      "artist": "Paul Van Dyke",
+      "title": "We Are Alive",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "1",
+      "artist": "Red Nails Corps",
+      "title": "Summer Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "2",
+      "artist": "Perfect Phase",
+      "title": "Horny Horns",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "3",
+      "artist": "Overdose",
+      "title": "I Want Bass",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "4",
+      "artist": "DJ Welly",
+      "title": "Can't Get Enough",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "5",
+      "artist": "Eyeopener",
+      "title": "Open Your Eyes",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "6",
+      "artist": "Monsoon & Dreamwurx",
+      "title": "Shine 2004",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "7",
+      "artist": "Escape",
+      "title": "Flying Away",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "8",
+      "artist": "Sven-R-G",
+      "title": "The Sign",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "9",
+      "artist": "LMC",
+      "title": "Clouds Above",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "10",
+      "artist": "Klubrockers",
+      "title": "Music Pumpin",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "11",
+      "artist": "FIN 009",
+      "title": "Give Me Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "12",
+      "artist": "Azya Like",
+      "title": "Get With the Remedy",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "13",
+      "artist": "Phattrax 2",
+      "title": "I Got the Feeling",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "14",
+      "artist": "Superstars of Bounce",
+      "title": "The Beat Goes Boom",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "14",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "15",
+      "artist": "Krafty Boys",
+      "title": "Just the Way It Is",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "1",
+      "artist": "Uproar",
+      "title": "Bow - Chi",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "2",
+      "artist": "Maximum Hustler",
+      "title": "Like a Dream",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "3",
+      "artist": "Aldrich & Glennon",
+      "title": "Mainline",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "4",
+      "artist": "Harrys Afro Hut",
+      "title": "C'mon Lady",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "5",
+      "artist": "Styles and Breeze",
+      "title": "You're Shining",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "6",
+      "artist": "BCD Project",
+      "title": "All I Think About Is You",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "7",
+      "artist": "FFD Project",
+      "title": "Ecstacy",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "8",
+      "artist": "Escape",
+      "title": "Flying Away (DJ Welly Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "9",
+      "artist": "Supafly",
+      "title": "Gotta Be Love",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "10",
+      "artist": "DJ Demand",
+      "title": "Stay With Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "11",
+      "artist": "Kelly Llorena",
+      "title": "This Time I Know It's 4 Real",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "12",
+      "artist": "Neo Cortex",
+      "title": "Elements (KB Project Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "13",
+      "artist": "FIN 15",
+      "title": "Party Time, Weekend",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "14",
+      "artist": "Agent X",
+      "title": "Revoloutions",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "15",
+      "artist": "DJ Poom",
+      "title": "Get a Life v's Hip-Hop",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "15",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "16",
+      "artist": "Unit:E DJs",
+      "title": "My Feelings",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "1",
+      "artist": "DJ Welly",
+      "title": "Shiney Disco Balls",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "2",
+      "artist": "LAP Productions",
+      "title": "This Way",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "3",
+      "artist": "The Rezidents",
+      "title": "Rohypnol",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "4",
+      "artist": "Quadrasonic",
+      "title": "Renegade",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "5",
+      "artist": "Escape",
+      "title": "What I Gotta Do",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "6",
+      "artist": "Kristine Blonde",
+      "title": "Loveshy (2004)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "7",
+      "artist": "Andi Durant",
+      "title": "Every Little Time (2004)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "8",
+      "artist": "Quadrasonic",
+      "title": "Anthem",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "9",
+      "artist": "Maximum Hustler",
+      "title": "Whaaa",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "10",
+      "artist": "Styles and Breeze",
+      "title": "Youre Shining",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "11",
+      "artist": "Clear Vu",
+      "title": "Adore",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "12",
+      "artist": "Escape",
+      "title": "Flying Away (DJ Welly Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "13",
+      "artist": "Nitra M",
+      "title": "No Joke",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "15",
+      "artist": "DJ Demand",
+      "title": "Stay With Me",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "16",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "16",
+      "artist": "Ultrabeat",
+      "title": "Better Than Life",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "1",
+      "artist": "Maximum Hustler",
+      "title": "Module Two",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "2",
+      "artist": "Lab Medics",
+      "title": "Put Me in a Trance",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "3",
+      "artist": "Dizzy Deejays",
+      "title": "Lovestruck",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "4",
+      "artist": "Da Full Package",
+      "title": "Let Yourself Donk",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "5",
+      "artist": "Masta Blasta",
+      "title": "Much Better",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "6",
+      "artist": "Lisa Abbott",
+      "title": "Blow Me Away",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "7",
+      "artist": "System F",
+      "title": "Cry (Escape 2005 Remix)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "8",
+      "artist": "Styles & Breeze",
+      "title": "Heartbeatz",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "9",
+      "artist": "Ultrabeat v's DJ Demand",
+      "title": "The One",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "10",
+      "artist": "Maximum Lush",
+      "title": "You and I (Nitra M RMX)",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "11",
+      "artist": "Bass Freqs",
+      "title": "You Lift Me Up",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "12",
+      "artist": "Hypersonic",
+      "title": "Supreme",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "13",
+      "artist": "Lee S v's KB Project",
+      "title": "Feel So Alive",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "14",
+      "artist": "United in Dance",
+      "title": "Shining Down",
+      "verification": "Original rear sleeve; spelling as printed"
+    },
+    {
+      "volume": "17",
+      "dj": "Future Anthems / DJ Welly",
+      "disc": "1",
+      "number": "15",
+      "artist": "Space Bros",
+      "title": "Forgiven 2004",
+      "verification": "Original rear sleeve; spelling as printed"
     }
   ]
 }
