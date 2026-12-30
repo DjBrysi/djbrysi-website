@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Tracklists from the new Pier sleeves (issue #48, Claude)
+- Add 224 tracks for 14 releases: Future Anthems 19–25, Mikey B 34, 35 and 40, Ben T 7, A10, B7 and Bouncy Anthems Volume 2. Read from the sleeves; Mikey B 34 comes from its USB file tags because the sleeve is too small to read.
+- Sleeve misprints are corrected only where USB file names confirm them. Bonus discs with no printed list stay blank. Data only.
+
 ## 30 December 2026 — More Pier sleeves found in release folders (issue #48, Claude)
 - Every release folder without complete artwork was checked by eye, including embedded MP3 covers and Bryan's older Wigan Pier folder. Add 65 images for 63 releases; some originals are only 200 px and stay small.
 - Not used: wrong images (Mikey B 25 and 32, LFO sleeves, council crest) and Spanish Special, whose discs ask for no internet upload.
