@@ -2,6 +2,10 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Import two-disc Pier sets together (issue #48, Claude)
+- "Import a whole series" now queues every disc of a set as its own private CD, matched by the disc folder name in the archive. Unlisted folders are skipped, never guessed.
+- Match releases kept inside another release's folder to themselves, explain folders that are not MP3, and leave files unmatched when a disc is only listed as one continuous mix. Add tests.
+
 ## 30 December 2026 — Open and close each stored Pier series (issue #48, Claude)
 - Make each series under Stored CDs in the owner-only Upload Centre open and close, with its CD count, plus "Open all" and "Close all".
 - Remember which series are open on this device, and open a series when a new CD is stored in it. Add a test.
