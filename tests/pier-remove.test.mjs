@@ -32,6 +32,15 @@ test('a storage failure leaves the CD listed so removal can be repeated',async()
  const s=await setup();s.env.fail=true;assert.equal((await s.put({})).status,503);assert.deepEqual(s.ids(),[A,B]);
  s.env.fail=false;assert.equal((await s.put({})).status,200);assert.deepEqual(s.ids(),[B]);
 });
+test('stored series open and close, and a newly stored CD opens its series',async()=>{
+ const html=await text('mix-admin/pier-cds.html'),start=html.indexOf("const seriesKey="),code=html.slice(start,html.indexOf('for(const [id,open]',start)),saved=new Map([['brysi-pier-open-series-v1','["Old"]']]);
+ const localStorage={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)},PierLibrary={group:rows=>[...new Set(rows.map(r=>r.dj))].map(name=>({name}))};
+ const s=new Function('localStorage','PierLibrary',code+';return {openNewSeries,rememberSeries,open:()=>[...openSeries]}')(localStorage,PierLibrary);
+ s.openNewSeries([{id:'1',dj:'A'}]);assert.deepEqual(s.open(),['Old']);
+ s.openNewSeries([{id:'1',dj:'A'},{id:'2',dj:'B'}]);assert.deepEqual(s.open(),['Old','B']);
+ s.rememberSeries('Old',false);s.openNewSeries([{id:'2',dj:'B'}]);assert.deepEqual(JSON.parse(saved.get('brysi-pier-open-series-v1')),['B']);
+ assert.ok(html.includes('<button id="open-series">'));assert.ok(html.includes("series=node('details')"));
+});
 test('the page asks before removing',async()=>{
  const html=await text('mix-admin/pier-cds.html'),start=html.indexOf('async function removeStored('),ask=html.indexOf('if(!confirm(',start),send=html.indexOf("action:'remove'",start);
  assert.ok(start>0&&ask>start&&send>ask);
