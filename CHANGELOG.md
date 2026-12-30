@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Pier sleeve artwork and tracklists (issue #48, Claude)
+- Publish original sleeve artwork for 91 USB releases (134 WebP files, max 1600 px wide) through the existing frontArtwork/backArtwork release fields. Sleeves already live are kept; combined front/back sheets are used for both sides. Spanish Special (WP-M039) is left out because its sleeve requests no internet upload.
+- Add sleeve tracklists for 26 releases (1,460 to 1,964 rows). Partial lists for Mikey B Rewound Part 1 and Future Anthems 1 are replaced by the fuller sleeve versions. Artists not printed on a sleeve are shown as Unknown; Ben T volumes 8 and 11 have no printed track numbers. A1-A4 and A8 were already live and are unchanged.
+- No audio, rights, streaming, auth or storage changes. Bryan explicitly approved publishing artwork and tracklists only.
+
 ## Unreleased — USB release inventory (issue #48, ChatGPT)
 - Add all 195 USB inventory release groups (264 disc groups, 3,811 audio files), using existing edition keys where possible and appending 92 releases. Retain five previous release rows not matched to USB and all existing tracklist rows. USB-derived edition and disc mappings remain inferred unless explicitly labelled. No filenames, local paths, hashes, new artwork, audio or rights changes committed.
 - Upload centre groups USB releases, displays expected disc counts and file counts, supports four-CD editions and uses labelled CD1/CD2 order even where folder order differs. Older entries are retained separately; Ben T Volume 56 CD 1 retains its production key. Warn on source file-count mismatch. Spanish special no-internet-upload warning retained.
