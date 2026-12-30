@@ -9,7 +9,7 @@ const lib=context.PierLibrary;
 test('series separated without changing edition keys',()=>{
  const rows=[{dj:'Ben T',volume:'56'},{dj:'Future Anthems / DJ Welly',volume:'7'},{dj:'Klub Klassics / Ben T',volume:'3'},{dj:'DJ Welly (Live)',volume:'3'},{dj:'Birthday / DJ Welly & Ben T',volume:'15'}];
  const result=lib.group(rows);
- assert.equal(result[0].name,'Future Anthems');
+ assert.equal(result[0].name,'Future Anthems — DJ Welly');
  assert.equal(result.find(g=>g.name==='Ben Trengove').items[0],rows[0]);
  assert.equal(result.find(g=>g.name==='Live & special events').items.length,2);
  assert.equal(result.flatMap(g=>Array.from(g.items)).length,rows.length);

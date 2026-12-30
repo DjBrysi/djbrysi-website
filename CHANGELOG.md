@@ -2,6 +2,11 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — More Pier sleeves found in release folders (issue #48, Claude)
+- Every release folder without complete artwork was checked by eye, including embedded MP3 covers and Bryan's older Wigan Pier folder. Add 65 images for 63 releases; some originals are only 200 px and stay small.
+- Not used: wrong images (Mikey B 25 and 32, LFO sleeves, council crest) and Spanish Special, whose discs ask for no internet upload.
+- Collection heading now reads "Future Anthems — DJ Welly", as Bryan confirmed every Future Anthems is DJ Welly. Edition keys unchanged.
+
 ## 30 December 2026 — Pier sleeve artwork and tracklists (issue #48, Claude)
 - Publish original sleeve artwork for 91 USB releases (134 WebP files, max 1600 px wide) through the existing frontArtwork/backArtwork release fields. Sleeves already live are kept; combined front/back sheets are used for both sides. Spanish Special (WP-M039) is left out because its sleeve requests no internet upload.
 - Add sleeve tracklists for 26 releases (1,460 to 1,964 rows). Partial lists for Mikey B Rewound Part 1 and Future Anthems 1 are replaced by the fuller sleeve versions. Artists not printed on a sleeve are shown as Unknown; Ben T volumes 8 and 11 have no printed track numbers. A1-A4 and A8 were already live and are unchanged.
