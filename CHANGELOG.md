@@ -2,6 +2,9 @@
 
 Initial consolidated AI handover: 23 December 2026. Source: merged PRs #1–#44 and main commit 736c13b01c2a0b444a1f9c33988ed2abf0a6d925. These entries describe code history, not fresh verification of live production or private data. See [pull request history](https://github.com/DjBrysi/djbrysi-website/pulls?q=is%3Apr+is%3Amerged).
 
+## 30 December 2026 — Remove two blank Pier entries (issue #48, Claude)
+- Remove the empty "Edition unconfirmed" 19 and 22 placeholders. They had no tracks, artwork or USB copy; Ben T and Mikey B 19 and 22 are unchanged.
+
 ## 30 December 2026 — Pier tracklists found online (issue #48, Claude)
 - Add 1,162 tracks for 51 releases that had no tracklist. Each is labelled "Found online; not checked against a sleeve".
 - Source: tracklists in the video descriptions of the YouTube channel hardcoreboyish2. Six of its other lists were compared with releases already in the archive and matched apart from small spelling and naming differences.
