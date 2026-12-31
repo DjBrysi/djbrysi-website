@@ -52,6 +52,12 @@ test('a single continuous-mix entry is not matched to the first of many files',(
  const e=set('4',[['cd1',2]]);e.tracks=[{disc:'1',number:'1'}];const [p]=plan(at('Pier 4/cd1',['01.mp3','02.mp3']),[e],[]);
  assert.equal(p.state,'ready');assert.equal(numbers(p),',');
 });
+test('an unnumbered intro file stays unmatched and the numbered tracks keep their numbers',()=>{
+ const go=names=>numbers(plan(files('Pier 5',names),[edition('5',names.length,[1,2])],[])[0]);
+ assert.equal(go(['MIKEY B(01).mp3','MIKEY B (Start).mp3','MIKEY B(02).mp3']),',1,2');
+ assert.equal(go(['MIKEY B(01).mp3','Mystery.mp3','MIKEY B(02).mp3']),',,');
+ assert.equal(go(['Start.mp3','Intro.mp3','B(01).mp3','B(02).mp3']),',,,');
+});
 const reply=(status,data={})=>({ok:status<400,status,json:async()=>data});
 const ready=()=>plan(files('Pier 1',['1.mp3','2.mp3']),[edition('1',2,[1,2])],[])[0];
 const run=(handler,calls)=>store(ready(),{api:'/api',id:'batch',pause:1,duration:async()=>60,fetch:async(url,o)=>{const c={url,method:o.method,body:o.method==='PUT'?JSON.parse(o.body):null};calls.push(c);return handler(c);}});
