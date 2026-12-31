@@ -31,7 +31,9 @@
    // One listed track for a whole disc of files is a continuous-mix entry, not track 1.
    if(tracks.length===1&&files.length>1);
    else if(tracks.length===files.length)numbers=tracks.map(t=>String(t.number));
-   else{const n=files.map(f=>fileNumber(f.path.split(/[\\/]/).pop())),used=n.filter(Boolean);if(used.length===files.length&&new Set(used).size===used.length)numbers=n.map(x=>known.has(x)?x:'');}
+   else{const names=files.map(f=>f.path.split(/[\\/]/).pop()),n=names.map(fileNumber),used=n.filter(Boolean),intro=names.filter((x,i)=>!n[i]&&/\b(start|intro)\b/i.test(x)).length;
+    // One unnumbered intro file may sit beside numbered tracks; it stays unmatched.
+    if(used.length&&intro<2&&used.length+intro===files.length&&new Set(used).size===used.length)numbers=n.map(x=>known.has(x)?x:'');}
    out.parts=files.map((f,i)=>({item:f,number:numbers[i]}));
    const matched=numbers.filter(Boolean).length;
    out.note=matched+' of '+files.length+' files matched'+(tracks.length!==files.length?' (tracklist has '+tracks.length+')':'');
